@@ -1048,23 +1048,6 @@ select.pick,.langs,.burger{border-radius:11px;border-color:var(--line);backgroun
 :root[data-theme="dark"] .p-hero{background:radial-gradient(120% 140% at 0% 0%,#0040D6 0%,rgba(0,64,214,0) 55%),
   radial-gradient(90% 120% at 100% 0%,#4E3FD6 0%,rgba(78,63,214,0) 60%),
   radial-gradient(80% 120% at 85% 100%,#0077C2 0%,rgba(0,119,194,0) 55%),#081A66;box-shadow:none}
-/* платформа белсенділігі */
-.live-card{margin-bottom:20px}
-.live-card h3{display:flex;align-items:center}
-.live-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#30D158;box-shadow:0 0 0 4px rgba(48,209,88,.18);margin-right:10px;flex-shrink:0}
-.live-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) minmax(0,1fr);gap:22px;align-items:start}
-.live-nums{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.live-nums div{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px}
-.live-nums b{display:block;font-size:24px;font-weight:700;letter-spacing:-.04em;color:var(--ink);line-height:1.15;font-variant-numeric:tabular-nums}
-.live-nums span{font-size:11.5px;color:var(--muted);line-height:1.3;display:block;margin-top:2px}
-.live-top small{display:block;font-size:12px;color:var(--muted);margin:0 8px 6px}
-.live-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:7px 8px;border-radius:10px;text-decoration:none;cursor:pointer;font-size:13px}
-.live-row:hover{background:var(--soft)}
-.live-row span{color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.live-row b{font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
-.live-row i{grid-column:1/-1;height:4px;border-radius:99px;background:var(--grad)}
-@media (max-width:1100px){.live-grid{grid-template-columns:1fr 1fr}.live-chart{grid-column:1/-1;order:-1}}
-@media (max-width:700px){.live-grid{grid-template-columns:1fr}}
 
 /* Админ кіру панелі өзгермейді: бұрынғы түстер сақталады */
 .cab-login{--blue:#2563EB;--blue-dark:#1D4ED8;--blue-900:#1E3A8A;--ink:#0F172A;--text:#475569;--muted:#64748B;
@@ -3233,51 +3216,6 @@ const TXT = {
 "ru":"всего",
 "en":"total"
 },
-"live.t":{
-"kk":"Платформа белсенділігі",
-"ru":"Активность платформы",
-"en":"Platform activity"
-},
-"live.d":{
-"kk":"LABA-ны пайдалану: соңғы 30 күндегі нақты қаралым",
-"ru":"Использование LABA: реальные просмотры за последние 30 дней",
-"en":"LABA usage: real page views over the last 30 days"
-},
-"live.views":{
-"kk":"қаралым, 30 күн",
-"ru":"просмотров за 30 дней",
-"en":"views in 30 days"
-},
-"live.today":{
-"kk":"бүгін",
-"ru":"сегодня",
-"en":"today"
-},
-"live.avg":{
-"kk":"күніне орташа",
-"ru":"в среднем в день",
-"en":"daily average"
-},
-"live.best":{
-"kk":"ең белсенді күн",
-"ru":"самый активный день",
-"en":"busiest day"
-},
-"live.top":{
-"kk":"Ең көп қаралған бөлімдер",
-"ru":"Самые просматриваемые разделы",
-"en":"Most viewed sections"
-},
-"live.unit":{
-"kk":"қаралым",
-"ru":"просмотров",
-"en":"views"
-},
-"live.mon":{
-"kk":"қаң,ақп,нау,сәу,мам,мау,шіл,там,қыр,қаз,қар,жел",
-"ru":"янв,фев,мар,апр,мая,июн,июл,авг,сен,окт,ноя,дек",
-"en":"Jan,Feb,Mar,Apr,May,Jun,Jul,Aug,Sep,Oct,Nov,Dec"
-},
 "ax.units":{
 "kk":"млн,мың",
 "ru":"млн,тыс.",
@@ -5212,8 +5150,7 @@ const SECTIONS = [
   {id:"method",  key:"s10", group:"grpAnalytics"},
   {id:"publish", key:"s11", group:"grpAnalytics"},
   {id:"infra",   key:"s12", group:"grpAnalytics"},
-  {id:"compare", key:"s13", group:"grpAnalytics"},
-  {id:"events",  key:"s14", group:"grpMedia"}
+  {id:"compare", key:"s13", group:"grpAnalytics"}
 ];
 
 const charts = {};
@@ -5420,72 +5357,6 @@ const KZMAP = {cols:50, rows:33, ry:0.8353,
   regs:["Батыс Қазақстан", "Атырау", "Маңғыстау", "Ақтөбе", "Қостанай", "Қызылорда", "Ұлытау", "Солтүстік Қазақстан", "Ақмола", "Павлодар", "Қарағанды", "Түркістан", "Жамбыл", "Алматы", "Жетісу", "Абай", "Шығыс Қазақстан"],
   dots:"0:27.7,28.7,29.7|1:25.7,26.7,27.7,28.7,29.7|2:23.7,24.7,25.7,26.7,27.7,28.7,29.7,30.7,36.9,37.9|3:18.4,19.4,20.4,21.4,22.4,23.7,24.7,25.7,26.7,27.7,28.7,29.7,30.7,31.7,32.7,35.9,36.9|4:18.4,19.4,20.4,21.4,22.4,23.4,24.7,25.7,26.7,27.7,28.7,29.7,30.7,31.7,32.7,34.9,35.9,36.9,37.9|5:18.4,19.4,20.4,21.4,22.4,23.4,24.7,25.7,26.7,27.7,28.7,29.7,30.8,31.8,32.8,33.9,34.9,35.9,36.9,37.9|6:17.4,18.4,19.4,20.4,21.4,22.4,23.4,24.4,25.7,26.7,27.8,28.8,29.8,30.8,31.8,32.8,33.9,34.9,35.9,36.9,37.9,38.9|7:17.4,18.4,19.4,20.4,21.4,22.4,23.4,24.4,25.8,26.8,27.8,28.8,29.8,30.8,31.8,32.8,33.9,34.9,35.9,36.9,37.9,38.9|8:16.4,17.4,18.4,19.4,20.4,21.4,22.4,23.4,24.4,25.8,26.8,27.8,28.8,29.8,30.8,31.8,32.8,33.9,34.9,35.9,36.9,37.9,38.9,39.9|9:5.0,6.0,7.0,17.4,18.4,19.4,20.4,21.4,22.4,23.4,24.4,25.8,26.8,27.8,28.8,29.8,30.8,31.8,32.8,33.9,34.9,35.9,36.9,37.9,38.9,39.9|10:4.0,5.0,6.0,7.0,8.0,18.4,19.4,20.4,21.4,22.4,23.4,24.4,25.8,26.8,27.8,28.8,29.8,30.8,31.8,32.8,33.10,34.9,35.9,36.9,37.9,38.9,39.9,41.15|11:3.0,4.0,5.0,6.0,7.0,8.0,9.0,10.0,11.3,12.3,13.3,14.3,15.3,16.3,17.4,18.4,19.4,20.4,21.4,22.4,23.4,24.4,25.6,26.8,27.8,28.8,29.8,30.8,31.8,32.10,33.10,34.10,35.10,36.9,37.9,38.9,39.15,40.15,41.15,42.15,43.16,44.16,45.16|12:1.0,3.0,4.0,5.0,6.0,7.0,8.0,9.0,10.0,11.3,12.3,13.3,14.3,15.3,16.3,17.3,18.4,19.4,20.4,21.4,22.4,23.4,24.6,25.6,26.6,27.8,28.8,29.8,30.8,31.10,32.10,33.10,34.10,35.10,36.10,37.10,38.15,39.15,40.15,41.15,42.15,43.16,44.16,45.16,46.16|13:0.0,1.0,2.0,3.0,4.0,5.0,6.0,7.0,8.0,9.0,10.3,11.3,12.3,13.3,14.3,15.3,16.3,17.3,18.3,19.4,20.4,21.4,22.6,23.6,24.6,25.6,26.6,27.6,28.6,29.8,30.10,31.10,32.10,33.10,34.10,35.10,36.10,37.10,38.15,39.15,40.15,41.15,42.15,43.15,44.16,45.16,46.16,48.16|14:0.0,1.0,2.0,3.0,4.0,5.0,6.0,7.0,8.0,9.1,10.3,11.3,12.3,13.3,14.3,15.3,16.3,17.3,18.3,19.3,20.4,21.6,22.6,23.6,24.6,25.6,26.6,27.6,28.6,29.6,30.10,31.10,32.10,33.10,34.10,35.10,36.10,37.10,38.15,39.15,40.15,41.15,42.15,43.15,44.16,45.16,46.16,47.16,48.16,49.16|15:0.0,1.0,2.0,3.0,4.0,5.0,6.1,7.1,8.1,9.1,10.1,11.3,12.3,13.3,14.3,15.3,16.3,17.3,18.3,19.3,20.6,21.6,22.6,23.6,24.6,25.6,26.6,27.6,28.6,29.6,30.10,31.10,32.10,33.10,34.10,35.10,36.10,37.10,38.15,39.15,40.15,41.15,42.15,43.15,44.16,45.16,46.16,47.16,48.16,49.16|16:0.0,1.0,2.0,3.1,4.1,5.1,6.1,7.1,8.1,9.1,10.1,11.3,12.3,13.3,14.3,15.3,16.3,17.3,18.3,19.3,20.6,21.6,22.6,23.6,24.6,25.6,26.6,27.6,28.6,29.6,30.10,31.10,32.10,33.10,34.10,35.10,36.10,37.10,38.15,39.15,40.15,41.15,42.15,43.15,44.15,45.16,46.16,47.16,48.16|17:0.1,1.1,2.1,3.1,4.1,5.1,6.1,7.1,8.1,9.1,10.1,11.3,12.3,13.3,14.3,15.3,16.3,17.3,18.3,19.3,20.5,21.6,22.6,23.6,24.6,25.6,26.6,27.6,28.6,29.6,30.10,31.10,32.10,33.10,34.10,35.10,36.10,37.10,38.15,39.15,40.15,41.15,42.15,43.15,44.15,45.16,46.16,47.16|18:1.1,2.1,3.1,4.1,5.1,6.1,7.1,8.1,9.1,10.1,11.3,12.3,13.3,14.3,15.3,16.3,17.3,18.3,19.5,20.5,21.5,22.5,23.6,24.6,25.6,26.6,27.6,28.6,29.6,30.10,31.10,32.10,33.10,34.10,35.10,36.10,37.14,38.14,39.14,40.14,41.15,42.15,43.15,44.15,45.16,46.16,47.16|19:2.1,3.1,4.1,5.1,6.1,7.1,8.1,9.1,10.1,11.1,12.3,13.3,14.3,15.3,16.3,17.3,18.5,19.5,20.5,21.5,22.5,23.5,24.6,25.6,26.6,27.6,28.6,29.6,30.12,31.12,32.10,33.10,34.10,35.10,36.14,37.14,38.14,39.14,40.14,41.14,42.14,43.15,44.15,45.15,46.16,47.16|20:2.1,3.1,4.1,7.1,8.1,9.1,10.1,11.2,12.3,13.3,14.3,15.3,16.3,17.5,18.5,19.5,20.5,21.5,22.5,23.5,24.5,25.6,26.6,27.6,28.6,29.12,30.12,31.12,32.12,33.12,34.12,35.14,36.14,37.14,38.14,39.14,40.14,41.14,42.14,43.14,44.14,46.16|21:3.1,8.1,9.2,10.2,11.2,12.2,13.3,14.3,15.3,16.3,17.5,18.5,19.5,20.5,21.5,22.5,23.5,24.5,25.5,26.6,27.6,28.12,29.12,30.12,31.12,32.12,33.12,34.12,35.13,36.14,37.14,38.14,39.14,40.14,41.14,42.14,43.14,44.14|22:7.2,8.2,9.2,10.2,11.2,12.2,13.2,14.3,15.3,16.5,17.5,18.5,19.5,20.5,21.5,22.5,23.5,24.5,25.5,26.11,27.11,28.12,29.12,30.12,31.12,32.12,33.12,34.12,35.13,36.13,37.13,38.14,39.14,40.14,41.14,42.14,43.14|23:5.2,6.2,7.2,8.2,9.2,10.2,11.2,12.2,13.2,14.2,15.5,16.5,17.5,18.5,19.5,20.5,21.5,22.5,23.5,24.5,25.11,26.11,27.11,28.12,29.12,30.12,31.12,32.12,33.12,34.12,35.13,36.13,37.13,38.13,39.14,40.14,41.14,42.14,43.14|24:5.2,6.2,7.2,8.2,9.2,10.2,11.2,12.2,16.5,17.5,18.5,19.5,20.5,21.5,22.5,23.5,24.5,25.11,26.11,27.11,28.12,29.12,30.12,31.12,32.12,33.12,34.12,35.13,36.13,37.13,38.13,39.13,40.14,41.14|25:4.2,5.2,6.2,7.2,8.2,9.2,10.2,11.2,17.5,18.5,19.5,20.5,21.5,22.5,23.5,24.11,25.11,26.11,27.11,28.11,29.12,30.12,31.12,32.12,33.12,34.13,35.13,36.13,37.13,38.13,39.13,40.13,41.14|26:5.2,6.2,7.2,8.2,9.2,10.2,11.2,18.5,19.5,20.5,21.5,22.5,23.11,24.11,25.11,26.11,27.11,28.11,29.12,30.12,31.12,32.12,33.12,34.13,35.13,36.13,37.13,38.13,39.13,40.13,41.13|27:5.2,6.2,7.2,8.2,9.2,10.2,11.2,19.5,20.5,21.5,22.5,23.11,24.11,25.11,26.11,27.11,28.11,29.11,30.12,31.12,32.12,33.12,34.13,35.13,36.13,37.13,38.13,39.13,40.13,41.13|28:6.2,7.2,8.2,9.2,10.2,11.2,23.11,24.11,25.11,26.11,27.11,28.11,29.11,30.12,31.12,32.12,34.13,35.13,36.13,37.13,38.13,39.13,40.13,41.13|29:7.2,8.2,9.2,10.2,11.2,23.11,24.11,25.11,26.11,27.11,28.11,29.11,40.13|30:7.2,10.2,11.2,24.11,25.11,26.11,27.11,28.11|31:11.2,24.11,25.11,26.11,27.11|32:26.11",
   cities:{"Астана": [29.94, 9.19], "Алматы": [36.56, 26.25], "Шымкент": [27.74, 28.23]}};
-/* Платформа белсенділігі: сайттың нақты қаралым статистикасы (соңғы 30 күн) */
-const LIVE = {data:null, busy:false};
-const liveHTML = () => `<div class="card live-card" id="liveCard" hidden>
-    <div class="panel-hd">
-      <div><h3><span class="live-dot"></span>${esc(T("live.t"))}</h3><p>${esc(T("live.d"))}</p></div>
-    </div>
-    <div class="live-grid">
-      <div class="live-nums" id="liveNums"></div>
-      <div class="live-chart"><div class="cbox sm"><canvas id="cLive"></canvas></div></div>
-      <div class="live-top"><small>${esc(T("live.top"))}</small><div id="liveTop"></div></div>
-    </div>
-  </div>`;
-function liveDays(byDay){
-  const MON = {Jan:0,Feb:1,Mar:2,Apr:3,May:4,Jun:5,Jul:6,Aug:7,Sep:8,Oct:9,Nov:10,Dec:11};
-  const map = {};
-  Object.keys(byDay||{}).forEach(k=>{
-    const m = String(k).match(/^[A-Z][a-z]{2} ([A-Z][a-z]{2}) (\d{1,2}) (\d{4})/) || String(k).match(/^(\d{4})-(\d{2})-(\d{2})/);
-    if(!m) return;
-    const key = MON[m[1]] !== undefined ? m[3]+"-"+String(MON[m[1]]+1).padStart(2,"0")+"-"+m[2].padStart(2,"0") : m[1]+"-"+m[2]+"-"+m[3];
-    map[key] = (map[key]||0) + (+byDay[k]||0);
-  });
-  const out = [], d = new Date();
-  for(let i=29;i>=0;i--){
-    const x = new Date(d.getFullYear(), d.getMonth(), d.getDate()-i);
-    const key = x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0");
-    out.push({key, day:x.getDate(), mon:x.getMonth(), v:map[key]||0});
-  }
-  return out;
-}
-function liveRender(){
-  const card = document.getElementById("liveCard"), st = LIVE.data;
-  if(!card || !st || !st.total) return;
-  const days = liveDays(st.byDay), today = days[days.length-1].v;
-  const best = days.reduce((a,b)=>b.v>a.v?b:a, days[0]);
-  const avg = st.total/30;
-  const num = (v,l) => `<div><b>${v}</b><span>${esc(l)}</span></div>`;
-  document.getElementById("liveNums").innerHTML =
-    num(nf(st.total), T("live.views")) + num(nf(today), T("live.today")) +
-    num(df(avg), T("live.avg")) + num(nf(best.v), T("live.best"));
-  const pages = Object.keys(st.byPage||{}).filter(k=>k!=="privacy" && SECTIONS.find(s=>s.id===k))
-    .map(k=>({k, v:st.byPage[k]})).sort((a,b)=>b.v-a.v).slice(0,5);
-  const mx = pages.length ? pages[0].v : 1;
-  document.getElementById("liveTop").innerHTML = pages.map(p=>`<a class="live-row" data-go="${p.k}">
-    <span>${esc(T(SECTIONS.find(s=>s.id===p.k).key))}</span><b>${nf(p.v)}</b><i style="width:${(p.v/mx*100).toFixed(1)}%"></i></a>`).join("");
-  card.hidden = false;
-  const el = document.getElementById("cLive"); if(!el) return;
-  const g = el.getContext("2d").createLinearGradient(0,0,0,210);
-  g.addColorStop(0, "rgba(10,91,255,.32)"); g.addColorStop(1, "rgba(10,91,255,0)");
-  const MS = (T("live.mon")||"").split(",");
-  mk("cLive",{type:"line",
-    data:{labels:days.map(d=>d.day+" "+(MS[d.mon]||"")),
-      datasets:[{data:days.map(d=>d.v),borderColor:"#0A5BFF",backgroundColor:g,fill:true,borderWidth:2.2,pointRadius:0,pointHoverRadius:4}]},
-    options:{maintainAspectRatio:false,interaction:{mode:"index",intersect:false},
-      plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>" "+nf(c.raw)+" "+T("live.unit")}}},
-      scales:{x:{grid:{display:false},border:{display:false},ticks:{maxTicksLimit:6,maxRotation:0}},y:Object.assign({},GRID,{beginAtZero:true})}}});
-}
-function liveInit(){
-  if(LIVE.data){ liveRender(); return; }
-  if(LIVE.busy) return;
-  LIVE.busy = true;
-  jsonp({action:"stats", days:30}, res=>{
-    LIVE.busy = false;
-    if(res && res.ok && res.stats){ LIVE.data = res.stats; liveRender(); }
-  }, 12000, ()=>{ LIVE.busy = false; });
-}
-
 /* Нүктелі Қазақстан картасы: бір түсті, қанықтығы көрсеткішке сай */
 const KZ_CITIES = [{key:"Астана", pre:"Астана"},{key:"Алматы", pre:"Алматы қ"},{key:"Шымкент", pre:"Шымкент"}];
 const KZ = {metric:"libs", pts:null};
@@ -5590,20 +5461,16 @@ P.home = () => {
       <div><b>${pf(DATA.country.readingPct)}</b><span>${T("h.st3")}</span></div>
     </div>
   </div>
-  ${liveHTML()}
   ${kzMapHTML()}
   <div class="grid g3" style="margin-bottom:20px">${cards}</div>
   <div class="grid g-2-1" style="margin-bottom:20px">
     ${panel("cHomeCmp",T("h.p1.t"),T("h.p1.d"),cv("cHomeCmp"))}
     ${panel("cHomeAgency",T("h.p2.t"),T("h.p2.d"),cv("cHomeAgency","sm"))}
   </div>
-  <div class="ph"><h2>${T("s14")}</h2></div>
-  <div class="grid g3">${DATA.events.slice(0,3).map(eventCard).join("")}</div>
   ${srcLine()}`;
 };
 P.home.charts = () => {
   kzMapInit();
-  liveInit();
   const t = TOT();
   const vals = KEYS.map(k=>chg(t[k].v,t[k].p));
   mk("cHomeCmp",{type:"bar",
@@ -6144,22 +6011,6 @@ function ev(x, field){
   const k = field + "_" + LANG;
   return x[k] || x[field] || "";
 }
-function eventCard(n){
-  const link = n.link && n.link !== "#"
-    ? `<a href="${esc(n.link)}" target="_blank" rel="noopener"
-         style="font-size:12px;font-weight:600;color:var(--blue);text-decoration:none">${T("s14.more")} →</a>` : "";
-  return `<article class="news-card">
-    <div class="news-date"><b>${esc(n.d)}</b><span>${esc(nm(n.m))}</span></div>
-    <div><h4>${esc(ev(n,"title"))}</h4><p>${esc(ev(n,"desc"))}</p>
-      <div class="news-meta"><span class="pill">${esc(nm(ev(n,"type")))}</span>${link}</div></div></article>`;
-}
-P.events = () => `
-  ${head(T("s14"),T("s14.desc"))}
-  ${DATA.events.length
-    ? `<div class="grid g2">${DATA.events.map(eventCard).join("")}</div>`
-    : `<div class="card" style="text-align:center;color:var(--muted)">${T("s14.empty")}</div>`}
-  ${srcLine()}`;
-P.events.charts = () => {};
 
 /* 15. Кітапханалар паспорты – Google Sheets («Паспорттар» парағы) арқылы толықтырылады.
    Кестеде дерек әлі болмаса, бет демо (үлгі) деректермен көрсетіледі. */
@@ -7479,7 +7330,7 @@ function buildYearData(B, yd){
   return D;
 }
 /* 2026-дан кейінгі жылдардағы ескерту: қай тоқсандар, қанша кітапхана, қай көрсеткіштер 2025 жылғы күйінде */
-const YEAR_NOCALC = ["method","publish","events","compare"];
+const YEAR_NOCALC = ["method","publish","compare"];
 function yearBanner(id){
   const m = DATA.meta;
   if(!m.yd || id==="passport") return "";
