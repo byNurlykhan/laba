@@ -1804,7 +1804,7 @@ function rpEdit(d){
     ${S.rmeta.forms[ptype].map((sec, i) => `<details class="cab-sec" open><summary><i>${i + 1}</i>${esc(sec.t)}</summary>
       <div class="cab-fgrid">${sec.f.map(x => {
         const pv = d.prev ? (x.t === "cond" ? (d.prev[x.id + "_has"] === "жоқ" ? "жоқ" : d.prev[x.id]) : d.prev[x.id]) : "";
-        return `<label class="fld${x.of ? " sub" : ""}${["text","multi","pair","cond"].indexOf(x.t) > -1 || x.id === "p_reporter" ? " wide" : ""}">
+        return `<label class="fld${x.of ? " sub" : ""}${["text","multi"].indexOf(x.t) > -1 || x.id === "p_reporter" ? " wide" : ""}">
         <span>${esc(x.l)}${x.req ? ` <i class="req">*</i>` : ` <em class="rp-opt">${esc(ct("rOptional"))}</em>`}</span>
         ${rpInput(x, val(x), dis)}
         <small class="fld-hint">${esc(ct("rUnit", {u: x.u}))}${x.h ? " / <b class='rule " + (x.h === "cum" ? "last" : "sum") + "'>" + esc(ct(x.h === "cum" ? "rCum" : "rMon")) + "</b>" : ""}${pv !== "" && pv != null ? " / " + esc(ct("rPrev", {v: rpFmt(x, pv)})) : ""}</small>

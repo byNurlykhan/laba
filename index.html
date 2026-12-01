@@ -1193,6 +1193,29 @@ select.pick{padding:8px 14px}
 .rp-dl{margin-bottom:16px}
 .rp-dl summary{cursor:pointer}
 .rp-dl .cab-fgrid{margin-top:12px}
+
+/* кабинет: блоктар арасындағы біркелкі аралық */
+#cabBody>*+*,#cabBody>div[id]:not(#rpDlBody)>*+*{margin-top:16px}
+#cabBody>.p-back:first-child{margin-top:0}
+#cabBody .p-tools,#cabBody .rp-dl{margin-bottom:0}
+#cabBody .p-tools{padding:0 2px;gap:10px 12px}
+#cabBody .p-tools .p-search{flex:2 1 280px;max-width:none}
+#cabBody .p-tools select.pick{flex:1 1 200px;max-width:340px;min-width:0}
+#cabBody .p-tools .p-count{flex:0 0 auto}
+.cab-lib{padding:16px 20px;gap:16px}
+.cab-lib-m span{display:block;margin-top:5px;line-height:1.4}
+.cab-lib-s{gap:5px}
+#rpEdit .inp.num{max-width:none}
+#rpEdit .cab-fgrid{gap:18px 22px}
+#rpEdit .cab-sec{padding:0 18px}
+#rpEdit .cab-sec[open]{padding-bottom:18px}
+#rpEdit .fld{gap:7px}
+#rpEdit .fld-hint{line-height:1.4}
+#cabBody .ph{margin-bottom:0}
+.cab-libs{gap:10px}
+.cab-tabs{width:100%;flex-wrap:nowrap;overflow-x:auto;gap:2px;scrollbar-width:thin}
+.cab-tabs a{padding:8px 11px;flex-shrink:0}
+.cab-form{gap:14px}
 </style>
 <script>
 /* Күн/түн режимі: сақталған таңдау, болмаса құрылғының баптауы */
