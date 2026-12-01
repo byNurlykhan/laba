@@ -1560,12 +1560,467 @@ VIEWS.archive.after = () => {
 };
 
 /* ─────────── Маршрутизатор ─────────── */
+/* ═══════════════════════════════════════════════════════════════
+   АЙЛЫҚ, ТОҚСАНДЫҚ, ЖЫЛДЫҚ ЕСЕП ЖӘНЕ ПАСПОРТ (Reports.gs)
+   ═══════════════════════════════════════════════════════════════ */
+Object.assign(CTX.kk, {
+  tQueue:"Қабылдау",
+  rTypes:"Есеп түрі", rMonth:"Айлық", rQuarter:"Тоқсандық", rYear:"Жылдық", rPassport:"Паспорт", rPeriod:"Кезең",
+  rDeadline:"Тапсыру мерзімі: {d}", rDeadlinePast:"Тапсыру мерзімі өтті: {d}",
+  rsNone:"Тапсырмады", rsLate:"Мерзімі өтті", rsDraft:"Жоба", rsSub:"Жіберілді", rsOk:"Қабылданды", rsRet:"Қайтарылды (ескертумен)",
+  rfAll:"Барлық күй", rfNone:"Тапсырмағандар", rfLate:"Мерзімі өткендер", rfSub:"Қабылдауды күтетіндер", rfOk:"Қабылданғандар", rfRet:"Қайтарылғандар", rfDraft:"Жобалар",
+  rDone:"Тапсырды: {a} / {b}", rLateN:"мерзімі өтті: {a}", rOpen:"Ашу", rFill:"Толтыру",
+  rOptional:"(міндетті емес)", rUnit:"Бірлігі: {u}", rCum:"Жыл басынан бергі жинақталған сан", rMon:"Тек осы айдың саны",
+  rPrev:"Өткен кезеңде: {v}", rCheck:"Тексеріп көріңіз: өткен кезеңмен салыстырғанда {a}%",
+  rYes:"Иә", rNo:"Жоқ", rChoose:"Таңдаңыз", rSave:"Жоба ретінде сақтау", rSend:"Жіберу", rSendAcc:"Сақтау және қабылдау",
+  rAccept:"Қабылдау", rReturn:"Ескертумен қайтару", rReturnQ:"Ескертуді жазыңыз (есепті толтырған әдіскер көреді):",
+  rLocked:"Есеп жіберілген: өзгертуге болмайды. Әдіскер ескертумен қайтарса, түзете аласыз.",
+  rLockedOk:"Есеп қабылданған. Өзгерту керек болса, бекітуші ескертумен қайтарады.",
+  rRetNote:"Әдіскердің ескертуі: {c}", rSubBy:"Жіберген: {n}, {d}", rRevBy:"Қараған: {n}, {d}", rUpdBy:"Соңғы өзгеріс: {n}, {d}",
+  rBin:"БСН: {b}", rNoBin:"БСН әлі енгізілмеген (паспортта толтырыңыз)",
+  rFormNote:"Жұлдызша қойылмаған өрістер міндетті емес. Бос өріс «мәлімет жоқ» дегенді білдіреді, 0 «шынымен нөл» дегенді білдіреді. Толық емес есепті жоба ретінде сақтай аласыз.",
+  rCalcT:"Есептелетін көрсеткіштер", rCalcNote:"Жүйе өзі есептейді: жылдық кітап беру мен келушілер – қабылданған 12 айлық есептің қосындысы, оқырмандар – желтоқсан айының есебінен. Бөлгіш бос немесе 0 болса, «–» көрсетіледі.",
+  rMonthsOk:"Қабылданған айлық есептер: {a} / 12", rDraftOk:"Жоба сақталды", rSentOk:"Есеп жіберілді", rAccOk:"Есеп қабылданды", rRetOk:"Есеп ескертумен қайтарылды",
+  rReqErr:"Міндетті өріс", rIntErr:"Бүтін сан енгізіңіз (0 немесе одан көп)", rDecErr:"Сан енгізіңіз (0 немесе одан көп)",
+  rBinErr:"БСН 12 цифрдан тұруы керек", rKatoErr:"ӘАОЖ коды 9 цифрдан тұруы керек", rMailErr:"E-mail дұрыс емес", rYearErr:"Жылды 4 санмен жазыңыз",
+  rOfErr:"«Соның ішінде» мәні жалпы саннан аспауы керек", rCondErr:"«Иә» таңдалса, санын жазу міндетті", rPairErr:"Екі тізімнен де таңдаңыз",
+  rFundErr:"Қор түрлерінің қосындысы жалпы қордан аспауы керек", rLibrErr:"Кітапханашы мамандар IV тоқсандағы нақты қызметкерлер санынан ({a}) аспауы керек",
+  rFix:"Қате өрістерді түзетіңіз", rWarnT:"Өткен кезеңмен салыстырғанда көп өзгерген өрістер (есепті бұғаттамайды):",
+  rQueueDesc:"Жіберілген есептер. Есепті ашып тексеріңіз: дұрыс болса – «Қабылдау», қате болса – ескертуін жазып қайтарыңыз.",
+  rQueueNone:"Қабылдауды күтіп тұрған есеп жоқ", rWarnBadge:"тексеру керек өріс бар",
+  rSumDesc:"Аудан мен облыс бойынша есептердің тапсырылуы және көрсеткіштер қосындысы. Сандар тек қабылданған есептерден қосылады, бос мән нөл деп саналмайды.",
+  rGroup:"Аймақ", rLibs:"Кітапхана", rAcc:"Қабылданды", rSub:"Жіберілді", rOther:"Жоба / қайтарылды", rNoneCol:"Тапсырмады", rLateCol:"Мерзімі өтті",
+  rWord:"Word", rExcel:"Excel (толық)", rDlT:"Тапсыру мерзімдері", rDlMonth:"Айлық есеп: келесі айдың күні", rDlQuarter:"Тоқсандық есеп пен паспорт: келесі айдың күні",
+  rDlYear:"Жылдық есеп: келесі жылдың күні (АА-КК)", rDlSave:"Мерзімдерді сақтау", rDlSaved:"Мерзімдер сақталды",
+  rSumTitle:"Кітапханалар есебінің жиынтығы", rDetTitle:"Кітапханалар бойынша толық деректер", rTotal:"Барлығы", rReporter:"Толтырған", rReviewer:"Қабылдаған",
+  rNoData:"Бұл кезеңге дерек жоқ"
+});
+const RS_PILL = {draft:["gray","rsDraft"], submitted:["warn","rsSub"], accepted:["ok","rsOk"], returned:["bad","rsRet"]};
+const rsPill = (s, late) => s && RS_PILL[s] ? `<span class="pill ${RS_PILL[s][0]}">${esc(ct(RS_PILL[s][1]))}</span>`
+  : `<span class="pill ${late ? "bad" : "gray"}">${esc(ct(late ? "rsLate" : "rsNone"))}</span>`;
+const RP_TYPES = [["month","rMonth"],["quarter","rQuarter"],["year","rYear"],["passport","rPassport"]];
+const RP_MAIN = {month:["m_users_total","m_users_new","m_visits","m_loans","m_events","m_e_use"],
+  quarter:["q_acquired","q_withdrawn","q_staff_actual","q_digitized","q_exp_total"],
+  year:["y_population","y_fund_total","y_staff_librarians","y_pc_public","y_area_total"], passport:[]};
+const MONTHS_KK = ["қаңтар","ақпан","наурыз","сәуір","мамыр","маусым","шілде","тамыз","қыркүйек","қазан","қараша","желтоқсан"];
+/* Таңдауға болатын кезеңдер (жаңасы басында) */
+function rpPeriods(ptype){
+  const d = new Date(), cy = d.getFullYear(), cm = d.getMonth() + 1, cq = Math.floor(d.getMonth() / 3) + 1, out = [], p2 = n => String(n).padStart(2, "0");
+  const start = (S.rmeta && S.rmeta.start) || 2026;
+  if(ptype === "month") for(let y = cy; y >= start; y--) for(let m = (y === cy ? cm : 12); m >= 1; m--) out.push([y + "-" + p2(m), y + " ж. " + MONTHS_KK[m - 1]]);
+  else if(ptype === "year") for(let y = cy; y >= start; y--) out.push([String(y), y + " жыл"]);
+  else for(let y = cy; y >= start; y--) for(let q = (y === cy ? cq : 4); q >= 1; q--) out.push([y + "-Q" + q, y + " ж. " + ROMAN[q] + " тоқсан"]);
+  return out;
+}
+/* Әдепкі кезең: ағымдағы есепті кезең (айлықта – өткен ай, жылдықта – өткен жыл, бірақ 2026-дан ерте емес) */
+function rpDefault(ptype){
+  const ps = rpPeriods(ptype);
+  if(ptype === "month" || ptype === "year") return (ps[1] || ps[0])[0];
+  return ps[0][0];
+}
+function needMeta(){
+  return S.rmeta ? Promise.resolve(S.rmeta) : api("rptMeta").then(r => { S.rmeta = r; return r; });
+}
+const rpFields = ptype => [].concat.apply([], ((S.rmeta && S.rmeta.forms[ptype]) || []).map(s => s.f));
+const rpField = (ptype, id) => rpFields(ptype).find(x => x.id === id);
+const rpNum = (v, frac) => { const s = String(v == null ? "" : v).replace(/[\s ]/g, "").replace(",", "."); return (frac ? /^\d+(\.\d+)?$/ : /^\d+$/).test(s) ? +s : null; };
+const rpFmt = (x, v) => {
+  if(v === "" || v == null) return "–";
+  if(x && ["int","dec","cond"].indexOf(x.t) > -1){ const n = rpNum(v, true); return n === null ? String(v) : (n % 1 ? String(n).replace(".", ",") : nf(n)); }
+  return String(v);
+};
+const fmtDate = s => { const m = String(s || "").match(/^(\d{4})-(\d\d)-(\d\d)/); return m ? m[3] + "." + m[2] + "." + m[1] : s; };
+function rpPicker(id){
+  if(!S.ptype) S.ptype = "month";
+  if(!S.rperiod || !rpPeriods(S.ptype).some(p => p[0] === S.rperiod)) S.rperiod = rpDefault(S.ptype);
+  return `<div class="card cab-period rp-pick" id="${id}">
+    <div class="seg" role="tablist" aria-label="${esc(ct("rTypes"))}">${RP_TYPES.map(t => `<button type="button" data-pt="${t[0]}" class="${t[0] === S.ptype ? "on" : ""}">${esc(ct(t[1]))}</button>`).join("")}</div>
+    <label>${esc(ct("rPeriod"))} <select class="pick" data-pp>${rpPeriods(S.ptype).map(p => `<option value="${p[0]}" ${p[0] === S.rperiod ? "selected" : ""}>${esc(p[1])}</option>`).join("")}</select></label>
+    <span class="cab-ptxt" data-dl></span></div>`;
+}
+function bindPicker(id, cb){
+  const box = document.getElementById(id); if(!box) return;
+  box.querySelectorAll("[data-pt]").forEach(b => b.addEventListener("click", () => {
+    S.ptype = b.dataset.pt; S.rperiod = rpDefault(S.ptype);
+    box.querySelectorAll("[data-pt]").forEach(x => x.classList.toggle("on", x === b));
+    box.querySelector("[data-pp]").innerHTML = rpPeriods(S.ptype).map(p => `<option value="${p[0]}" ${p[0] === S.rperiod ? "selected" : ""}>${esc(p[1])}</option>`).join("");
+    cb();
+  }));
+  box.querySelector("[data-pp]").addEventListener("change", e => { S.rperiod = e.target.value; cb(); });
+}
+const setDeadline = (id, r) => { const el = document.querySelector("#" + id + " [data-dl]"); if(el) el.textContent = ct(r.today > r.deadline ? "rDeadlinePast" : "rDeadline", {d: fmtDate(r.deadline)}); };
+
+/* ─── Кітапханалар тізімі және кезең бойынша есеп күйі ─── */
+VIEWS.cabinet = () => shell("cabinet", `${rpPicker("rpPick")}<div id="cabLibs"><div class="card p-empty">${esc(ct("wait"))}</div></div>`);
+VIEWS.cabinet.after = () => { needMeta().then(() => { bindPicker("rpPick", () => rpLoadList(true)); rpLoadList(false); }, err => { document.getElementById("cabLibs").innerHTML = `<div class="card p-empty">${esc(err.msg || err.error)}</div>`; }); };
+function rpLoadList(force){
+  const key = S.ptype + "|" + S.rperiod, box = document.getElementById("cabLibs");
+  if(S.rlist && S.rlistFor === key && !force){ setDeadline("rpPick", S.rlist); return rpDrawList(); }
+  box.innerHTML = `<div class="card p-empty">${esc(ct("wait"))}</div>`;
+  api("rptList", {ptype: S.ptype, period: S.rperiod}).then(r => { S.rlist = r; S.rlistFor = key; setDeadline("rpPick", r); rpDrawList(); },
+    err => { box.innerHTML = `<div class="card p-empty">${esc(err.msg || err.error)}</div>`; });
+}
+function rpDrawList(){
+  const box = document.getElementById("cabLibs"); if(!box) return;
+  const all = S.rlist.libs, done = all.filter(l => l.status === "submitted" || l.status === "accepted").length, late = all.filter(l => l.overdue).length;
+  const units = (S.units || []).filter(u => all.some(l => l.unit === u.id || ("O:" + l.region) === u.id || ("C:" + l.region) === u.id));
+  if(S.rstate == null) S.rstate = "";
+  box.innerHTML = `<div class="card cab-sum">
+      <div><span class="cab-k">${esc(S.rlist.label)}</span><b>${esc(S.me.unit_name || "")}</b><span class="cab-k">${esc(ct("libsN", {a: nf(all.length)}))}</span></div>
+      <div class="cab-prog"><div class="cab-prog-t">${esc(ct("rDone", {a: nf(done), b: nf(all.length)}))}${late ? ` / <b class="rp-late">${esc(ct("rLateN", {a: nf(late)}))}</b>` : ""}</div>${meter(all.length ? done / all.length : 0)}</div></div>
+    <div class="p-tools">
+      <label class="p-search">${svg(PI.search)}<input id="cabQ" type="search" placeholder="${esc(ct("search"))}" value="${esc(S.q)}"></label>
+      ${units.length > 1 ? `<select class="pick" id="cabUnit"><option value="">${esc(ct("allUnits"))}</option>${units.map(u => `<option value="${esc(u.id)}" ${S.unit === u.id ? "selected" : ""}>${esc(u.full)}</option>`).join("")}</select>` : ""}
+      <select class="pick" id="cabState">${[["","rfAll"],["none","rfNone"],["late","rfLate"],["submitted","rfSub"],["accepted","rfOk"],["returned","rfRet"],["draft","rfDraft"]].map(o => `<option value="${o[0]}" ${S.rstate === o[0] ? "selected" : ""}>${esc(ct(o[1]))}</option>`).join("")}</select>
+      <span class="p-count" id="cabCnt"></span></div>
+    <div id="cabList"></div>`;
+  const redraw = () => rpDrawRows();
+  document.getElementById("cabQ").addEventListener("input", e => { S.q = e.target.value; S.shown = 50; redraw(); });
+  const u = document.getElementById("cabUnit"); if(u) u.addEventListener("change", e => { S.unit = e.target.value; S.shown = 50; redraw(); });
+  document.getElementById("cabState").addEventListener("change", e => { S.rstate = e.target.value; S.shown = 50; redraw(); });
+  redraw();
+}
+function rpDrawRows(){
+  const q = S.q.trim().toLowerCase(), f = S.rstate;
+  const rows = S.rlist.libs.filter(l => (!q || (l.name + " " + l.district + " " + l.region).toLowerCase().indexOf(q) > -1)
+    && (!S.unit || l.unit === S.unit || ("O:" + l.region) === S.unit || ("C:" + l.region) === S.unit)
+    && (!f || (f === "none" ? !l.status : f === "late" ? l.overdue : l.status === f)));
+  const shown = rows.slice(0, S.shown), st = ST_NAME();
+  document.getElementById("cabCnt").textContent = nf(rows.length);
+  document.getElementById("cabList").innerHTML = rows.length ? `<div class="cab-libs">${shown.map(l => `
+    <a class="cab-lib card" href="#cabinet/r/${encodeURIComponent(l.id)}/${S.ptype}/${S.rperiod}">
+      <div class="cab-lib-m"><b>${esc(l.name)}</b><span>${esc([l.district || l.region, st[l.st] || ""].filter(Boolean).join(" / "))}</span></div>
+      <div class="cab-lib-s">${rsPill(l.status, l.overdue)}${l.status ? `<small>${esc(ct("updatedBy", {d: fmtTs(l.updated_at), n: l.updated_by}))}</small>` : ""}${l.warnings ? `<small class="rp-late">⚠ ${esc(ct("rWarnBadge"))}</small>` : ""}</div>
+      <span class="cbtn ${l.status === "accepted" || l.status === "submitted" ? "ghost" : "primary"} sm">${esc(ct(l.status ? "rOpen" : "rFill"))}</span></a>`).join("")}</div>
+    ${rows.length > shown.length ? `<button class="more-btn" id="cabMore">${esc(ct("more"))} (${nf(rows.length - shown.length)})</button>` : ""}`
+    : `<div class="card p-empty">${esc(ct("nothing"))}</div>`;
+  const m = document.getElementById("cabMore");
+  if(m) m.addEventListener("click", () => { S.shown += 100; rpDrawRows(); });
+}
+
+/* ─── Есеп формасы ─── */
+VIEWS.rpt = (p) => shell("cabinet", `<a class="p-back" href="#cabinet">${esc(ct("back"))}</a><div id="rpEdit"><div class="card p-empty">${esc(ct("wait"))}</div></div>`);
+VIEWS.rpt.after = (p) => {
+  const id = decodeURIComponent(p[2] || ""), ptype = p[3], period = p[4];
+  needMeta().then(() => api("rptGet", {id: id, ptype: ptype, period: period})).then(d => { S.ptype = d.ptype; S.rperiod = d.period; rpEdit(d); },
+    err => { document.getElementById("rpEdit").innerHTML = `<div class="card p-empty">${esc(err.msg || err.error)}</div>`; });
+};
+function rpInput(x, v, dis){
+  const nm = esc(x.id), d = dis ? " disabled" : "";
+  const sel = (name, opt, val) => `<select class="inp" name="${name}"${d}><option value="">${esc(ct("rChoose"))}</option>${opt.map(o => `<option ${o === val ? "selected" : ""}>${esc(o)}</option>`).join("")}</select>`;
+  switch(x.t){
+    case "text": return `<textarea class="inp" name="${nm}" rows="${String(v).length > 60 ? 3 : 1}"${d}>${esc(v)}</textarea>`;
+    case "sel": return sel(nm, x.opt, v);
+    case "yn": return sel(nm, ["иә","жоқ"], v);
+    case "pair": { const pv = String(v || "").split(/\s*\/\s*/); return `<div class="rp-pair">${sel(nm + "__a", x.opt[0], pv[0] || "")}${sel(nm + "__b", x.opt[1], pv[1] || "")}</div>`; }
+    case "multi": { const have = String(v || "").split(/\s*;\s*/); return `<div class="rp-multi">${x.opt.map(o => `<label class="chk"><input type="checkbox" name="${nm}" value="${esc(o)}" ${have.indexOf(o) > -1 ? "checked" : ""}${d}> ${esc(o)}</label>`).join("")}</div>`; }
+    case "cond": return `<div class="rp-cond" data-cond="${nm}">${sel(nm + "_has", ["иә","жоқ"], v.has || "")}
+      <input class="inp num" data-t="int" name="${nm}" inputmode="numeric" autocomplete="off" value="${esc(v.n === "" || v.n == null ? "" : nf(+v.n))}"${d || v.has !== "иә" ? " disabled" : ""}></div>`;
+    case "int": return `<input class="inp num" data-t="int" name="${nm}" inputmode="numeric" autocomplete="off" value="${esc(v === "" ? "" : (rpNum(v) === null ? v : nf(rpNum(v))))}"${d}>`;
+    case "dec": return `<input class="inp num" data-t="dec" name="${nm}" inputmode="decimal" autocomplete="off" value="${esc(String(v).replace(".", ","))}"${d}>`;
+    case "bin": case "kato": return `<input class="inp" name="${nm}" inputmode="numeric" maxlength="${x.t === "bin" ? 12 : 9}" autocomplete="off" value="${esc(v)}"${d}>`;
+    case "year": return `<input class="inp" name="${nm}" inputmode="numeric" maxlength="4" autocomplete="off" value="${esc(v)}"${d}>`;
+    default: return `<input class="inp" name="${nm}" type="${x.t === "email" ? "email" : "text"}" autocomplete="off" value="${esc(v)}"${d}>`;
+  }
+}
+/* Формадағы мәндерді жинау: сервер күтетін пішінде */
+function rpCollect(form, ptype){
+  const v = {};
+  rpFields(ptype).forEach(x => {
+    if(x.t === "multi") v[x.id] = [].slice.call(form.querySelectorAll('input[name="' + x.id + '"]:checked')).map(i => i.value).join("; ");
+    else if(x.t === "pair"){ const a = form.elements[x.id + "__a"].value, b = form.elements[x.id + "__b"].value; v[x.id] = a && b ? a + " / " + b : ""; }
+    else if(x.t === "cond"){ v[x.id + "_has"] = form.elements[x.id + "_has"].value; v[x.id] = form.elements[x.id].disabled ? "" : form.elements[x.id].value.trim(); }
+    else v[x.id] = (form.elements[x.id] ? form.elements[x.id].value : "").trim();
+  });
+  return v;
+}
+/* Тексеру (серверде де дәл осылай тексеріледі) */
+function rpCheck(ptype, vals, submit, q4){
+  const errs = {}, cy = new Date().getFullYear(), empty = v => v == null || String(v).trim() === "";
+  rpFields(ptype).forEach(x => {
+    const raw = String(vals[x.id] == null ? "" : vals[x.id]).trim();
+    if(x.t === "cond"){
+      const has = vals[x.id + "_has"];
+      if(!has){ if(submit && x.req) errs[x.id] = ct("rReqErr"); return; }
+      if(has === "иә"){ if(empty(raw)){ if(submit) errs[x.id] = ct("rCondErr"); } else if(rpNum(raw) === null) errs[x.id] = ct("rIntErr"); }
+      return;
+    }
+    if(empty(raw)){ if(submit && x.req) errs[x.id] = ct(x.t === "pair" ? "rPairErr" : "rReqErr"); return; }
+    if(x.t === "int" && rpNum(raw) === null) errs[x.id] = ct("rIntErr");
+    if(x.t === "dec" && rpNum(raw, true) === null) errs[x.id] = ct("rDecErr");
+    if(x.t === "bin" && !/^\d{12}$/.test(raw.replace(/\s/g, ""))) errs[x.id] = ct("rBinErr");
+    if(x.t === "kato" && !/^\d{9}$/.test(raw.replace(/\s/g, ""))) errs[x.id] = ct("rKatoErr");
+    if(x.t === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(raw)) errs[x.id] = ct("rMailErr");
+    if(x.t === "year" && (!/^\d{4}$/.test(raw) || +raw < 1800 || +raw > cy)) errs[x.id] = ct("rYearErr");
+  });
+  rpFields(ptype).forEach(x => {
+    if(!x.of || errs[x.id] || errs[x.of]) return;
+    const a = rpNum(vals[x.id], true), b = rpNum(vals[x.of], true);
+    if(a !== null && b !== null && a > b) errs[x.id] = ct("rOfErr");
+  });
+  if(ptype === "year"){
+    const t = rpNum(vals.y_fund_total), s = ["y_fund_books","y_fund_periodicals","y_fund_av","y_fund_electronic"].reduce((a, k) => a + (rpNum(vals[k]) || 0), 0);
+    if(t !== null && s > t && !errs.y_fund_books) errs.y_fund_books = ct("rFundErr");
+    const l = rpNum(vals.y_staff_librarians), q = rpNum(q4);
+    if(l !== null && q !== null && l > q && !errs.y_staff_librarians) errs.y_staff_librarians = ct("rLibrErr", {a: nf(q)});
+  }
+  return errs;
+}
+function rpWarns(ptype, vals, prev, period){
+  if(!prev) return {};
+  const jan = ptype === "month" && /-01$/.test(period), out = {};
+  rpFields(ptype).forEach(x => {
+    if(["int","dec","cond"].indexOf(x.t) < 0 || (jan && x.h === "cum")) return;
+    const a = rpNum(vals[x.id], true), b = rpNum(prev[x.id], true);
+    if(a === null || b === null || !b) return;
+    const r = (a - b) / b;
+    if(Math.abs(r) > 0.5) out[x.id] = Math.round(r * 100);
+  });
+  return out;
+}
+function rpEdit(d){
+  const box = document.getElementById("rpEdit"), st = ST_NAME(), meta = d.meta || {};
+  const ptype = d.ptype, src = Object.keys(d.values || {}).length ? d.values : (d.prefill || {});
+  const dis = !d.canEdit, late = !d.status && d.today > d.deadline;
+  const val = x => x.t === "cond" ? {has: src[x.id + "_has"] || "", n: src[x.id] || ""} : (src[x.id] == null ? "" : String(src[x.id]));
+  const lines = [];
+  if(meta.submitted_at) lines.push(ct("rSubBy", {n: meta.submitted_by, d: fmtTs(meta.submitted_at)}));
+  if(meta.reviewed_at && d.status !== "draft") lines.push(ct("rRevBy", {n: meta.reviewed_by, d: fmtTs(meta.reviewed_at)}));
+  if(meta.updated_at) lines.push(ct("rUpdBy", {n: meta.updated_by, d: fmtTs(meta.updated_at)}));
+  const canReview = d.canApprove && (d.status === "submitted" || d.status === "accepted");
+  const tLabel = ct((RP_TYPES.find(t => t[0] === ptype) || [0, ""])[1]);
+  box.innerHTML = `
+  <div class="card cab-ed-hd">
+    <div><span class="pill">${esc(st[d.lib.st] || "")}</span> <span class="pill gray">${esc(d.lib.region + (d.lib.district ? ", " + d.lib.district : ""))}</span>
+      <h1>${esc(d.lib.name)}</h1>
+      <p class="cab-k"><b>${esc(tLabel)}</b> / ${esc(d.label)} / ${rsPill(d.status, late)}</p>
+      <p class="cab-k">${esc(ct(d.today > d.deadline ? "rDeadlinePast" : "rDeadline", {d: fmtDate(d.deadline)}))} / ${esc(d.bin ? ct("rBin", {b: d.bin}) : ct("rNoBin"))}</p>
+      ${lines.length ? `<p class="cab-k">${lines.map(esc).join(" / ")}</p>` : ""}
+      ${d.status === "returned" && meta.comment ? `<div class="cab-warn">↩ ${esc(ct("rRetNote", {c: meta.comment}))}</div>` : ""}
+      ${dis ? `<div class="cab-warn">${esc(ct(d.status === "accepted" ? "rLockedOk" : "rLocked"))}</div>` : ""}</div>
+  </div>
+  <form class="card cab-form" id="rpForm" novalidate>
+    <p class="cab-note">${esc(ct("rFormNote"))}</p>
+    ${S.rmeta.forms[ptype].map((sec, i) => `<details class="cab-sec" open><summary><i>${i + 1}</i>${esc(sec.t)}</summary>
+      <div class="cab-fgrid">${sec.f.map(x => {
+        const pv = d.prev ? (x.t === "cond" ? (d.prev[x.id + "_has"] === "жоқ" ? "жоқ" : d.prev[x.id]) : d.prev[x.id]) : "";
+        return `<label class="fld${x.of ? " sub" : ""}${["text","multi","pair","cond"].indexOf(x.t) > -1 || x.id === "p_reporter" ? " wide" : ""}">
+        <span>${esc(x.l)}${x.req ? ` <i class="req">*</i>` : ` <em class="rp-opt">${esc(ct("rOptional"))}</em>`}</span>
+        ${rpInput(x, val(x), dis)}
+        <small class="fld-hint">${esc(ct("rUnit", {u: x.u}))}${x.h ? " / <b class='rule " + (x.h === "cum" ? "last" : "sum") + "'>" + esc(ct(x.h === "cum" ? "rCum" : "rMon")) + "</b>" : ""}${pv !== "" && pv != null ? " / " + esc(ct("rPrev", {v: rpFmt(x, pv)})) : ""}</small>
+        <small class="fld-warn" data-warn="${esc(x.id)}"></small>
+        <small class="fld-err" data-err="${esc(x.id)}"></small></label>`; }).join("")}</div></details>`).join("")}
+    ${dis && !canReview ? "" : `<div class="cab-actions">
+      <a class="cbtn ghost" href="#cabinet">${esc(ct("cancel"))}</a>
+      ${canReview ? `<button class="cbtn ghost" type="button" id="rpRet">↩ ${esc(ct("rReturn"))}</button>` : ""}
+      ${d.canApprove && d.status === "submitted" ? `<button class="cbtn primary" type="button" id="rpAcc">✓ ${esc(ct("rAccept"))}</button>` : ""}
+      ${!dis && ["", "draft", "returned"].indexOf(d.status) > -1 ? `<button class="cbtn ghost" type="button" id="rpDraft">${esc(ct("rSave"))}</button>
+      <button class="cbtn primary" type="submit">${esc(ct(d.canApprove ? "rSendAcc" : "rSend"))}</button>` : ""}
+      ${!dis && (d.status === "submitted" || d.status === "accepted") && d.canApprove ? `<button class="cbtn ghost" type="submit">${esc(ct("rSendAcc"))}</button>` : ""}</div>`}
+  </form>
+  ${ptype === "year" ? rpCalcBlock(d) : ""}`;
+  const form = document.getElementById("rpForm");
+  form.querySelectorAll(".num").forEach(i => i.addEventListener("input", () => {
+    if(i.dataset.t === "int"){
+      const pos = i.value.length - i.selectionStart, raw = i.value.replace(/\D/g, "");
+      i.value = raw ? nf(+raw) : ""; try{ i.setSelectionRange(i.value.length - pos, i.value.length - pos); }catch(e){}
+    } else i.value = i.value.replace(/[^\d.,]/g, "");
+  }));
+  form.querySelectorAll("[data-cond]").forEach(c => {
+    const s = c.querySelector("select"), n = c.querySelector("input");
+    s.addEventListener("change", () => { n.disabled = dis || s.value !== "иә"; if(n.disabled) n.value = ""; else n.focus(); });
+  });
+  const showWarn = () => {
+    const w = rpWarns(ptype, rpCollect(form, ptype), d.prev, d.period);
+    form.querySelectorAll("[data-warn]").forEach(el => { const k = el.dataset.warn; el.textContent = w[k] != null ? "⚠ " + ct("rCheck", {a: (w[k] > 0 ? "+" : "") + w[k]}) : ""; });
+    return w;
+  };
+  form.addEventListener("input", e => { const n = (e.target.name || "").replace(/(__a|__b|_has)$/, ""); if(!n) return; e.target.classList.remove("bad"); const er = form.querySelector('[data-err="' + n + '"]'); if(er) er.textContent = ""; });
+  form.addEventListener("change", showWarn);
+  showWarn();
+  const showErr = errs => {
+    form.querySelectorAll("[data-err]").forEach(el => { el.textContent = errs[el.dataset.err] || ""; const lab = el.closest(".fld"); if(lab) lab.classList.toggle("bad", !!errs[el.dataset.err]); });
+    const first = form.querySelector(".fld.bad");
+    if(first){ const det = first.closest("details"); if(det) det.open = true; first.scrollIntoView({block: "center"}); }
+  };
+  const send = mode => {
+    const vals = rpCollect(form, ptype), errs = rpCheck(ptype, vals, mode !== "draft", d.q4staff);
+    showErr(errs);
+    if(Object.keys(errs).length){ toast(ct("rFix"), "bad"); return; }
+    const w = showWarn(), wk = Object.keys(w);
+    const what = mode === "draft" ? ct("rSave") : ct(d.canApprove ? "rSendAcc" : "rSend");
+    modal(ct("confirmTitle"), `<p class="cab-p"><b>${esc(d.lib.name)}</b><br>${esc(tLabel + " / " + d.label)} → <b>${esc(what)}</b></p>
+      ${wk.length ? `<div class="cab-warn">⚠ ${esc(ct("rWarnT"))}<br>${wk.slice(0, 12).map(k => esc(rpField(ptype, k).l + ": " + (w[k] > 0 ? "+" : "") + w[k] + "%")).join("<br>")}</div>` : ""}
+      <p class="cab-note">${esc(ct("confirmDesc"))}</p>`, [[ct("cancel"), "", "ghost"], [ct("confirm"), "ok", "primary"]]).then(v => {
+      if(v !== "ok") return;
+      const btn = mode === "draft" ? document.getElementById("rpDraft") : form.querySelector("button[type=submit]"); busy(btn, true);
+      api("rptSave", {id: d.lib.id, ptype: ptype, period: d.period, values: vals, mode: mode, op: uid()}).then(res => {
+        toast(res.nochange ? ct("nochange") : ct({draft: "rDraftOk", submitted: "rSentOk", accepted: "rAccOk"}[res.status] || "saved"), res.nochange ? "warn" : "ok");
+        S.rlist = null; go("cabinet");
+      }, err => { busy(btn, false); if(err && err.fields) showErr(err.fields); toast(err.msg || err.error, "bad"); });
+    });
+  };
+  form.addEventListener("submit", e => { e.preventDefault(); send("submit"); });
+  const dr = document.getElementById("rpDraft"); if(dr) dr.addEventListener("click", () => send("draft"));
+  const review = (decision, comment) => api("rptReview", {id: d.lib.id, ptype: ptype, period: d.period, decision: decision, comment: comment || ""})
+    .then(() => { toast(ct(decision === "accept" ? "rAccOk" : "rRetOk")); S.rlist = null; go("cabinet/queue"); }, err => { if(err && err.fields) showErr(err.fields); toast(err.msg || err.error, "bad"); });
+  const ac = document.getElementById("rpAcc"); if(ac) ac.addEventListener("click", () => review("accept"));
+  const rt = document.getElementById("rpRet");
+  if(rt) rt.addEventListener("click", () => {
+    modal(ct("rReturn"), `<p class="cab-p">${esc(ct("rReturnQ"))}</p><textarea class="inp" id="retC" rows="3"></textarea>`, [[ct("cancel"), "", "ghost"], [ct("rReturn"), "ok", "primary"]]).then(v => {
+      if(v !== "ok") return;
+      const c = ((modal.vals || {}).retC || "").trim();
+      if(!c){ toast(ct("rReturnQ"), "bad"); return; }
+      review("return", c);
+    });
+  });
+}
+function rpCalcBlock(d){
+  const n = Object.keys(d.months || {}).length;
+  return `<div class="card"><h3 class="cab-h3">${esc(ct("rCalcT"))}</h3>
+    <p class="cab-k">${esc(ct("rMonthsOk", {a: n}))}</p>
+    <div class="scroll-x"><table class="tbl"><tbody>${S.rmeta.calc.map(c => `<tr><td>${esc(c.l)}<br><small class="cab-k">${esc(c.d)}</small></td><td class="v"><b>${esc(String((d.calc || {})[c.id] || "–").replace(".", ","))}</b></td></tr>`).join("")}</tbody></table></div>
+    <p class="cab-note">${esc(ct("rCalcNote"))}</p></div>`;
+}
+
+/* ─── Қабылдау кезегі ─── */
+VIEWS.queue = () => shell("cabinet/queue", `
+  <div class="ph"><h2>${esc(ct("tQueue"))}</h2><p>${esc(ct("rQueueDesc"))}</p></div>
+  <div id="qBox"><div class="card p-empty">${esc(ct("wait"))}</div></div>`);
+VIEWS.queue.after = () => {
+  needMeta().then(() => api("rptQueue")).then(r => {
+    const box = document.getElementById("qBox"); if(!box) return;
+    if(!r.rows.length){ box.innerHTML = `<div class="card p-empty">✓ ${esc(ct("rQueueNone"))}</div>`; return; }
+    const lbl = x => { const t = RP_TYPES.find(t => t[0] === x.ptype); const p = rpPeriods(x.ptype).find(p => p[0] === x.period); return ct(t ? t[1] : "") + " / " + (p ? p[1] : x.period); };
+    box.innerHTML = `<div class="card scroll-x" style="padding:8px"><table class="tbl"><thead><tr><th>${esc(ct("lib"))}</th><th>${esc(ct("rPeriod"))}</th><th>${esc(ct("sentAt"))}</th><th></th></tr></thead>
+      <tbody>${r.rows.map(x => `<tr><td><b>${esc(x.name)}</b><br><small class="cab-k">${esc(x.region + (x.district ? ", " + x.district : ""))}</small></td>
+        <td class="nw">${esc(lbl(x))}${x.warnings ? `<br><small class="rp-late">⚠ ${esc(ct("rWarnBadge"))}</small>` : ""}</td>
+        <td>${esc(fmtTs(x.submitted_at))}<br><small class="cab-k">${esc(x.submitted_by)}</small></td>
+        <td><a class="cbtn primary sm" href="#cabinet/r/${encodeURIComponent(x.id)}/${x.ptype}/${x.period}">${esc(ct("check"))}</a></td></tr>`).join("")}</tbody></table></div>`;
+  }, err => { document.getElementById("qBox").innerHTML = `<div class="card p-empty">${esc(err.msg || err.error)}</div>`; });
+};
+
+/* ─── Жиынтық, экспорт және мерзімдер ─── */
+VIEWS.summary = () => {
+  const units = (S.units || []).filter(u => u.type !== "republic" || ["admin", "staff"].indexOf(S.me.role) > -1);
+  return shell("cabinet/summary", `
+  <div class="ph"><h2>${esc(ct("tSum"))}</h2><p>${esc(ct("rSumDesc"))}</p></div>
+  ${rpPicker("rsPick")}
+  <div class="card cab-period">
+    ${units.length > 1 ? `<select class="pick" id="sUnit"><option value="">${esc(ct("allUnits"))}</option>${units.map(u => `<option value="${esc(u.id)}" ${S.sumUnit === u.id ? "selected" : ""}>${esc(u.full)}</option>`).join("")}</select>` : ""}
+    <span class="cab-actions" style="margin-left:auto"><button class="cbtn ghost sm" id="sXls">${esc(ct("rExcel"))}</button><button class="cbtn ghost sm" id="sDoc">⬇ ${esc(ct("rWord"))}</button></span>
+  </div>
+  ${S.me.role === "admin" ? `<details class="card rp-dl" id="rpDl"><summary><b>${esc(ct("rDlT"))}</b></summary><div id="rpDlBody"></div></details>` : ""}
+  <div id="sBox"><div class="card p-empty">${esc(ct("wait"))}</div></div>`);
+};
+VIEWS.summary.after = () => {
+  const params = extra => Object.assign({ptype: S.ptype, period: S.rperiod, unit: S.sumUnit || ""}, extra || {});
+  const load = () => {
+    const box = document.getElementById("sBox"); box.innerHTML = `<div class="card p-empty">${esc(ct("wait"))}</div>`;
+    api("rptSummary", params()).then(r => { S.rsum = r; setDeadline("rsPick", r); rpDrawSum(r); }, err => { box.innerHTML = `<div class="card p-empty">${esc(err.msg || err.error)}</div>`; });
+  };
+  needMeta().then(() => {
+    bindPicker("rsPick", load);
+    const su = document.getElementById("sUnit"); if(su) su.addEventListener("change", e => { S.sumUnit = e.target.value; load(); });
+    document.getElementById("sBox").addEventListener("click", e => {
+      const a = e.target.closest("[data-unit]"); if(!a) return;
+      e.preventDefault(); S.sumUnit = a.dataset.unit; if(su) su.value = S.sumUnit; load();
+    });
+    const xb = document.getElementById("sXls");
+    xb.addEventListener("click", () => { busy(xb, true);
+      api("rptSummary", params({withLibs: true})).then(r => rpXlsx(r)).then(() => busy(xb, false), err => { busy(xb, false); toast(err.msg || err.error || err.message, "bad"); }); });
+    const db = document.getElementById("sDoc");
+    db.addEventListener("click", () => { if(!S.rsum) return; busy(db, true);
+      Promise.all([needDOCX(), needLogo()]).then(() => rpDocx(S.rsum)).then(() => busy(db, false), err => { busy(db, false); toast(String(err && err.message || err), "bad"); }); });
+    if(document.getElementById("rpDl")) rpDeadlines();
+    load();
+  });
+};
+const rpScope = () => { const u = (S.units || []).find(x => x.id === S.sumUnit); return u ? u.full : (S.me.unit_name || ""); };
+const rpMainOf = ptype => (RP_MAIN[ptype] || []).map(id => rpField(ptype, id)).filter(Boolean);
+function rpDrawSum(r){
+  const box = document.getElementById("sBox"); if(!box) return;
+  const main = rpMainOf(r.ptype), t = r.total, calc = r.ptype === "year" ? S.rmeta.calc : [];
+  const done = x => x.accepted + x.submitted, pct = x => x.libs ? done(x) / x.libs : 0;
+  const num = (x, id) => x.n && x.n[id] ? rpFmt(rpField(r.ptype, id), x.sums[id]) : "–";
+  const line = (x, drill) => `<tr${drill ? "" : ' class="cab-tot"'}><td>${drill && r.by !== "lib" ? `<a href="#" data-unit="${esc(x.id)}">${esc(x.name)}</a>` : `<b>${esc(x.name)}</b>`}</td>
+    <td class="v">${nf(x.libs)}</td><td class="v ok">${nf(x.accepted)}</td><td class="v">${nf(x.submitted)}</td><td class="v">${nf(x.draft)}</td><td class="v">${nf(x.none)}</td><td class="v bad">${nf(x.overdue)}</td>
+    <td style="min-width:110px">${meter(pct(x))}<small class="cab-k">${pf(pct(x) * 100)}</small></td>
+    ${main.map(f => `<td class="v">${esc(num(x, f.id))}</td>`).join("")}${calc.map(c => `<td class="v">${esc(String((x.calc || {})[c.id] || "–").replace(".", ","))}</td>`).join("")}</tr>`;
+  box.innerHTML = `<div class="card cab-sum">
+      <div><span class="cab-k">${esc(r.label)}</span><b>${esc(rpScope())}</b><span class="cab-k">${esc(ct("libsN", {a: nf(t.libs)}))}</span></div>
+      <div class="cab-prog"><div class="cab-prog-t">${esc(ct("rDone", {a: nf(done(t)), b: nf(t.libs)}))}${t.overdue ? ` / <b class="rp-late">${esc(ct("rLateN", {a: nf(t.overdue)}))}</b>` : ""}</div>${meter(pct(t))}</div></div>
+    <div class="card scroll-x" style="padding:8px"><table class="tbl cab-sumt"><thead><tr><th>${esc(ct("rGroup"))}</th>
+      <th style="text-align:right">${esc(ct("rLibs"))}</th><th style="text-align:right">${esc(ct("rAcc"))}</th><th style="text-align:right">${esc(ct("rSub"))}</th>
+      <th style="text-align:right">${esc(ct("rOther"))}</th><th style="text-align:right">${esc(ct("rNoneCol"))}</th><th style="text-align:right">${esc(ct("rLateCol"))}</th><th></th>
+      ${main.map(f => `<th style="text-align:right" title="${esc(f.l)}">${esc(f.l)}</th>`).join("")}${calc.map(c => `<th style="text-align:right" title="${esc(c.d)}">${esc(c.l)}</th>`).join("")}</tr></thead>
+      <tbody>${r.groups.map(x => line(x, true)).join("")}${line(Object.assign({}, t, {name: ct("rTotal")}), false)}</tbody></table></div>
+    ${calc.length ? `<p class="cab-note">${esc(ct("rCalcNote"))}</p>` : ""}`;
+}
+function rpXlsx(r){
+  const fs = rpFields(r.ptype), calc = r.ptype === "year" ? S.rmeta.calc : [];
+  const ids = []; fs.forEach(x => { if(x.t === "cond") ids.push([x.id + "_has", x.l + " (иә/жоқ)", null]); ids.push([x.id, x.l + " (" + x.u + ")", x]); });
+  const stName = s => s ? ct(RS_PILL[s][1]) : ct("rsNone");
+  const head = ["№", ct("lib"), ct("region"), "Аудан / қала", "БСН", ct("state")].concat(ids.map(i => i[1])).concat(calc.map(c => c.l)).concat([ct("rReporter"), ct("when"), ct("rReviewer")]);
+  const xv = (x, v) => { if(v === "" || v == null) return ""; if(x && ["int","dec","cond"].indexOf(x.t) > -1){ const n = rpNum(v, true); return n === null ? v : n; } return v; };
+  const aoa = [[ct("rDetTitle")], [r.label], [rpScope()], [], head]
+    .concat((r.libs || []).map((x, i) => [i + 1, x.name, x.region, x.district, x.bin, stName(x.status)].concat(ids.map(id => xv(id[2], x.v[id[0]])))
+      .concat(calc.map(c => x.calc ? x.calc[c.id] : "")).concat([x.reporter, fmtTs(x.updated_at), x.reviewed_by])))
+    .concat([[], [ct("genDate", {d: fmtTs(stamp())})], [ct("genBy", {n: S.me.full_name})]]);
+  const cols = [5, 46, 22, 22, 15, 14].concat(ids.map(() => 16)).concat(calc.map(() => 14)).concat([28, 16, 26]);
+  return excelBook(ct("rDetTitle").slice(0, 30), aoa, {title: 0, head: 4, cols: cols})
+    .then(wb => saveBook(wb, "laba-esep-" + r.ptype + "-" + r.period + "-" + stamp().slice(0, 10) + ".xlsx"));
+}
+function rpDocx(r){
+  const D = window.docx, F = "Times New Roman", main = rpMainOf(r.ptype), calc = r.ptype === "year" ? S.rmeta.calc : [];
+  const txt = (t, o) => new D.TextRun(Object.assign({text: String(t == null ? "" : t), font: F, size: 18}, o || {}));
+  const par = (runs, o) => new D.Paragraph(Object.assign({children: Array.isArray(runs) ? runs : [runs], spacing: {after: 40}}, o || {}));
+  const bd = {style: D.BorderStyle.SINGLE, size: 4, color: "94A3B8"}, borders = {top: bd, bottom: bd, left: bd, right: bd};
+  const cell = (t, o) => new D.TableCell({borders: borders, margins: {top: 30, bottom: 30, left: 60, right: 60}, shading: o && o.fill ? {fill: o.fill} : undefined,
+    children: [par(txt(t, {bold: !!(o && o.bold), size: 15}), {alignment: o && o.right ? D.AlignmentType.RIGHT : D.AlignmentType.LEFT, spacing: {after: 0}})]});
+  const num = (x, id) => x.n && x.n[id] ? rpFmt(rpField(r.ptype, id), x.sums[id]) : "–";
+  const hd = [ct("rGroup"), ct("rLibs"), ct("rAcc"), ct("rSub"), ct("rOther"), ct("rNoneCol"), ct("rLateCol")].concat(main.map(f => f.l)).concat(calc.map(c => c.l));
+  const row = (x, b) => new D.TableRow({cantSplit: true, children: [cell(x.name, {bold: b})].concat([x.libs, x.accepted, x.submitted, x.draft, x.none, x.overdue].map(n => cell(nf(n), {right: true, bold: b})))
+    .concat(main.map(f => cell(num(x, f.id), {right: true, bold: b}))).concat(calc.map(c => cell(String((x.calc || {})[c.id] || "–").replace(".", ","), {right: true, bold: b})))});
+  const doc = new D.Document({creator: "LABA", title: ct("rSumTitle"), styles: {default: {document: {run: {font: F, size: 20}}}},
+    sections: [{properties: {page: {size: {orientation: D.PageOrientation.LANDSCAPE}, margin: {top: 900, bottom: 900, left: 900, right: 900}}},
+      headers: logoHeader(D),
+      footers: {default: new D.Footer({children: [par([txt("LABA / " + ct("rSumTitle") + " / " + stamp() + "   ", {size: 14}), new D.TextRun({children: [D.PageNumber.CURRENT, " / ", D.PageNumber.TOTAL_PAGES], font: F, size: 14})], {alignment: D.AlignmentType.RIGHT})]})},
+      children: [
+        par(txt("ҚАЗАҚСТАН РЕСПУБЛИКАСЫНЫҢ ҰЛТТЫҚ КІТАПХАНАСЫ / ҒЫЛЫМИ-ӘДІСТЕМЕЛІК ҚЫЗМЕТ", {size: 16, color: "475569"}), {alignment: D.AlignmentType.CENTER}),
+        par(txt(ct("rSumTitle"), {bold: true, size: 28}), {alignment: D.AlignmentType.CENTER, spacing: {before: 100, after: 80}}),
+        par(txt(r.label), {alignment: D.AlignmentType.CENTER}),
+        par(txt(rpScope()), {alignment: D.AlignmentType.CENTER, spacing: {after: 160}}),
+        new D.Table({width: {size: 100, type: D.WidthType.PERCENTAGE},
+          rows: [new D.TableRow({tableHeader: true, children: hd.map((h, i) => cell(h, {bold: true, fill: "DBEAFE", right: i > 0}))})]
+          .concat(r.groups.map(x => row(x, false))).concat([row(Object.assign({}, r.total, {name: ct("rTotal")}), true)])}),
+        par(txt(ct("rSumDesc"), {size: 16, color: "475569"}), {spacing: {before: 120}})]
+        .concat(calc.length ? [par(txt(ct("rCalcNote"), {size: 16, color: "475569"}))] : [])
+        .concat([par(txt(ct("genDate", {d: fmtTs(stamp())}), {size: 18})),
+        par(txt(ct("genBy", {n: S.me.full_name + (S.me.institution ? ", " + S.me.institution : "")}), {size: 18}))])}]});
+  return D.Packer.toBlob(doc).then(blob => saveBlob(blob, "laba-esep-" + r.ptype + "-" + r.period + "-" + stamp().slice(0, 10) + ".docx"));
+}
+function rpDeadlines(){
+  const body = document.getElementById("rpDlBody"), dl = S.rmeta.deadlines;
+  body.innerHTML = `<form class="cab-fgrid" id="dlForm">
+    <label class="fld"><span>${esc(ct("rDlMonth"))}</span><input class="inp" name="month_day" inputmode="numeric" value="${esc(dl.month_day)}"></label>
+    <label class="fld"><span>${esc(ct("rDlQuarter"))}</span><input class="inp" name="quarter_day" inputmode="numeric" value="${esc(dl.quarter_day)}"></label>
+    <label class="fld"><span>${esc(ct("rDlYear"))}</span><input class="inp" name="year_date" value="${esc(dl.year_date)}"></label>
+    <div class="cab-actions wide"><button class="cbtn primary sm" type="submit">${esc(ct("rDlSave"))}</button></div></form>`;
+  document.getElementById("dlForm").addEventListener("submit", e => {
+    e.preventDefault(); const f = e.target, btn = f.querySelector("button"); busy(btn, true);
+    api("rptDeadlinesSave", {month_day: f.month_day.value, quarter_day: f.quarter_day.value, year_date: f.year_date.value.trim()})
+      .then(r => { busy(btn, false); S.rmeta.deadlines = r.deadlines; S.rlist = null; toast(ct("rDlSaved")); }, err => { busy(btn, false); toast(err.msg || err.error, "bad"); });
+  });
+}
+
 function route(hash){
   const p = String(hash || "").split("/");
   if(p[0] === "login") return S.token ? ["cabinet", p] : ["login", p];
   if(!S.token) return ["login", p];
   if(p[0] === "cabinet"){
     if(p[1] === "lib") return ["lib", p];
+    if(p[1] === "r") return ["rpt", p];
     if(p[1] === "history") return ["history", p];
     if(p[1] === "reports") return ["reports", p];
     if(p[1] === "queue") return ["queue", p];

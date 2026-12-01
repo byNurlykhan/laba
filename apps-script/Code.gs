@@ -934,7 +934,9 @@ function cabDispatch_(b) {
     case 'libReqSave': return libReqSave_(u, b);
     case 'libReqDecide': return libReqDecide_(u, b);
     case 'archive': cabNeed_(u, 'admin'); return archiveYear_(u, Number(b.year), !!b.overwrite);
-    default: throw cabErr_('bad_action', 'Белгісіз әрекет');
+    default:
+      if (a.indexOf('rpt') === 0) return rptDispatch_(u, b, a);   // айлық/тоқсандық/жылдық есеп және паспорт (Reports.gs)
+      throw cabErr_('bad_action', 'Белгісіз әрекет');
   }
 }
 
