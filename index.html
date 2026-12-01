@@ -22,7 +22,7 @@
   --shadow-mid:0 14px 44px rgba(37,99,235,.12);
   --sidebar:264px;
   /* күн режимі */
-  --page:#F8FAFC;--card:#fff;--soft:var(--soft);--soft2:#DBEAFE;--soft-line:var(--soft-line);--faint:var(--faint);
+  --page:#F8FAFC;--card:#fff;--soft:#EFF6FF;--soft2:#DBEAFE;--soft-line:#BFDBFE;--faint:#CBD5E1;
   --track:#E2E8F0;--topbar:rgba(255,255,255,.9);--note-ink:#1E40AF;--map-lo:#DBEAFE;--map-hi:#1D4ED8;
   color-scheme:light;
 }
@@ -855,6 +855,190 @@ select.pick:hover{border-color:var(--faint)}
     --surface:#F8FAFC;--soft:#EFF6FF;--faint:#CBD5E1;color-scheme:light}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* ================================================================
+   ЖАҢА ДИЗАЙН (2026 желтоқсан): Apple стилі, жұмсақ градиенттер, Inter
+   Тек экранға арналған. Басып шығару стильдері өзгермейді.
+   ================================================================ */
+@media screen{
+:root{
+  --blue:#0A5BFF;--blue-dark:#0047E0;--blue-900:#0B2A8A;
+  --ink:#1D1D1F;--text:#424245;--muted:#86868B;
+  --surface:#F5F5F7;--line:rgba(0,0,0,.08);--green:#28A745;--red:#E5383B;--amber:#E08A00;
+  --page:#F5F5F7;--card:#FFFFFF;--soft:rgba(10,91,255,.08);--soft2:rgba(10,91,255,.16);--soft-line:rgba(10,91,255,.24);--faint:#C7C7CC;
+  --track:#E8E8ED;--topbar:rgba(245,245,247,.72);--note-ink:#0A4FD6;--map-lo:#DCE8FF;--map-hi:#0A5BFF;
+  --shadow:0 1px 2px rgba(0,0,0,.04),0 10px 28px rgba(0,0,0,.06);
+  --shadow-mid:0 2px 6px rgba(0,0,0,.05),0 22px 48px rgba(0,0,0,.10);
+  --grad:linear-gradient(135deg,#0050FF 0%,#3D6BFF 50%,#6E7BFF 100%);
+  --glass:rgba(255,255,255,.72);
+  --kz:#0A5BFF;
+  --sidebar:248px;
+}
+:root[data-theme="dark"]{
+  --blue:#4D8BFF;--blue-dark:#2F74FF;
+  --ink:#F5F5F7;--text:#C7C7CC;--muted:#8E8E93;
+  --surface:#1F1F24;--line:rgba(255,255,255,.08);--green:#32D74B;--red:#FF6961;--amber:#FFB340;
+  --page:#0A0A0C;--card:#16161A;--soft:rgba(77,139,255,.14);--soft2:rgba(77,139,255,.26);--soft-line:rgba(77,139,255,.36);
+  --faint:#48484A;--track:#2C2C30;--topbar:rgba(10,10,12,.72);--note-ink:#9DBEFF;--map-lo:#1A2440;--map-hi:#4D8BFF;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 28px rgba(0,0,0,.35);
+  --shadow-mid:0 2px 6px rgba(0,0,0,.45),0 22px 48px rgba(0,0,0,.5);
+  --glass:rgba(22,22,26,.72);
+  --kz:#4D8BFF;
+}
+body{font-family:'Inter',sans-serif;letter-spacing:-.011em;background:var(--page)}
+h1,h2,h3,h4,h5{letter-spacing:-.03em}
+.sb-logo,.sb-sub,.crumb,.kpi,.card,.nav-tile,button,select,input{font-family:'Inter',sans-serif}
+
+/* бүйір панелі: шыны әсері */
+.sidebar{background:var(--glass);-webkit-backdrop-filter:saturate(180%) blur(24px);backdrop-filter:saturate(180%) blur(24px);border-right:1px solid var(--line)}
+.sb-head{padding:22px 22px 16px;border-bottom:0;gap:6px}
+.sb-logo{max-width:104px}
+.sb-sub{font-size:11px;color:var(--muted);letter-spacing:0}
+.sb-nav{padding:6px 12px 20px}
+.sb-group{font-size:11px;letter-spacing:.02em;text-transform:none;font-weight:600;color:var(--muted);padding:16px 10px 6px}
+.sb-nav a{border-radius:10px;padding:8px 11px;font-size:13.5px;color:var(--text);gap:11px}
+.sb-nav a:hover{background:var(--soft);color:var(--ink)}
+.sb-nav a.on{background:var(--grad);color:#fff;font-weight:600;box-shadow:0 6px 16px rgba(10,91,255,.28)}
+.sb-nav a.on .n{color:rgba(255,255,255,.85)}
+.sb-foot{border-top:1px solid var(--line)}
+
+/* жоғарғы жолақ */
+.topbar{background:var(--topbar);-webkit-backdrop-filter:saturate(180%) blur(24px);backdrop-filter:saturate(180%) blur(24px);border-bottom:1px solid var(--line);padding:12px 32px}
+.crumb{font-size:13px}
+select.pick,.langs,.burger{border-radius:11px;border-color:var(--line);background:var(--card)}
+.langs button{border-radius:8px}
+.langs button.on{background:var(--grad);box-shadow:0 2px 8px rgba(10,91,255,.3)}
+.content{padding:32px}
+
+/* бет тақырыбы */
+.ph .eyebrow{font-size:12px;text-transform:none;letter-spacing:0;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:600}
+.ph h1{font-size:clamp(28px,3.4vw,40px);font-weight:700;letter-spacing:-.035em}
+.ph h2{font-size:clamp(22px,2.6vw,28px);letter-spacing:-.03em}
+.ph p{color:var(--text)}
+
+/* карточкалар */
+.grid{gap:18px}
+.card:not(.cab-login-card){border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:var(--shadow);background:var(--card)}
+.card.hov:hover{box-shadow:var(--shadow-mid);transform:translateY(-3px)}
+.panel-hd h3{font-size:17px;font-weight:600;letter-spacing:-.02em}
+.dl{border-radius:11px}
+.dl:hover{background:var(--grad);border-color:transparent}
+
+/* KPI: түрлі түсті градиент белгішелер */
+.kpi .ic{width:34px;height:34px;border-radius:11px;background:var(--grad);box-shadow:0 4px 12px rgba(10,91,255,.25)}
+.kpi .ic svg{width:16px;height:16px;stroke:#fff}
+.grid > .kpi:nth-child(6n+2) .ic{background:linear-gradient(135deg,#5E5CE6,#8E7CFF);box-shadow:0 4px 12px rgba(94,92,230,.28)}
+.grid > .kpi:nth-child(6n+3) .ic{background:linear-gradient(135deg,#00A3FF,#32C5FF);box-shadow:0 4px 12px rgba(0,163,255,.28)}
+.grid > .kpi:nth-child(6n+4) .ic{background:linear-gradient(135deg,#AF52DE,#D67BFF);box-shadow:0 4px 12px rgba(175,82,222,.28)}
+.grid > .kpi:nth-child(6n+5) .ic{background:linear-gradient(135deg,#FF7A45,#FFA25F);box-shadow:0 4px 12px rgba(255,122,69,.28)}
+.grid > .kpi:nth-child(6n+6) .ic{background:linear-gradient(135deg,#14B8A6,#3DDBC4);box-shadow:0 4px 12px rgba(20,184,166,.28)}
+.kpi .lbl{font-size:13px;color:var(--muted)}
+.kpi .num{font-size:clamp(26px,2.7vw,32px);letter-spacing:-.04em}
+
+/* басты баннер: градиент «тор» */
+.hero{border-radius:28px;padding:clamp(30px,4.4vw,52px);color:#fff;
+  background:radial-gradient(120% 140% at 0% 0%,#0050FF 0%,rgba(0,80,255,0) 55%),
+             radial-gradient(90% 120% at 100% 0%,#6E5CFF 0%,rgba(110,92,255,0) 60%),
+             radial-gradient(80% 120% at 85% 100%,#00A3FF 0%,rgba(0,163,255,0) 55%),#0A2A9E;
+  box-shadow:0 24px 60px rgba(10,60,255,.25)}
+.hero::before{content:'';position:absolute;inset:0;pointer-events:none;
+  background-image:radial-gradient(rgba(255,255,255,.16) 1.2px,transparent 1.3px);background-size:16px 16px;
+  -webkit-mask-image:linear-gradient(105deg,transparent 30%,#000 85%);mask-image:linear-gradient(105deg,transparent 30%,#000 85%)}
+.hero::after{width:420px;height:420px;background:radial-gradient(circle,rgba(255,255,255,.18),rgba(255,255,255,0) 70%);top:-180px;right:-120px}
+.hero .tag{background:rgba(255,255,255,.16);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.22);position:relative}
+.hero h1{font-size:clamp(30px,4.4vw,52px);font-weight:700;letter-spacing:-.045em;line-height:1.05}
+.hero p{font-size:16.5px;color:rgba(255,255,255,.86)}
+.hero-stats{gap:14px;margin-top:30px}
+.hero-stats div{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:16px 18px;
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.hero-stats div b{font-size:clamp(22px,2.6vw,30px);letter-spacing:-.04em}
+.hero-stats div span{color:rgba(255,255,255,.78)}
+:root[data-theme="dark"] .hero{background:radial-gradient(120% 140% at 0% 0%,#0040D6 0%,rgba(0,64,214,0) 55%),
+  radial-gradient(90% 120% at 100% 0%,#4E3FD6 0%,rgba(78,63,214,0) 60%),
+  radial-gradient(80% 120% at 85% 100%,#0077C2 0%,rgba(0,119,194,0) 55%),#081A66;box-shadow:none}
+
+/* бөлім плиткалары */
+.nav-grid{gap:14px}
+.nav-tile{border-radius:18px;padding:18px;border:1px solid var(--line);box-shadow:var(--shadow);background:var(--card)}
+.nav-tile:hover{box-shadow:var(--shadow-mid);border-color:var(--soft-line);transform:translateY(-3px)}
+.nav-tile .n{background:var(--grad);color:#fff;width:28px;height:28px;border-radius:9px;box-shadow:0 4px 10px rgba(10,91,255,.25)}
+.nav-tile b{font-size:14.5px}
+
+/* қойындылар, ауыстырғыштар */
+.tabs,.seg{border-radius:13px;background:var(--surface);border:1px solid var(--line)}
+.tabs button{border-radius:10px}
+.tabs button.on{background:var(--grad);box-shadow:0 4px 12px rgba(10,91,255,.28)}
+.seg button{border-radius:9px}
+.seg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12),0 0 0 .5px rgba(0,0,0,.04)}
+.chip{border-radius:999px}
+.more-btn,.btn-ghost{border-radius:12px}
+
+/* кесте, жолақтар */
+.tbl th{text-transform:none;letter-spacing:0;font-size:12px}
+.tbl tbody tr:hover{background:var(--soft)}
+.bar-track{height:8px;border:0;background:var(--track);border-radius:99px}
+.bar-fill{background:var(--grad);border-radius:99px}
+.news-card{border-radius:18px;box-shadow:var(--shadow);border-color:var(--line)}
+.news-date{background:var(--soft);border-radius:12px}
+.note{border-radius:16px}
+.src{border-top-color:var(--line)}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-thumb{background:rgba(128,128,128,.28);border-radius:99px;border:3px solid transparent;background-clip:padding-box}
+
+/* ========= НҮКТЕЛІ ҚАЗАҚСТАН КАРТАСЫ ========= */
+.kzm-card{margin-bottom:20px}
+.kzm-wrap{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(250px,1fr);gap:26px;align-items:start}
+.kzm{position:relative}
+.kzm svg{width:100%;height:auto;display:block;overflow:visible}
+.kzm .d{fill:var(--kz);transform-box:fill-box;transform-origin:center;
+  transition:opacity .25s ease,transform .25s ease,fill-opacity .6s ease;animation:kzIn .7s cubic-bezier(.2,.8,.2,1) backwards}
+@keyframes kzIn{from{opacity:0;transform:scale(.1)}to{opacity:1;transform:none}}
+.kzm.hl .d{opacity:.2}
+.kzm.hl .d.on{opacity:1;transform:scale(1.32)}
+.kzc{cursor:pointer}
+.kzc .core{fill:#fff;stroke:var(--kz);stroke-width:2.2}
+.kzc .ring{fill:none;stroke:var(--kz);stroke-width:1.4;transform-box:fill-box;transform-origin:center;animation:kzPulse 2.4s ease-out infinite}
+.kzc text{font-size:8.5px;font-weight:600;fill:var(--ink);text-anchor:middle;paint-order:stroke;stroke:var(--card);stroke-width:3px;letter-spacing:-.01em}
+.kzm.hl .kzc{opacity:.35}
+.kzm.hl .kzc.on{opacity:1}
+@keyframes kzPulse{0%{transform:scale(.6);opacity:.9}100%{transform:scale(2.4);opacity:0}}
+.kzm-tip{position:absolute;pointer-events:none;background:var(--glass);-webkit-backdrop-filter:saturate(180%) blur(16px);backdrop-filter:saturate(180%) blur(16px);
+  border:1px solid var(--line);border-radius:14px;padding:9px 12px;box-shadow:var(--shadow-mid);font-size:12px;color:var(--text);
+  transform:translate(-50%,calc(-100% - 12px));white-space:nowrap;opacity:0;transition:opacity .15s ease}
+.kzm-tip.on{opacity:1}
+.kzm-tip b{display:block;color:var(--ink);font-size:13px;font-weight:600}
+.kzm-tip span{font-variant-numeric:tabular-nums}
+.kzm-legend{display:flex;align-items:center;gap:10px;font-size:11.5px;color:var(--muted);margin-top:14px}
+.kzm-legend i{display:flex;gap:4px}
+.kzm-legend i u{width:9px;height:9px;border-radius:50%;background:var(--kz);display:block}
+.kzm-side{display:flex;flex-direction:column;gap:14px;min-width:0}
+.kzm-info{border-radius:18px;padding:18px;background:var(--surface);border:1px solid var(--line)}
+.kzm-info small{font-size:12px;color:var(--muted);display:block}
+.kzm-info b{display:block;font-size:30px;font-weight:700;letter-spacing:-.04em;color:var(--ink);line-height:1.15;margin-top:2px;font-variant-numeric:tabular-nums}
+.kzm-info em{font-style:normal;font-size:12.5px;color:var(--muted)}
+.kzm-info .kzm-sub{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.kzm-info .kzm-sub div{font-size:11.5px;color:var(--muted)}
+.kzm-info .kzm-sub div span{display:block;font-size:14px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.kzm-list{max-height:330px;overflow-y:auto;margin:0 -6px;padding:0 6px}
+.kzm-row{display:grid;grid-template-columns:18px 1fr auto;gap:10px;align-items:center;padding:7px 8px;border-radius:10px;cursor:pointer;font-size:13px}
+.kzm-row:hover,.kzm-row.on{background:var(--soft)}
+.kzm-row .k{font-size:11px;font-weight:600;color:var(--muted);text-align:right}
+.kzm-row .nm{min-width:0}
+.kzm-row .nm span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink)}
+.kzm-row .nm i{display:block;height:4px;border-radius:99px;background:var(--kz);margin-top:4px;opacity:.85}
+.kzm-row b{font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+@media (max-width:900px){.kzm-wrap{grid-template-columns:1fr}.kzm-list{max-height:none}}
+@media (max-width:700px){.kzm-card .panel-hd{flex-direction:column;align-items:stretch}.kzm-card .seg{width:100%;overflow-x:auto}.kzm-card .seg button{flex:1;white-space:nowrap;padding:6px 6px;font-size:11.5px}.kzm-card .seg{scrollbar-width:none}}
+@media (prefers-reduced-motion:reduce){.kzm .d,.kzc .ring{animation:none}}
+
+/* Админ кіру панелі өзгермейді: бұрынғы түстер сақталады */
+.cab-login{--blue:#2563EB;--blue-dark:#1D4ED8;--blue-900:#1E3A8A;--ink:#0F172A;--text:#475569;--muted:#64748B;
+  --surface:#F8FAFC;--line:#E2E8F0;--card:#fff;--soft:#EFF6FF;--soft2:#DBEAFE;--soft-line:#BFDBFE;--faint:#CBD5E1;
+  --shadow:0 8px 30px rgba(37,99,235,.08);--shadow-mid:0 14px 44px rgba(37,99,235,.12);letter-spacing:normal}
+:root[data-theme="dark"] .cab-login{--blue:#3B82F6;--blue-dark:#2563EB;--ink:#E6EDF7;--text:#B3BFD1;--muted:#8794AA;
+  --surface:#18233A;--line:#24314A;--card:#111A2C;--soft:rgba(59,130,246,.14);--soft2:rgba(59,130,246,.28);--soft-line:rgba(96,165,250,.38);--faint:#3A4860;
+  --shadow:0 8px 30px rgba(0,0,0,.35);--shadow-mid:0 14px 44px rgba(0,0,0,.45)}
+.cab-login h1,.cab-login h2,.cab-login h3{letter-spacing:-.02em}
+}
 </style>
 <script>
 /* Күн/түн режимі: сақталған таңдау, болмаса құрылғының баптауы */
@@ -2953,6 +3137,66 @@ const NAMES = {
 
 /* ─────────────── ИНТЕРФЕЙС МӘТІНДЕРІ ─────────────── */
 const TXT = {
+"map.t":{
+"kk":"Өңірлер бойынша кітапханалар картасы",
+"ru":"Карта библиотек по регионам",
+"en":"Library map by region"
+},
+"map.d":{
+"kk":"Нүкте неғұрлым қанық болса, көрсеткіш соғұрлым жоғары. Өңірді таңдап, мәліметін көріңіз.",
+"ru":"Чем насыщеннее точка, тем выше показатель. Наведите на регион, чтобы увидеть данные.",
+"en":"The deeper the dot, the higher the value. Hover over a region to see its data."
+},
+"map.m.libs":{
+"kk":"Кітапхана саны",
+"ru":"Библиотеки",
+"en":"Libraries"
+},
+"map.m.users":{
+"kk":"Пайдаланушылар",
+"ru":"Пользователи",
+"en":"Users"
+},
+"map.m.visits":{
+"kk":"Келім саны",
+"ru":"Посещения",
+"en":"Visits"
+},
+"map.lo":{
+"kk":"аз",
+"ru":"меньше",
+"en":"fewer"
+},
+"map.hi":{
+"kk":"көп",
+"ru":"больше",
+"en":"more"
+},
+"map.kz":{
+"kk":"Қазақстан бойынша барлығы",
+"ru":"Всего по Казахстану",
+"en":"Kazakhstan total"
+},
+"map.share":{
+"kk":"Елдегі үлесі",
+"ru":"Доля в стране",
+"en":"Share of the country"
+},
+"map.c.Астана":{
+"kk":"Астана қ.",
+"ru":"г. Астана",
+"en":"Astana"
+},
+"map.c.Алматы":{
+"kk":"Алматы қ.",
+"ru":"г. Алматы",
+"en":"Almaty"
+},
+"map.c.Шымкент":{
+"kk":"Шымкент қ.",
+"ru":"г. Шымкент",
+"en":"Shymkent"
+},
 "sbTagline":{
 "kk":"Кітапхана мен кітап аналитикасы",
 "ru":"Аналитика библиотек и книг",
@@ -4944,7 +5188,7 @@ function radial(pct,label,color){
   return `<div class="radial">
     <svg viewBox="0 0 100 100">
       <circle cx="50" cy="50" r="${r}" fill="none" style="stroke:var(--track)" stroke-width="10"/>
-      <circle cx="50" cy="50" r="${r}" fill="none" stroke="${color||"#2563EB"}" stroke-width="10"
+      <circle cx="50" cy="50" r="${r}" fill="none" stroke="${color||"#0A5BFF"}" stroke-width="10"
         stroke-linecap="round" stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}"
         transform="rotate(-90 50 50)"/></svg>
     <div><div class="rv">${df(pct)}%</div><div class="rl">${esc(label)}</div></div></div>`;
@@ -4984,7 +5228,7 @@ function chartTheme(){
 }
 chartTheme();
 const NOGRID = {grid:{display:false},border:{display:false},ticks:{padding:8}};
-const PALETTE = ["#2563EB","#60A5FA","#BFDBFE","#1E40AF","#93C5FD","#3B82F6","#1D4ED8","#DBEAFE"];
+const PALETTE = ["#0A5BFF","#60A5FA","#BFDBFE","#1E40AF","#93C5FD","#3B82F6","#1D4ED8","#DBEAFE"];
 
 function mk(id, cfg){
   const el = document.getElementById(id);
@@ -4994,7 +5238,7 @@ function mk(id, cfg){
 }
 const hbar = (labels,data,color) => ({
   type:"bar",
-  data:{labels:labels,datasets:[{data:data,backgroundColor:color||"#2563EB",borderRadius:5,barThickness:13}]},
+  data:{labels:labels,datasets:[{data:data,backgroundColor:color||"#0A5BFF",borderRadius:5,barThickness:13}]},
   options:{indexAxis:"y",maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:GRID,y:NOGRID}}
 });
 const donut = (labels,data,suffix) => ({
@@ -5009,6 +5253,104 @@ const P = {};
 const TOT = () => DATA.totals;
 const topN = (arr,key,n) => arr.slice().sort((a,b)=>b[key]-a[key]).slice(0,n);
 const KEYS = ["libs","users","visits","loans","fund","staff"];
+
+const KZMAP = {cols:51, rows:28,
+  regs:["Батыс Қазақстан", "Атырау", "Маңғыстау", "Ақтөбе", "Қостанай", "Қызылорда", "Ұлытау", "Солтүстік Қазақстан", "Ақмола", "Павлодар", "Қарағанды", "Түркістан", "Жамбыл", "Алматы", "Жетісу", "Абай", "Шығыс Қазақстан"],
+  dots:"0:27.7,28.7,30.7|1:25.7,26.7,27.7,28.7,29.7|2:23.7,24.7,25.7,26.7,27.7,28.7,29.7,31.7,37.9,38.9|3:18.4,18.4,19.4,19.4,20.4,20.4,21.4,21.4,22.4,22.4,23.4,23.7,24.7,24.7,25.7,25.7,26.7,26.7,27.7,27.7,28.7,28.7,29.7,29.7,31.7,31.7,32.7,32.7,33.7,33.7,35.9,36.9,36.9,37.9,37.9,38.9|4:18.4,19.4,20.4,21.4,22.4,23.4,24.7,25.7,26.7,27.7,28.7,29.7,31.8,32.8,33.8,34.9,35.9,36.9,37.9,38.9|5:17.4,18.4,19.4,20.4,21.4,22.4,23.4,24.4,25.7,26.7,27.8,28.8,30.8,31.8,32.8,33.8,34.9,35.9,36.9,37.9,38.9,39.9|6:17.4,18.4,19.4,20.4,21.4,22.4,23.4,24.4,25.8,26.8,27.8,28.8,30.8,31.8,32.8,33.8,34.9,35.9,36.9,37.9,38.9,39.9|7:16.4,17.4,18.4,19.4,20.4,21.4,22.4,23.4,24.4,25.8,26.8,27.8,28.8,29.8,31.8,32.8,33.8,34.9,35.9,36.9,37.9,38.9,39.9,40.9|8:4.0,5.0,5.0,6.0,6.0,7.0,7.0,8.0,17.4,18.4,18.4,19.4,19.4,20.4,20.4,21.4,21.4,22.4,22.4,23.4,23.4,24.4,24.4,25.8,25.8,26.8,26.8,27.8,27.8,28.8,28.8,29.8,29.8,31.8,31.8,32.8,32.8,33.8,33.8,34.9,34.10,35.9,35.9,36.9,36.9,37.9,37.9,38.9,38.9,39.9,39.9,40.9,40.9,42.15|9:3.0,4.0,5.0,6.0,7.0,8.0,9.0,10.0,11.3,12.3,13.3,14.3,15.3,16.3,17.4,18.4,19.4,20.4,21.4,22.4,23.4,24.4,25.6,26.8,27.8,28.8,30.8,31.8,32.8,33.10,34.10,35.10,36.10,37.9,38.9,39.9,40.15,41.15,42.15,43.15,44.16,45.16,46.16|10:1.0,3.0,4.0,5.0,6.0,7.0,8.0,9.0,10.0,11.3,12.3,13.3,14.3,15.3,16.3,17.3,18.4,19.4,20.4,21.4,22.4,23.4,24.6,25.6,26.6,27.8,28.8,30.8,31.8,32.10,33.10,34.10,35.10,36.10,37.10,38.10,39.15,40.15,41.15,42.15,43.15,44.16,45.16,46.16,47.16|11:0.0,1.0,2.0,3.0,4.0,5.0,6.0,7.0,8.0,9.0,10.3,11.3,12.3,13.3,14.3,15.3,16.3,17.3,18.3,19.4,20.4,21.4,22.6,23.6,24.6,25.6,26.6,27.6,28.6,29.8,31.10,32.10,33.10,34.10,35.10,36.10,37.10,38.10,39.15,40.15,41.15,42.15,43.15,44.15,45.16,46.16,47.16,49.16|12:0.0,1.0,2.0,3.0,4.0,5.0,6.0,7.0,8.0,9.1,10.3,11.3,12.3,13.3,14.3,15.3,16.3,17.3,18.3,19.3,20.4,21.6,22.6,23.6,24.6,25.6,26.6,27.6,28.6,29.6,31.10,32.10,33.10,34.10,35.10,36.10,37.10,38.10,39.15,40.15,41.15,42.15,43.15,44.15,45.16,46.16,47.16,48.16,49.16,50.16|13:0.0,1.0,2.0,3.0,4.0,5.0,6.1,7.1,8.1,9.1,10.1,11.3,12.3,13.3,14.3,15.3,16.3,17.3,18.3,19.3,20.6,21.6,22.6,23.6,24.6,25.6,26.6,27.6,28.6,30.6,31.10,32.10,33.10,34.10,35.10,36.10,37.10,38.10,39.15,40.15,41.15,42.15,43.15,44.15,45.16,46.16,47.16,48.16,49.16,50.16|14:0.0,0.1,1.0,1.1,2.0,2.1,3.1,3.1,4.1,4.1,5.1,5.1,6.1,6.1,7.1,7.1,8.1,8.1,9.1,9.1,10.1,10.1,11.3,11.3,12.3,12.3,13.3,13.3,14.3,14.3,15.3,15.3,16.3,16.3,17.3,17.3,18.3,18.3,19.3,19.3,20.5,20.6,21.6,21.6,22.6,22.6,23.6,23.6,24.6,24.6,25.6,25.6,26.6,26.6,27.6,27.6,28.6,28.6,29.6,30.6,31.10,31.10,32.10,32.10,33.10,33.10,34.10,34.10,35.10,35.10,36.10,36.10,37.10,37.10,38.10,38.10,39.15,39.15,40.15,40.15,41.15,41.15,42.15,42.15,43.15,43.15,44.15,44.15,45.15,45.15,46.16,46.16,47.16,47.16,48.16,48.16,49.16|15:1.1,2.1,3.1,4.1,5.1,6.1,7.1,8.1,9.1,10.1,11.3,12.3,13.3,14.3,15.3,16.3,17.3,18.3,19.5,20.5,21.5,22.5,23.6,24.6,25.6,26.6,27.6,28.6,29.6,31.10,32.10,33.10,34.10,35.10,36.10,37.10,38.14,39.14,40.14,41.14,42.15,43.15,44.15,45.15,46.16,47.16,48.16|16:2.1,3.1,4.1,5.1,6.1,7.1,8.1,9.1,10.1,11.1,12.3,13.3,14.3,15.3,16.3,17.3,18.5,19.5,20.5,21.5,22.5,23.5,24.6,25.6,26.6,27.6,28.6,29.6,31.12,32.12,33.10,34.10,35.10,36.10,37.14,38.14,39.14,40.14,41.14,42.14,43.14,44.15,45.15,46.15,47.16,48.16|17:2.1,3.1,4.1,7.1,8.1,9.1,10.1,11.2,12.3,13.3,14.3,15.3,16.3,17.5,18.5,19.5,20.5,21.5,22.5,23.5,24.5,25.6,26.6,27.6,28.6,29.12,31.12,32.12,33.12,34.12,35.12,36.14,37.14,38.14,39.14,40.14,41.14,42.14,43.14,44.14,45.14,47.16|18:3.1,8.1,9.2,10.2,11.2,12.2,13.3,14.3,15.3,16.3,17.5,18.5,19.5,20.5,21.5,22.5,23.5,24.5,25.5,26.6,27.6,28.12,29.12,31.12,32.12,33.12,34.12,35.12,36.13,37.14,38.14,39.14,40.14,41.14,42.14,43.14,44.14,45.14|19:7.2,8.2,9.2,10.2,11.2,12.2,13.2,14.3,15.3,16.5,17.5,18.5,19.5,20.5,21.5,22.5,23.5,24.5,25.5,26.11,27.11,28.12,29.12,31.12,32.12,33.12,34.12,35.12,36.13,37.13,38.13,39.14,40.14,41.14,42.14,43.14,44.14|20:5.2,5.2,6.2,6.2,7.2,7.2,8.2,8.2,9.2,9.2,10.2,10.2,11.2,11.2,12.2,12.2,13.2,14.2,15.5,16.5,16.5,17.5,17.5,18.5,18.5,19.5,19.5,20.5,20.5,21.5,21.5,22.5,22.5,23.5,23.5,24.5,24.5,25.11,25.11,26.11,26.11,27.11,27.11,28.12,28.12,30.12,30.12,31.12,31.12,32.12,32.12,33.12,33.12,34.12,34.12,35.12,35.12,36.13,36.13,37.13,37.13,38.13,38.13,39.13,39.13,40.13,40.14,41.14,41.14,42.14,42.14,43.14,44.14|21:4.2,5.2,6.2,7.2,8.2,9.2,10.2,11.2,17.5,18.5,19.5,20.5,21.5,22.5,23.5,24.11,25.11,26.11,27.11,28.11,29.12,31.12,32.12,33.12,34.12,35.13,36.13,37.13,38.13,39.13,40.13,41.13,42.14|22:5.2,6.2,7.2,8.2,9.2,10.2,11.2,18.5,19.5,20.5,21.5,22.5,23.11,24.11,25.11,26.11,27.11,28.11,29.12,31.12,32.12,33.12,34.12,35.13,36.13,37.13,38.13,39.13,40.13,41.13,42.13|23:5.2,6.2,7.2,8.2,9.2,10.2,11.2,19.5,20.5,21.5,22.5,23.11,24.11,25.11,26.11,27.11,28.11,29.11,31.12,32.12,33.12,34.12,35.13,36.13,37.13,38.13,39.13,40.13,41.13,42.13|24:6.2,7.2,8.2,9.2,10.2,11.2,23.11,24.11,25.11,26.11,27.11,28.11,30.11,31.12,32.12,33.12,35.13,36.13,37.13,38.13,39.13,40.13,41.13,42.13|25:7.2,7.2,8.2,9.2,10.2,10.2,11.2,11.2,23.11,24.11,24.11,25.11,25.11,26.11,26.11,27.11,27.11,28.11,28.11,29.11,41.13|26:11.2,24.11,25.11,26.11,27.11|27:26.11",
+  cities:{"Астана": [30.44, 7.8], "Алматы": [37.18, 22.3], "Шымкент": [28.21, 23.98]}};
+/* Нүктелі Қазақстан картасы: бір түсті, қанықтығы көрсеткішке сай */
+const KZ_CITIES = [{key:"Астана", pre:"Астана"},{key:"Алматы", pre:"Алматы қ"},{key:"Шымкент", pre:"Шымкент"}];
+const KZ = {metric:"libs", pts:null};
+function kzPts(){
+  if(KZ.pts) return KZ.pts;
+  const pts = [];
+  KZMAP.dots.split("|").forEach(row=>{
+    const [r, list] = row.split(":");
+    list.split(",").forEach(p=>{ const [c,i] = p.split(".").map(Number); pts.push([c, +r, i]); });
+  });
+  return (KZ.pts = pts);
+}
+function kzRegs(){
+  const all = DATA.regions || [];
+  const regs = KZMAP.regs.map((n,i)=>({id:"r"+i, name:n, label:nm(n)+(LANG==="kk"?" облысы":LANG==="ru"?" обл.":" Region"),
+    d:all.find(x=>x.name===n) || {}}));
+  const cities = KZ_CITIES.map(c=>({id:"c"+c.key, name:c.key, city:true, label:T("map.c."+c.key),
+    d:all.find(x=>x.name.indexOf(c.pre)===0) || {}}));
+  return regs.concat(cities);
+}
+function kzMapHTML(){
+  const S = 10, pts = kzPts();
+  const dots = pts.map(([c,r,i])=>`<circle class="d" data-k="r${i}" cx="${c*S+5}" cy="${r*S+5}" r="3.5" style="animation-delay:${c*16+r*6}ms"/>`).join("");
+  const pins = KZ_CITIES.map(c=>{ const [x,y] = KZMAP.cities[c.key];
+    return `<g class="kzc" data-k="c${c.key}" transform="translate(${x*S+5} ${y*S+5})">
+      <circle class="ring" r="6"/><circle class="core" r="4.4"/><text y="-10">${esc(T("map.c."+c.key))}</text></g>`; }).join("");
+  const mBtn = m => `<button type="button" data-kzm="${m}" class="${m===KZ.metric?"on":""}">${esc(T("map.m."+m))}</button>`;
+  return `<div class="card kzm-card">
+    <div class="panel-hd">
+      <div><h3>${esc(T("map.t"))}</h3><p>${esc(T("map.d"))}</p></div>
+      <div class="seg" role="tablist">${["libs","users","visits"].map(mBtn).join("")}</div>
+    </div>
+    <div class="kzm-wrap">
+      <div>
+        <div class="kzm" id="kzm">
+          <svg viewBox="-6 -14 ${KZMAP.cols*S+12} ${KZMAP.rows*S+20}" role="img" aria-label="${esc(T("map.t"))}">${dots}${pins}</svg>
+          <div class="kzm-tip" id="kzmTip"></div>
+        </div>
+        <div class="kzm-legend"><span>${esc(T("map.lo"))}</span><i>${[.22,.42,.62,.82,1].map(o=>`<u style="opacity:${o}"></u>`).join("")}</i><span>${esc(T("map.hi"))}</span></div>
+      </div>
+      <div class="kzm-side"><div class="kzm-info" id="kzmInfo"></div><div class="kzm-list" id="kzmList"></div></div>
+    </div>
+  </div>`;
+}
+function kzMapInit(){
+  const box = document.getElementById("kzm"); if(!box) return;
+  const regs = kzRegs(), byId = {}; regs.forEach(r=>byId[r.id] = r);
+  const tip = document.getElementById("kzmTip"), info = document.getElementById("kzmInfo"), list = document.getElementById("kzmList");
+  const val = r => +(r.d[KZ.metric] || 0);
+  const total = () => (DATA.totals && DATA.totals[KZ.metric] ? DATA.totals[KZ.metric].v : regs.reduce((s,r)=>s+val(r),0));
+  function showInfo(r){
+    const v = r ? val(r) : total(), sum = total();
+    const sub = k => r ? +(r.d[k]||0) : (DATA.totals && DATA.totals[k] ? DATA.totals[k].v : 0);
+    const other = ["libs","users","visits"].filter(k=>k!==KZ.metric);
+    info.innerHTML = `<small>${esc(r ? r.label : T("map.kz"))}</small><b>${nf(v)}</b>
+      <em>${esc(T("map.m."+KZ.metric))}${r && sum ? "<br>"+esc(T("map.share"))+": "+df(v/sum*100)+"%" : ""}</em>
+      <div class="kzm-sub">${other.map(k=>`<div>${esc(T("map.m."+k))}<span>${nf(sub(k))}</span></div>`).join("")}</div>`;
+  }
+  function paint(){
+    const vals = regs.filter(r=>!r.city).map(val), lo = Math.min(...vals), hi = Math.max(...vals);
+    box.querySelectorAll(".d").forEach(el=>{ const v = val(byId[el.dataset.k]);
+      el.style.fillOpacity = (.2 + .8*Math.pow(hi>lo ? (v-lo)/(hi-lo) : 1, .85)).toFixed(3); });
+    const sorted = regs.slice().sort((a,b)=>val(b)-val(a)), mx = val(sorted[0]) || 1;
+    list.innerHTML = sorted.map((r,i)=>`<div class="kzm-row" data-k="${r.id}"><span class="k">${i+1}</span>
+      <span class="nm"><span>${esc(r.label)}</span><i style="width:${Math.max(3,val(r)/mx*100).toFixed(1)}%"></i></span><b>${nf(val(r))}</b></div>`).join("");
+    showInfo(null);
+  }
+  function focus(id, ev){
+    box.classList.toggle("hl", !!id);
+    box.querySelectorAll(".d,.kzc").forEach(el=>el.classList.toggle("on", el.dataset.k===id));
+    list.querySelectorAll(".kzm-row").forEach(el=>el.classList.toggle("on", el.dataset.k===id));
+    const r = id && byId[id];
+    showInfo(r || null);
+    if(r && ev && ev.clientX){
+      const b = box.getBoundingClientRect();
+      tip.innerHTML = `<b>${esc(r.label)}</b><span>${esc(T("map.m."+KZ.metric))}: ${nf(val(r))}</span>`;
+      tip.style.left = (ev.clientX-b.left)+"px"; tip.style.top = (ev.clientY-b.top)+"px"; tip.classList.add("on");
+    } else tip.classList.remove("on");
+  }
+  const keyOf = t => { const g = t.closest && t.closest("[data-k]"); return g ? g.dataset.k : ""; };
+  box.addEventListener("mousemove", e=>{ const k = keyOf(e.target); focus(k, k ? e : null); });
+  box.addEventListener("mouseleave", ()=>focus(""));
+  box.addEventListener("click", e=>{ const k = keyOf(e.target); focus(k, k ? e : null); });
+  list.addEventListener("mouseover", e=>{ const k = keyOf(e.target); if(k) focus(k); });
+  list.addEventListener("mouseleave", ()=>focus(""));
+  box.closest(".kzm-card").querySelectorAll("[data-kzm]").forEach(b=>b.addEventListener("click", ()=>{
+    KZ.metric = b.dataset.kzm;
+    b.parentNode.querySelectorAll("button").forEach(x=>x.classList.toggle("on", x===b));
+    paint();
+  }));
+  paint();
+}
+
 
 /* 1. Басты бет */
 P.home = () => {
@@ -5028,6 +5370,7 @@ P.home = () => {
       <div><b>${pf(DATA.country.readingPct)}</b><span>${T("h.st3")}</span></div>
     </div>
   </div>
+  ${kzMapHTML()}
   <div class="grid g3" style="margin-bottom:20px">${cards}</div>
   <div class="grid g-2-1" style="margin-bottom:20px">
     ${panel("cHomeCmp",T("h.p1.t"),T("h.p1.d"),cv("cHomeCmp"))}
@@ -5040,11 +5383,12 @@ P.home = () => {
   ${srcLine()}`;
 };
 P.home.charts = () => {
+  kzMapInit();
   const t = TOT();
   const vals = KEYS.map(k=>chg(t[k].v,t[k].p));
   mk("cHomeCmp",{type:"bar",
     data:{labels:KEYS.map(k=>T("t."+k)),datasets:[{data:vals,
-      backgroundColor:vals.map(v=>v>=0?"#2563EB":"#DC2626"),borderRadius:5,barThickness:14}]},
+      backgroundColor:vals.map(v=>v>=0?"#0A5BFF":"#DC2626"),borderRadius:5,barThickness:14}]},
     options:{indexAxis:"y",maintainAspectRatio:false,plugins:{legend:{display:false},
       tooltip:{callbacks:{label:c=>" "+(c.raw>0?"+":"")+df(c.raw)+"%"}}},scales:{x:GRID,y:NOGRID}}});
   const a = DATA.agencyCount.slice().sort((x,y)=>y.count-x.count).slice(0,5);
@@ -5176,7 +5520,7 @@ P.reading.charts = () => {
   const r = DATA.reading.slice().sort((a,b)=>b.pct-a.pct);
   mk("cReadBar",{type:"bar",
     data:{labels:r.map(x=>nm(x.region)),datasets:[{data:r.map(x=>x.pct),
-      backgroundColor:r.map(x=>x.pct>=DATA.country.readingPct?"#2563EB":"#BFDBFE"),
+      backgroundColor:r.map(x=>x.pct>=DATA.country.readingPct?"#0A5BFF":"#BFDBFE"),
       borderRadius:5,barThickness:12}]},
     options:{indexAxis:"y",maintainAspectRatio:false,plugins:{legend:{display:false},
       tooltip:{callbacks:{label:c=>" "+df(c.raw)+"%"}}},scales:{x:GRID,y:NOGRID}}});
@@ -5321,7 +5665,7 @@ P.fund.charts = () => {
   mk("cRenewal",{type:"bar",
     data:{labels:rn.map(x=>nm(x.region)),datasets:[
       {label:T("y2024"),data:rn.map(x=>x.y2024),backgroundColor:"#BFDBFE",borderRadius:4,barThickness:9},
-      {label:T("y2025"),data:rn.map(x=>x.y2025),backgroundColor:"#2563EB",borderRadius:4,barThickness:9}]},
+      {label:T("y2025"),data:rn.map(x=>x.y2025),backgroundColor:"#0A5BFF",borderRadius:4,barThickness:9}]},
     options:{indexAxis:"y",maintainAspectRatio:false,
       plugins:{legend:{position:"bottom"},
         tooltip:{callbacks:{label:c=>" "+c.dataset.label+": "+df(c.raw)+"%"}}},
@@ -5330,7 +5674,7 @@ P.fund.charts = () => {
   const sp = DATA.supply.byRegion.slice().sort((x,y)=>y.y2025-x.y2025);
   mk("cSupply",{type:"bar",
     data:{labels:sp.map(x=>nm(x.region)),datasets:[{data:sp.map(x=>x.y2025),
-      backgroundColor:sp.map(x=>x.y2025>=DATA.supply.value?"#2563EB":"#BFDBFE"),
+      backgroundColor:sp.map(x=>x.y2025>=DATA.supply.value?"#0A5BFF":"#BFDBFE"),
       borderRadius:5,barThickness:12}]},
     options:{indexAxis:"y",maintainAspectRatio:false,plugins:{legend:{display:false},
       tooltip:{callbacks:{label:c=>" "+df(c.raw)+" "+T("perReaderU")}}},scales:{x:GRID,y:NOGRID}}});
@@ -5370,7 +5714,7 @@ P.loans.charts = () => {
   mk("cLoanSubj",{type:"bar",
     data:{labels:s.map(x=>nm(x.name).split(",")[0]),datasets:[
       {label:T("s7.leg1"),data:s.map(x=>x.fundPct),backgroundColor:"#BFDBFE",borderRadius:4,barThickness:11},
-      {label:T("s7.leg2"),data:s.map(x=>x.loansPct),backgroundColor:"#2563EB",borderRadius:4,barThickness:11}]},
+      {label:T("s7.leg2"),data:s.map(x=>x.loansPct),backgroundColor:"#0A5BFF",borderRadius:4,barThickness:11}]},
     options:{indexAxis:"y",maintainAspectRatio:false,plugins:{legend:{position:"bottom"},
       tooltip:{callbacks:{label:c=>" "+c.dataset.label+": "+df(c.raw)+"%"}}},scales:{x:GRID,y:NOGRID}}});
   const r = topN(DATA.regions,"loans",10);
@@ -5448,7 +5792,7 @@ P.staff.charts = () => {
   mk("cStaffEdu",donut([T("s9.k2"),T("s9.k3"),T("s9.edu3")],[s.higherLib,s.secondary,other]));
   mk("cStaffAge",{type:"bar",
     data:{labels:s.age.map(x=>nm(x.name)),datasets:[{data:s.age.map(x=>x.v),
-      backgroundColor:["#60A5FA","#2563EB","#1E40AF"],borderRadius:6,barThickness:38}]},
+      backgroundColor:["#60A5FA","#0A5BFF","#1E40AF"],borderRadius:6,barThickness:38}]},
     options:{indexAxis:"y",maintainAspectRatio:false,plugins:{legend:{display:false}},
       scales:{x:GRID,y:NOGRID}}});
   const r = topN(DATA.regions,"staff",10);
@@ -5704,7 +6048,7 @@ const REGS = REG.filter(r=>!r.special);
 /* Кітапхана түрлері */
 const LT = [
   {k:"rep",   kk:"Республикалық",ru:"Республиканская",en:"National",  c:"#1E3A8A", g:"linear-gradient(135deg,#1E3A8A,#2563EB)"},
-  {k:"obl",   kk:"Облыстық",     ru:"Областная",      en:"Regional",  c:"#2563EB", g:"linear-gradient(135deg,#1D4ED8,#60A5FA)"},
+  {k:"obl",   kk:"Облыстық",     ru:"Областная",      en:"Regional",  c:"#0A5BFF", g:"linear-gradient(135deg,#1D4ED8,#60A5FA)"},
   {k:"rcity", kk:"Республикалық маңызы бар қала", ru:"Город республиканского значения", en:"City of national significance", c:"#6366F1", g:"linear-gradient(135deg,#4338CA,#818CF8)"},
   {k:"city",  kk:"Қалалық",      ru:"Городская",      en:"City",      c:"#0EA5E9", g:"linear-gradient(135deg,#0369A1,#38BDF8)"},
   {k:"dist",  kk:"Аудандық",     ru:"Районная",       en:"District",  c:"#14B8A6", g:"linear-gradient(135deg,#0F766E,#2DD4BF)"},
