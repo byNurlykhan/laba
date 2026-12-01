@@ -196,7 +196,10 @@ function getPayload_() {
       years: String(meta.years || meta.year).split(',').map(s => Number(String(s).trim())).filter(Boolean),
       periods: ['period'],
       current: { year: Number(meta.year), period: 'period' },
-      asOf: String(meta.asOf || '')
+      // Кестедегі «01.01.2026» мәнін Sheets күнге айналдырады: қайтадан дд.аа.жжжж түріне келтіреміз
+      asOf: meta.asOf instanceof Date
+        ? Utilities.formatDate(meta.asOf, Session.getScriptTimeZone() || 'Asia/Almaty', 'dd.MM.yyyy')
+        : String(meta.asOf || '')
     };
   }
 
