@@ -42,7 +42,7 @@ const CTX = {
     tBooks:"Кітаптар", bkDesc:"«Кітапханалар не оқып, не ұсынып жатыр?» рубрикасына: оқырманға ұсынатын кітаптар және ең көп оқылған кітаптар – әр оқырман санатына 10 кітапқа дейін. Облыстың тізіміне аудан, қала және ауыл кітапханаларының деректерін қосып енгізіңіз. Тізімді кез келген уақытта жаңартуға болады.",
     bkNone:"Сізге кітап тізімі бекітілмеген: оны облыстық, қалалық және республикалық кітапхананың әдіскері енгізеді.", bkRec:"Оқырманға ұсынады", bkTop:"Ең көп оқылған",
     bkAuthor:"Автор", bkTitle:"Кітаптың атауы", bkLang:"Тілі", bkGenre:"Жанры", bkCount:"Оқылу саны", bkClear:"Тазарту",
-    bkSaved:"Тізім сақталды: {a} кітап", bkUpd:"Соңғы жаңарту: {d} · {n}",
+    bkSaved:"Тізім сақталды: {a} кітап", bkUpd:"Соңғы жаңарту: {d} / {n}",
     bkHintRec:"Ұсыну реті бойынша жазыңыз: 1-орында – ең басты ұсыныс.", bkHintTop:"Оқылу санын (берілім) жазыңыз – тізім сақталғанда сан бойынша өзі реттеледі.",
     stDraft:"Жоба", stSub:"Бекітуде", stOk:"Бекітілді", stRet:"Түзетуге қайтарылды", state:"Күйі",
     saveDraft:"Жоба ретінде сақтау", submit:"Бекітуге жіберу", saveApprove:"Сақтау және бекіту", returnBtn:"Түзетуге қайтару",
@@ -74,9 +74,9 @@ const CTX = {
     scope:"Жауапты аймағыңыз", libsN:"{a} кітапхана", filled:"Толтырылды", notFilled:"Толтырылмаған",
     progress:"{a} / {b} бекітілді", search:"Кітапхана атауы немесе аудан…", allUnits:"Барлық аймақтар",
     allStates:"Барлығы", onlyEmpty:"Толтырылмағандар", onlyFilled:"Бекітілгендер", update:"Жаңарту", open:"Ашу",
-    updatedBy:"{d} · {n}", more:"Тағы көрсету", nothing:"Ештеңе табылмады",
+    updatedBy:"{d} / {n}", more:"Тағы көрсету", nothing:"Ештеңе табылмады",
     back:"← Кітапханалар тізімі", qFields:"Тоқсандық есеп", prev:"Алдыңғы тоқсан: {v}", prevNone:"Алдыңғы тоқсан деректері жоқ",
-    lastUpd:"Соңғы жаңарту: {d} · {n}, {i}", neverUpd:"Бұл тоқсанға әлі дерек енгізілмеген",
+    lastUpd:"Соңғы жаңарту: {d} / {n}, {i}", neverUpd:"Бұл тоқсанға әлі дерек енгізілмеген",
     save:"Сақтау", cancel:"Болдырмау", confirm:"Растау", confirmTitle:"Өзгерістерді растаңыз",
     confirmDesc:"Төмендегі мәндер журналға сіздің атыңызбен жазылады.", oldV:"Ескі мән", newV:"Жаңа мән",
     req:"Міндетті өріс", int:"Бүтін сан енгізіңіз (0 немесе одан көп)", tooBig:"Мән тым үлкен",
@@ -122,7 +122,7 @@ const CTX = {
     tBooks:"Книги", bkDesc:"Для рубрики «Что читают и рекомендуют библиотеки?»: книги, рекомендуемые читателям, и самые читаемые книги – до 10 книг на каждую категорию читателей. В список области включите данные районных, городских и сельских библиотек. Список можно обновлять в любое время.",
     bkNone:"За вами не закреплён список книг: его вносит методист областной, городской или республиканской библиотеки.", bkRec:"Рекомендуют", bkTop:"Самые читаемые",
     bkAuthor:"Автор", bkTitle:"Название книги", bkLang:"Язык", bkGenre:"Жанр", bkCount:"Выдач", bkClear:"Очистить",
-    bkSaved:"Список сохранён: {a} книг", bkUpd:"Последнее обновление: {d} · {n}",
+    bkSaved:"Список сохранён: {a} книг", bkUpd:"Последнее обновление: {d} / {n}",
     bkHintRec:"Укажите в порядке рекомендации: на 1-м месте – главная рекомендация.", bkHintTop:"Укажите число выдач – при сохранении список упорядочится автоматически.",
     stDraft:"Черновик", stSub:"На утверждении", stOk:"Утверждён", stRet:"Возвращён на доработку", state:"Статус",
     saveDraft:"Сохранить черновик", submit:"Отправить на утверждение", saveApprove:"Сохранить и утвердить", returnBtn:"Вернуть на доработку",
@@ -154,9 +154,9 @@ const CTX = {
     scope:"Ваша зона ответственности", libsN:"Библиотек: {a}", filled:"Заполнено", notFilled:"Не заполнено",
     progress:"Утверждено {a} из {b}", search:"Название библиотеки или район…", allUnits:"Все регионы",
     allStates:"Все", onlyEmpty:"Незаполненные", onlyFilled:"Утверждённые", update:"Обновить", open:"Открыть",
-    updatedBy:"{d} · {n}", more:"Показать ещё", nothing:"Ничего не найдено",
+    updatedBy:"{d} / {n}", more:"Показать ещё", nothing:"Ничего не найдено",
     back:"← Список библиотек", qFields:"Квартальный отчёт", prev:"Предыдущий квартал: {v}", prevNone:"Нет данных предыдущего квартала",
-    lastUpd:"Последнее обновление: {d} · {n}, {i}", neverUpd:"Данные за этот квартал ещё не внесены",
+    lastUpd:"Последнее обновление: {d} / {n}, {i}", neverUpd:"Данные за этот квартал ещё не внесены",
     save:"Сохранить", cancel:"Отмена", confirm:"Подтвердить", confirmTitle:"Подтвердите изменения",
     confirmDesc:"Эти значения будут записаны в журнал от вашего имени.", oldV:"Было", newV:"Стало",
     req:"Обязательное поле", int:"Введите целое число (0 или больше)", tooBig:"Слишком большое значение",
@@ -398,7 +398,7 @@ function shell(active, inner){
   return `<div class="cab">
     <div class="cab-top card">
       <div class="cab-who"><span class="ps-av">${esc(me.full_name.split(/\s+/).slice(0, 2).map(w => w[0] || "").join("").toUpperCase())}</span>
-        <div><b>${esc(me.full_name)}</b><span>${esc(roleName(me.role))} · ${esc(me.unit_name || "")}${me.institution ? " · " + esc(me.institution) : ""}</span></div></div>
+        <div><b>${esc(me.full_name)}</b><span>${esc(roleName(me.role))} / ${esc(me.unit_name || "")}${me.institution ? " / " + esc(me.institution) : ""}</span></div></div>
       <button class="cbtn ghost" id="cabOut">${esc(ct("logout"))}</button>
     </div>
     <div class="cab-outbox" id="cabOutbox" style="display:none"><span></span><button class="cbtn ghost sm" id="cabFlush">${esc(ct("sendNow"))}</button></div>
@@ -474,7 +474,7 @@ function drawLibs(){
   const units = (S.units || []).filter(u => all.some(l => l.unit === u.id || ("O:" + l.region) === u.id || ("C:" + l.region) === u.id));
   box.innerHTML = `<div class="card cab-sum">
       <div><span class="cab-k">${esc(ct("scope"))}</span><b>${esc(S.me.unit_name || "")}</b><span class="cab-k">${esc(ct("libsN", {a: nf(all.length)}))}</span></div>
-      <div class="cab-prog"><div class="cab-prog-t">${esc(ct("progress", {a: nf(done), b: nf(all.length)}))}${sub ? ` · ${esc(ct("cntSub"))}: ${nf(sub)}` : ""}</div>${meter(all.length ? done / all.length : 0)}</div></div>
+      <div class="cab-prog"><div class="cab-prog-t">${esc(ct("progress", {a: nf(done), b: nf(all.length)}))}${sub ? ` / ${esc(ct("cntSub"))}: ${nf(sub)}` : ""}</div>${meter(all.length ? done / all.length : 0)}</div></div>
     <div class="p-tools">
       <label class="p-search">${svg(PI.search)}<input id="cabQ" type="search" placeholder="${esc(ct("search"))}" value="${esc(S.q)}"></label>
       ${units.length > 1 ? `<select class="pick" id="cabUnit"><option value="">${esc(ct("allUnits"))}</option>${units.map(u => `<option value="${esc(u.id)}" ${S.unit === u.id ? "selected" : ""}>${esc(u.full)}</option>`).join("")}</select>` : ""}
@@ -496,7 +496,7 @@ function drawLibRows(){
   document.getElementById("cabCnt").textContent = nf(rows.length);
   document.getElementById("cabList").innerHTML = rows.length ? `<div class="cab-libs">${shown.map(l => `
     <a class="cab-lib card" href="#cabinet/lib/${encodeURIComponent(l.id)}/${S.year}/${S.quarter}">
-      <div class="cab-lib-m"><b>${esc(l.name)}</b><span>${esc([l.district || l.region, st[l.st] || ""].filter(Boolean).join(" · "))}</span></div>
+      <div class="cab-lib-m"><b>${esc(l.name)}</b><span>${esc([l.district || l.region, st[l.st] || ""].filter(Boolean).join(" / "))}</span></div>
       <div class="cab-lib-s">${stPill(l.status)}${l.status ? `<small>${esc(ct("updatedBy", {d: fmtTs(l.updated_at), n: l.user_name}))}</small>` : ""}</div>
       <span class="cbtn ${l.status === "approved" ? "ghost" : "primary"} sm">${esc(ct(l.status === "approved" ? "open" : "update"))}</span></a>`).join("")}</div>
     ${rows.length > shown.length ? `<button class="more-btn" id="cabMore">${esc(ct("more"))} (${nf(rows.length - shown.length)})</button>` : ""}`
@@ -566,7 +566,7 @@ function drawEdit(d){
   const cur = d.current, prev = d.previous, st = ST_NAME();
   const init = x => cur ? String(cur.v[x.c] == null ? "" : cur.v[x.c])
     : x.r === "last" ? (prev && String(prev.v[x.c] || "") !== "" ? String(prev.v[x.c]) : fromPassport(x, fx[x.c])) : "";
-  const prevHint = x => prev && String(prev.v[x.c] || "") !== "" ? ct("prevQ", {v: fmtV(x, prev.v[x.c]), p: prev.year + " · " + ROMAN[prev.quarter]}) : "";
+  const prevHint = x => prev && String(prev.v[x.c] || "") !== "" ? ct("prevQ", {v: fmtV(x, prev.v[x.c]), p: prev.year + " / " + ROMAN[prev.quarter]}) : "";
   const meta = [];
   if(cur && cur.submitted_at) meta.push(esc(ct("subBy", {n: cur.submitted_by || cur.user_name, d: fmtTs(cur.submitted_at)})));
   if(cur && cur.status === "approved" && cur.approved_at) meta.push(esc(ct("apBy", {n: cur.approved_by, d: fmtTs(cur.approved_at)})));
@@ -575,9 +575,9 @@ function drawEdit(d){
   <div class="card cab-ed-hd">
     <div><span class="pill">${esc(st[d.lib.st] || "")}</span> <span class="pill gray">${esc(d.lib.region + (d.lib.district ? ", " + d.lib.district : ""))}</span>
       <h1>${esc(d.lib.name)}</h1>
-      <p class="cab-k">${esc(ct("period", {y: d.year, q: ROMAN[d.quarter]}))} · ${stPill(cur && cur.status)}</p>
+      <p class="cab-k">${esc(ct("period", {y: d.year, q: ROMAN[d.quarter]}))} / ${stPill(cur && cur.status)}</p>
       <p class="cab-upd ${cur ? "" : "warn"}">${cur ? esc(ct("lastUpd", {d: fmtTs(cur.updated_at), n: cur.user_name, i: cur.user_institution || ""})) : esc(ct("neverUpd"))}</p>
-      ${meta.length ? `<p class="cab-k">${meta.join(" · ")}</p>` : ""}
+      ${meta.length ? `<p class="cab-k">${meta.join(" / ")}</p>` : ""}
       ${cur && cur.status === "returned" && cur.comment ? `<div class="cab-warn">↩ ${esc(ct("retBy", {c: cur.comment}))}</div>` : ""}</div>
     ${["admin","staff","oblast","city"].indexOf(S.me.role) > -1 ? `<button class="cbtn ghost sm rg-close" type="button" id="rgCloseLib">${esc(ct("rgCloseBtn"))}</button>` : ""}
   </div>
@@ -588,7 +588,7 @@ function drawEdit(d){
       <div class="cab-fgrid">${sec.f.map(x => `<label class="fld${x.of ? " sub" : ""}${x.t === "text" ? " wide" : ""}">
         <span><em>${esc(x.c)}</em> ${esc(flabel(x))}${x.t !== "text" ? ` <i class="req">*</i>` : ""}</span>
         ${fieldInput(x, init(x))}
-        <small class="fld-hint"><b class="rule ${x.r}">${esc(ct(x.r === "sum" ? "ruleSum" : "ruleLast"))}</b>${prevHint(x) ? " · " + esc(prevHint(x)) : ""}</small>
+        <small class="fld-hint"><b class="rule ${x.r}">${esc(ct(x.r === "sum" ? "ruleSum" : "ruleLast"))}</b>${prevHint(x) ? " / " + esc(prevHint(x)) : ""}</small>
         <small class="fld-err" data-err="${esc(x.c)}"></small></label>`).join("")}</div></details>`).join("")}
     <div class="cab-actions">
       <a class="cbtn ghost" href="#cabinet">${esc(ct("cancel"))}</a>
@@ -600,9 +600,9 @@ function drawEdit(d){
   ${d.canStatic ? staticEditor(fx) : ""}
   <div class="card"><h3 class="cab-h3">${esc(ct("qHistory"))}</h3>
     <div class="scroll-x"><table class="tbl"><thead><tr><th>${esc(ct("quarter"))}</th><th>${esc(ct("state"))}</th>${S.main.map(f => `<th style="text-align:right">${esc(f)}</th>`).join("")}<th>${esc(ct("when"))}</th><th>${esc(ct("who"))}</th></tr></thead>
-    <tbody>${d.history.map(h => `<tr><td><a href="#cabinet/lib/${encodeURIComponent(d.lib.id)}/${h.year}/${h.quarter}">${esc(h.year + " · " + ROMAN[h.quarter])}</a></td><td>${stPill(h.status)}</td>${S.main.map(f => `<td class="v">${esc(fmtV(FLD(f), h.v[f]))}</td>`).join("")}
+    <tbody>${d.history.map(h => `<tr><td><a href="#cabinet/lib/${encodeURIComponent(d.lib.id)}/${h.year}/${h.quarter}">${esc(h.year + " / " + ROMAN[h.quarter])}</a></td><td>${stPill(h.status)}</td>${S.main.map(f => `<td class="v">${esc(fmtV(FLD(f), h.v[f]))}</td>`).join("")}
       <td>${esc(fmtTs(h.updated_at))}</td><td>${esc(h.user_name)}${h.user_institution ? `<br><small class="cab-k">${esc(h.user_institution)}</small>` : ""}</td></tr>`).join("")}
-      ${(d.archive || []).map(a => `<tr class="cab-arch"><td>${esc(a.year + " · " + ct("annual"))}</td><td><span class="pill gray">${esc(ct("archRow"))}</span></td>${S.main.map(f => `<td class="v">${esc(fmtV(FLD(f), a.v[f]))}</td>`).join("")}
+      ${(d.archive || []).map(a => `<tr class="cab-arch"><td>${esc(a.year + " / " + ct("annual"))}</td><td><span class="pill gray">${esc(ct("archRow"))}</span></td>${S.main.map(f => `<td class="v">${esc(fmtV(FLD(f), a.v[f]))}</td>`).join("")}
       <td>${esc(fmtTs(a.archived_at))}</td><td></td></tr>`).join("")}</tbody></table></div></div>`;
   const rcl = document.getElementById("rgCloseLib");
   if(rcl) rcl.addEventListener("click", () => regCloseLib(d.lib));
@@ -648,7 +648,7 @@ function drawEdit(d){
       }, err => {
         busy(btn, false);
         if(err && err.net){                                // байланыс жоқ – кезекке
-          const a = outbox(); a.push({body: body, ts: Date.now(), label: d.lib.name + " · " + d.year + "/" + ROMAN[d.quarter]}); setOutbox(a);
+          const a = outbox(); a.push({body: body, ts: Date.now(), label: d.lib.name + " / " + d.year + "/" + ROMAN[d.quarter]}); setOutbox(a);
           toast(ct("queued"), "warn"); refreshBanner(); return;
         }
         if(err && err.fields) showErr(err.fields);
@@ -725,7 +725,7 @@ function buildLibDocx(d){
   const doc = new D.Document({creator: "LABA", title: ct("annualT", {y: d.year}), styles: {default: {document: {run: {font: F, size: 20}}}},
     sections: [{properties: {page: {margin: {top: 900, bottom: 900, left: 1000, right: 900}}},
       headers: logoHeader(D),
-      footers: {default: new D.Footer({children: [par([txt("LABA · " + d.lib.name.slice(0, 60) + " · " + stamp() + "   ", {size: 14}), new D.TextRun({children: [D.PageNumber.CURRENT, " / ", D.PageNumber.TOTAL_PAGES], font: F, size: 14})], {alignment: D.AlignmentType.RIGHT})]})},
+      footers: {default: new D.Footer({children: [par([txt("LABA / " + d.lib.name.slice(0, 60) + " / " + stamp() + "   ", {size: 14}), new D.TextRun({children: [D.PageNumber.CURRENT, " / ", D.PageNumber.TOTAL_PAGES], font: F, size: 14})], {alignment: D.AlignmentType.RIGHT})]})},
       children: [
         par(txt(ct("annualT", {y: d.year}).toUpperCase(), {bold: true, size: 26, color: "1D4ED8"}), {alignment: D.AlignmentType.CENTER, spacing: {after: 80}}),
         par(txt(d.lib.name, {bold: true, size: 24}), {alignment: D.AlignmentType.CENTER}),
@@ -788,7 +788,7 @@ function bindHist(full){
       st.rows = st.rows.concat(res.rows); st.offset += res.rows.length; st.more = res.more; draw();
     }, err => { box.innerHTML = `<div class="card p-empty">${esc(err.msg || err.error)}</div>`; });
   };
-  /* Ықшам көрініс: күн бойынша жиналатын топтар; бір минутта бір адамның бір кітапханадағы бір әрекеті — бір жол */
+  /* Ықшам көрініс: күн бойынша жиналатын топтар; бір минутта бір адамның бір кітапханадағы бір әрекеті = бір жол */
   st.open = st.open || {};
   const draw = () => {
     const box = document.getElementById("hBox");
@@ -807,10 +807,10 @@ function bindHist(full){
         <span class="hg-t">${esc(String(r.ts).slice(11, 16))}</span>
         <span class="hg-who"><b>${esc(r.user)}</b><small>${esc(r.role)}</small></span>
         <span class="hg-lib">${r.lib_id ? esc(r.lib) : `<small>${esc(r.region)}</small>`}</span>
-        <span class="hg-act">${esc(r.action)}${r.year ? ` <span class="pill gray">${esc(r.year + " · " + r.quarter)}</span>` : ""}</span>
+        <span class="hg-act">${esc(r.action)}${r.year ? ` <span class="pill gray">${esc(r.year + " / " + r.quarter)}</span>` : ""}</span>
         <span class="hg-n">${n > 1 ? esc(ct("hgF", {a: n})) : esc(String(r.field || "").slice(0, 40))}</span></summary>
         <div class="hg-body">
-          <p class="cab-k">${esc([r.inst, r.lib_id ? r.region : ""].filter(Boolean).join(" · "))}</p>
+          <p class="cab-k">${esc([r.inst, r.lib_id ? r.region : ""].filter(Boolean).join(" / "))}</p>
           <table class="tbl hg-f"><thead><tr><th>${esc(ct("field"))}</th>${full ? `<th style="text-align:right">${esc(ct("oldV"))}</th><th style="text-align:right">${esc(ct("newV"))}</th>` : ""}</tr></thead>
           <tbody>${e.items.map(x => `<tr><td>${esc(x.field)}</td>${full ? `<td class="v">${fv(x.old)}</td><td class="v"><b>${fv(x.val)}</b></td>` : ""}</tr>`).join("")}</tbody></table></div></details>`; };
     box.innerHTML = `<div class="hg-bar"><span class="cab-k">${esc(ct("hgShown", {a: nf(st.rows.length)}))}</span>
@@ -924,9 +924,9 @@ function buildDocx(rep, p, lbl){
       properties: {page: {size: {orientation: D.PageOrientation.LANDSCAPE}, margin: {top: 1000, bottom: 1000, left: 1000, right: 1000}}},
       headers: {default: new D.Header({children: logoBuf ? [new D.Paragraph({children: [new D.ImageRun({data: logoBuf,
         transformation: {width: 122, height: Math.round(122 * LOGO.h / LOGO.w)}})], spacing: {after: 80}})] : []})},
-      footers: {default: new D.Footer({children: [par([txt("LABA · " + ct("repTitle") + " · " + stamp() + "   "), new D.TextRun({children: [D.PageNumber.CURRENT, " / ", D.PageNumber.TOTAL_PAGES], font: F, size: 16})], {alignment: D.AlignmentType.RIGHT})]})},
+      footers: {default: new D.Footer({children: [par([txt("LABA / " + ct("repTitle") + " / " + stamp() + "   "), new D.TextRun({children: [D.PageNumber.CURRENT, " / ", D.PageNumber.TOTAL_PAGES], font: F, size: 16})], {alignment: D.AlignmentType.RIGHT})]})},
       children: [
-        par(txt("ҚАЗАҚСТАН РЕСПУБЛИКАСЫНЫҢ ҰЛТТЫҚ КІТАПХАНАСЫ · ҒЫЛЫМИ-ӘДІСТЕМЕЛІК ҚЫЗМЕТ", {size: 16, color: "475569"}), {alignment: D.AlignmentType.CENTER}),
+        par(txt("ҚАЗАҚСТАН РЕСПУБЛИКАСЫНЫҢ ҰЛТТЫҚ КІТАПХАНАСЫ / ҒЫЛЫМИ-ӘДІСТЕМЕЛІК ҚЫЗМЕТ", {size: 16, color: "475569"}), {alignment: D.AlignmentType.CENTER}),
         par(txt(ct("repTitle"), {bold: true, size: 30}), {alignment: D.AlignmentType.CENTER, spacing: {before: 120, after: 120}}),
         par(txt(ct("repPeriod", {p: m.period}), {size: 22}), {alignment: D.AlignmentType.CENTER}),
         par(txt(ct("repScope", {s: m.scope}), {size: 22}), {alignment: D.AlignmentType.CENTER}),
@@ -1031,11 +1031,11 @@ function drawUsers(){
   S.users.forEach(u => { const k = userRegion(u); if(!groups.some(g => g.k === k)) groups.push({k: k, t: k}); });
   groups.forEach(g => { g.all = S.users.filter(u => userRegion(u) === g.k); g.us = rows.filter(u => userRegion(u) === g.k); });
   const roleOrd = {admin: 0, staff: 1, oblast: 2, city: 3, republic: 4, district: 5};
-  const roleCnt = us => Object.keys(roleOrd).map(r => { const n = us.filter(u => u.role === r).length; return n ? roleName(r).replace(/ әдіскер[і]?$/, "") + ": " + n : ""; }).filter(Boolean).join(" · ");
+  const roleCnt = us => Object.keys(roleOrd).map(r => { const n = us.filter(u => u.role === r).length; return n ? roleName(r).replace(/ әдіскер[і]?$/, "") + ": " + n : ""; }).filter(Boolean).join(" / ");
   const shown = q ? groups.filter(g => g.us.length) : groups;
   const isOpen = g => q ? true : !!st[g.k];
   const uRow = u => `<details class="hg-ev u-ev${u.status === "blocked" ? " off" : ""}"><summary>
-      <span class="u-who"><b>${esc(u.full_name)}</b><small>${esc(u.login)}${u.position ? " · " + esc(u.position) : ""}</small></span>
+      <span class="u-who"><b>${esc(u.full_name)}</b><small>${esc(u.login)}${u.position ? " / " + esc(u.position) : ""}</small></span>
       <span class="u-role">${esc(roleName(u.role))}</span>
       <span class="u-unit">${esc(u.unit_name || "")}${u.institution ? `<small>${esc(u.institution)}</small>` : ""}</span>
       <span class="u-st"><span class="pill ${u.status === "active" ? "ok" : "bad"}">${esc(ct(u.status === "active" ? "active" : "blocked"))}</span></span>
@@ -1049,7 +1049,7 @@ function drawUsers(){
         ${u.user_id !== S.me.user_id ? `<button class="cbtn ghost sm" data-act="status" data-id="${esc(u.user_id)}">${esc(ct(u.status === "active" ? "block" : "unblock"))}</button>
         <button class="cbtn ghost sm u-del" data-act="del" data-id="${esc(u.user_id)}">${esc(ct("delete"))}</button>` : ""}</div></div></details>`;
   const total = S.users.length, act = S.users.filter(u => u.status === "active").length, empty = groups.filter(g => g.k[0] !== "@" && !g.all.length).length;
-  box.innerHTML = `<div class="hg-bar"><span class="cab-k">${esc(ct("ugSum", {a: nf(total), b: nf(act)}))}${empty ? " · " + esc(ct("ugEmpty", {a: empty})) : ""}</span>
+  box.innerHTML = `<div class="hg-bar"><span class="cab-k">${esc(ct("ugSum", {a: nf(total), b: nf(act)}))}${empty ? " / " + esc(ct("ugEmpty", {a: empty})) : ""}</span>
       <button class="cbtn ghost sm" type="button" id="uOpenAll">${esc(ct("hgOpen"))}</button><button class="cbtn ghost sm" type="button" id="uCloseAll">${esc(ct("hgClose"))}</button></div>
     ${shown.length ? shown.map(g => `<details class="card hg-day u-day" data-k="${esc(g.k)}" ${isOpen(g) ? "open" : ""}><summary><b>${esc(g.t)}</b>
       <span class="pill ${g.all.length ? "" : "warn"}">${esc(g.all.length ? ct("ugN", {a: g.all.length}) : ct("ugNone"))}</span><small class="cab-k">${esc(roleCnt(g.all))}</small></summary>
@@ -1157,7 +1157,7 @@ VIEWS.queue.after = () => {
     box.innerHTML = `<div class="card scroll-x" style="padding:8px"><table class="tbl"><thead><tr><th>${esc(ct("lib"))}</th><th>${esc(ct("quarter"))}</th><th>${esc(ct("sentAt"))}</th>
       ${r.fields.map(f => `<th style="text-align:right">${esc(f[0])}</th>`).join("")}<th></th></tr></thead>
       <tbody>${r.rows.map(x => `<tr><td><b>${esc(x.name)}</b><br><small class="cab-k">${esc(x.region + (x.district ? ", " + x.district : ""))}</small></td>
-        <td class="nw">${esc(x.year + " · " + ROMAN[x.quarter])}</td><td>${esc(fmtTs(x.submitted_at))}<br><small class="cab-k">${esc(x.submitted_by)}</small></td>
+        <td class="nw">${esc(x.year + " / " + ROMAN[x.quarter])}</td><td>${esc(fmtTs(x.submitted_at))}<br><small class="cab-k">${esc(x.submitted_by)}</small></td>
         ${r.fields.map(f => `<td class="v">${esc(fmtV(FLD(f[0]), x.v[f[0]]))}</td>`).join("")}
         <td><a class="cbtn primary sm" href="#cabinet/lib/${encodeURIComponent(x.id)}/${x.year}/${x.quarter}">${esc(ct("check"))}</a></td></tr>`).join("")}</tbody></table></div>`;
   }, err => { document.getElementById("qBox").innerHTML = `<div class="card p-empty">${esc(err.msg || err.error)}</div>`; });
@@ -1218,13 +1218,13 @@ function drawSum(r){
     ${r.fields.map(f => `<td class="v">${nf(x.sums[f[0]])}</td>`).join("")}</tr>`;
   box.innerHTML = `<div class="card cab-sum">
       <div><span class="cab-k">${esc(sumPeriod(r))}</span><b>${esc(sumScope())}</b><span class="cab-k">${esc(ct("libsN", {a: nf(t.libs)}))}</span></div>
-      <div class="cab-prog"><div class="cab-prog-t">${esc(ct("progress", {a: nf(t.approved), b: nf(t.libs)}))}${t.submitted ? ` · ${esc(ct("cntSub"))}: ${nf(t.submitted)}` : ""}</div>${meter(pct(t))}</div></div>
+      <div class="cab-prog"><div class="cab-prog-t">${esc(ct("progress", {a: nf(t.approved), b: nf(t.libs)}))}${t.submitted ? ` / ${esc(ct("cntSub"))}: ${nf(t.submitted)}` : ""}</div>${meter(pct(t))}</div></div>
     <div class="card scroll-x" style="padding:8px"><table class="tbl cab-sumt"><thead><tr><th>${esc(ct(r.by === "oblast" ? "region" : "unitCol"))}</th>
       <th style="text-align:right">${esc(ct("cntLibs"))}</th><th style="text-align:right">${esc(ct("cntOk"))}</th><th style="text-align:right">${esc(ct("cntSub"))}</th>
       <th style="text-align:right">${esc(ct("cntOther"))}</th><th style="text-align:right">${esc(ct("cntNone"))}</th>${r.quarter ? "" : `<th style="text-align:right">${esc(ct("cntFull"))}</th>`}<th></th>
       ${r.fields.map(f => `<th style="text-align:right" title="${esc(f[1])}">${esc(f[0])}</th>`).join("")}</tr></thead>
       <tbody>${r.rows.map(x => line(x, true)).join("")}${line(Object.assign({}, t, {name: ct("total")}), false)}</tbody></table></div>
-    <p class="cab-note">${r.fields.map(f => esc(f[0] + " – " + (PFL[f[0]] ? pl(f[0]) : f[1]))).join(" · ")}</p>
+    <p class="cab-note">${r.fields.map(f => esc(f[0] + " – " + (PFL[f[0]] ? pl(f[0]) : f[1]))).join(" / ")}</p>
     <p class="cab-note">${esc(ct("sumNote"))}</p>`;
 }
 function buildExportXlsx(r){
@@ -1251,9 +1251,9 @@ function buildSumDocx(r){
   const doc = new D.Document({creator: "LABA", title: ct("sumTitle"), styles: {default: {document: {run: {font: F, size: 20}}}},
     sections: [{properties: {page: {size: {orientation: D.PageOrientation.LANDSCAPE}, margin: {top: 900, bottom: 900, left: 900, right: 900}}},
       headers: logoHeader(D),
-      footers: {default: new D.Footer({children: [par([txt("LABA · " + ct("sumTitle") + " · " + stamp() + "   ", {size: 14}), new D.TextRun({children: [D.PageNumber.CURRENT, " / ", D.PageNumber.TOTAL_PAGES], font: F, size: 14})], {alignment: D.AlignmentType.RIGHT})]})},
+      footers: {default: new D.Footer({children: [par([txt("LABA / " + ct("sumTitle") + " / " + stamp() + "   ", {size: 14}), new D.TextRun({children: [D.PageNumber.CURRENT, " / ", D.PageNumber.TOTAL_PAGES], font: F, size: 14})], {alignment: D.AlignmentType.RIGHT})]})},
       children: [
-        par(txt("ҚАЗАҚСТАН РЕСПУБЛИКАСЫНЫҢ ҰЛТТЫҚ КІТАПХАНАСЫ · ҒЫЛЫМИ-ӘДІСТЕМЕЛІК ҚЫЗМЕТ", {size: 16, color: "475569"}), {alignment: D.AlignmentType.CENTER}),
+        par(txt("ҚАЗАҚСТАН РЕСПУБЛИКАСЫНЫҢ ҰЛТТЫҚ КІТАПХАНАСЫ / ҒЫЛЫМИ-ӘДІСТЕМЕЛІК ҚЫЗМЕТ", {size: 16, color: "475569"}), {alignment: D.AlignmentType.CENTER}),
         par(txt(ct("sumTitle"), {bold: true, size: 28}), {alignment: D.AlignmentType.CENTER, spacing: {before: 100, after: 80}}),
         par(txt(ct("repPeriod", {p: sumPeriod(r)})), {alignment: D.AlignmentType.CENTER}),
         par(txt(ct("repScope", {s: sumScope()})), {alignment: D.AlignmentType.CENTER, spacing: {after: 160}}),
@@ -1377,11 +1377,11 @@ function drawRegistry(){
     <tbody>${rows.map(o => `<tr>
       <td class="nw">${esc(fmtTs(o.created_at))}</td>
       <td><span class="pill ${o.kind === "add" ? "" : "gray"}">${esc(ct(o.kind === "add" ? "rgAdd" : "rgClose"))}</span></td>
-      <td><b>${esc(o["1.1"])}</b>${o.lib_id ? ` <small class="cab-k">№${esc(o.lib_id)}</small>` : ""}<br><small class="cab-k">${esc(o.region + (o.district ? ", " + o.district : ""))}${o.cat ? " · " + esc(o.cat) : ""}</small>
-        ${o.kind === "add" && o["1.3"] ? `<br><small class="cab-k">${esc(o["1.3"])}${o["1.4"] ? " · " + esc(o["1.4"]) : ""}</small>` : ""}</td>
+      <td><b>${esc(o["1.1"])}</b>${o.lib_id ? ` <small class="cab-k">№${esc(o.lib_id)}</small>` : ""}<br><small class="cab-k">${esc(o.region + (o.district ? ", " + o.district : ""))}${o.cat ? " / " + esc(o.cat) : ""}</small>
+        ${o.kind === "add" && o["1.3"] ? `<br><small class="cab-k">${esc(o["1.3"])}${o["1.4"] ? " / " + esc(o["1.4"]) : ""}</small>` : ""}</td>
       <td>${esc(o.note)}</td>
       <td>${esc(o.user_name)}<br><small class="cab-k">${esc(o.user_role)}</small></td>
-      <td><span class="pill ${RQ_PILL[o.status] || "gray"}">${esc(o.status_name)}</span>${o.decided_at ? `<br><small class="cab-k">${esc(fmtTs(o.decided_at) + " · " + o.decided_by)}</small>` : ""}${o.comment ? `<br><small class="cab-k">${esc(o.comment)}</small>` : ""}</td>
+      <td><span class="pill ${RQ_PILL[o.status] || "gray"}">${esc(o.status_name)}</span>${o.decided_at ? `<br><small class="cab-k">${esc(fmtTs(o.decided_at) + " / " + o.decided_by)}</small>` : ""}${o.comment ? `<br><small class="cab-k">${esc(o.comment)}</small>` : ""}</td>
       ${canDo ? `<td class="nw">${o.status === "pending" ? `<button class="cbtn primary sm" data-ok="${esc(o.req_id)}">${esc(ct("rgApprove"))}</button> <button class="cbtn ghost sm" data-no="${esc(o.req_id)}">${esc(ct("rgReject"))}</button>` : ""}</td>` : ""}
     </tr>`).join("")}</tbody></table></div>` : `<p class="cab-p">${esc(ct(st.show === "pending" ? "rgNonePending" : "rgNone"))}</p>`}
   </div>`;
@@ -1510,7 +1510,7 @@ function regImport(file){
 /* Кітапхана бетінен: тізімнен шығаруды ұсыну */
 function regCloseLib(lib){
   const adm = ["admin", "staff"].indexOf(S.me.role) > -1;
-  modal(ct("rgCloseBtn"), `<p class="cab-p"><b>${esc(lib.name)}</b><br><small class="cab-k">№${esc(lib.id)} · ${esc(lib.region + (lib.district ? ", " + lib.district : ""))}</small></p>
+  modal(ct("rgCloseBtn"), `<p class="cab-p"><b>${esc(lib.name)}</b><br><small class="cab-k">№${esc(lib.id)} / ${esc(lib.region + (lib.district ? ", " + lib.district : ""))}</small></p>
     <p class="cab-p">${esc(ct(adm ? "rgCloseNoteAdm" : "rgCloseNote"))}</p>
     <label class="fld"><span>${esc(ct("rgReason"))} <i class="req">*</i></span><input class="inp" id="rgWhy" placeholder="${esc(ct("rgWhyPh"))}"></label>`,
     [[ct("cancel"), "", "ghost"], [ct(adm ? "rgCloseNow" : "rgSend"), "ok", "primary"]]).then(v => {
@@ -1585,7 +1585,7 @@ function draw(hash){
     }
     document.getElementById("content").innerHTML = `<div class="page on">${VIEWS[name](p)}</div>`;
     document.getElementById("crumb").textContent = name === "login" ? ct("login") : ct("cabinet");
-    document.title = (name === "login" ? ct("login") : ct("cabinet")) + " · LABA";
+    document.title = (name === "login" ? ct("login") : ct("cabinet")) + " / LABA";
     if(VIEWS[name].after) VIEWS[name].after(p);
     const o = document.getElementById("cabOut");
     if(o) o.addEventListener("click", () => { api("logout").catch(() => {}); logoutLocal(); go("login"); });

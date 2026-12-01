@@ -892,7 +892,7 @@ select.pick:hover{border-color:var(--faint)}
 <div class="main">
   <div class="topbar">
     <button class="burger" id="burger" aria-label="Мәзір"><span></span></button>
-    <div class="crumb">LABA · <b id="crumb">Басты бет</b></div>
+    <div class="crumb">LABA / <b id="crumb">Басты бет</b></div>
     <div class="ctrl">
       <select class="pick" id="year" aria-label="Жыл"></select>
       <select class="pick" id="quarter" aria-label="Кезең"></select>
@@ -3035,9 +3035,9 @@ const TXT = {
 "en":"Annual results"
 },
 "sourceFull":{
-"kk":"«Қазақстан кітапханалары – 2025 жыл. Мәліметтер мен сандар» ғылыми-сараптамалық шолуы · ҚР Ұлттық кітапханасының Ғылыми-әдістемелік қызметі",
-"ru":"Научно-аналитический обзор «Библиотеки Казахстана – 2025 год. Факты и цифры» · Научно-методическая служба НБ РК",
-"en":"Analytical review «Libraries of Kazakhstan – 2025. Facts and figures» · Research & Methodology Service, NLRK"
+"kk":"«Қазақстан кітапханалары – 2025 жыл. Мәліметтер мен сандар» ғылыми-сараптамалық шолуы / ҚР Ұлттық кітапханасының Ғылыми-әдістемелік қызметі",
+"ru":"Научно-аналитический обзор «Библиотеки Казахстана – 2025 год. Факты и цифры» / Научно-методическая служба НБ РК",
+"en":"Analytical review «Libraries of Kazakhstan – 2025. Facts and figures» / Research & Methodology Service, NLRK"
 },
 "unitBooks":{
 "kk":"дана",
@@ -4295,29 +4295,29 @@ const TXT = {
 "en":"All readers"
 },
 "rd.c1":{
-"kk":"Балалар · 0–14",
-"ru":"Дети · 0–14",
-"en":"Children · 0–14"
+"kk":"Балалар (0–14)",
+"ru":"Дети (0–14)",
+"en":"Children (0–14)"
 },
 "rd.c2":{
-"kk":"Жасөспірімдер · 15–17",
-"ru":"Подростки · 15–17",
-"en":"Teenagers · 15–17"
+"kk":"Жасөспірімдер (15–17)",
+"ru":"Подростки (15–17)",
+"en":"Teenagers (15–17)"
 },
 "rd.c3":{
-"kk":"Жастар · 18–29",
-"ru":"Молодёжь · 18–29",
-"en":"Youth · 18–29"
+"kk":"Жастар (18–29)",
+"ru":"Молодёжь (18–29)",
+"en":"Youth (18–29)"
 },
 "rd.c4":{
-"kk":"Ересектер · 30–59",
-"ru":"Взрослые · 30–59",
-"en":"Adults · 30–59"
+"kk":"Ересектер (30–59)",
+"ru":"Взрослые (30–59)",
+"en":"Adults (30–59)"
 },
 "rd.c5":{
-"kk":"Аға буын · 60+",
-"ru":"Старшее поколение · 60+",
-"en":"Seniors · 60+"
+"kk":"Аға буын (60+)",
+"ru":"Старшее поколение (60+)",
+"en":"Seniors (60+)"
 },
 "rd.cs1":{
 "kk":"балалар",
@@ -4615,9 +4615,9 @@ const TXT = {
 "en":"complete: {a}"
 },
 "p.rsub":{
-"kk":"{a} кітапхана · {b} паспорт толық толтырылған",
-"ru":"{a} библиотек · {b} паспортов заполнено полностью",
-"en":"{a} libraries · {b} passports fully completed"
+"kk":"{a} кітапхана / {b} паспорт толық толтырылған",
+"ru":"{a} библиотек / {b} паспортов заполнено полностью",
+"en":"{a} libraries / {b} passports fully completed"
 },
 "p.ring":{
 "kk":"паспорт толтырылды",
@@ -4805,9 +4805,9 @@ const TXT = {
 "en":"Data: {y} annual results"
 },
 "p.arch":{
-"kk":"{y} жылдың мұрағаттағы деректері · сақталған күні {d}",
-"ru":"Архивные данные за {y} год · сохранено {d}",
-"en":"Archived data for {y} · saved {d}"
+"kk":"{y} жылдың мұрағаттағы деректері / сақталған күні {d}",
+"ru":"Архивные данные за {y} год / сохранено {d}",
+"en":"Archived data for {y} / saved {d}"
 },
 "p.archT":{
 "kk":"{y} жыл (мұрағат)",
@@ -4950,10 +4950,10 @@ function note(html){
     <path d="M12 8v5M12 16h.01"/></svg><span>${html}</span></div>`;
 }
 function head(title, desc){
-  return `<div class="ph"><div class="eyebrow">${DATA.meta.current.year} · ${esc(T("period"))}</div>
+  return `<div class="ph"><div class="eyebrow">${DATA.meta.current.year} / ${esc(T("period"))}</div>
     <h1>${esc(title)}</h1><p>${esc(desc)}</p></div>`;
 }
-const srcLine = () => `<div class="src">${T("source")}: ${esc(T("sourceFull"))} · ${T("asOf")}: ${DATA.meta.asOf}</div>`;
+const srcLine = () => `<div class="src">${T("source")}: ${esc(T("sourceFull"))} / ${T("asOf")}: ${DATA.meta.asOf}</div>`;
 
 /* ─────────────── ДИАГРАММА БАПТАУЛАРЫ ─────────────── */
 Chart.defaults.font.family = "'Inter',system-ui,sans-serif";
@@ -5015,7 +5015,7 @@ P.home = () => {
     <a class="nav-tile" data-go="${s.id}"><span class="n">${i+2}</span><b>${T(s.key)}</b></a>`).join("");
   return `
   <div class="hero">
-    <span class="tag">${DATA.meta.asOf} · ${esc(T("period"))}</span>
+    <span class="tag">${DATA.meta.asOf} / ${esc(T("period"))}</span>
     <h1>${T("tagline")}</h1>
     <p>${esc(T("h.desc",{a:nf(DATA.country.allLibraries), b:nf(t.libs.v)}))}</p>
     <div class="hero-stats">
@@ -6205,7 +6205,7 @@ function qInfo(x){
   }
   const per = qLabel(x);
   const d = String(x.u || "").split("-");
-  return `<div class="q-info">${svg(PI.info)}<span>${esc(per)}${d.length===3 ? " · " + esc(T("p.qupd",{d:d[2]+"."+d[1]+"."+d[0]})) : ""}</span></div>`;
+  return `<div class="q-info">${svg(PI.info)}<span>${esc(per)}${d.length===3 ? " / " + esc(T("p.qupd",{d:d[2]+"."+d[1]+"."+d[0]})) : ""}</span></div>`;
 }
 /* Кезеңнің жазуы: бекітілген тоқсандар (qs) бойынша – «2026 жыл, I–II тоқсан (алдын ала)» немесе «2026 жылдың қорытындысы» */
 function qLabel(x){
@@ -6226,13 +6226,13 @@ function ppPerson(v){
   const phones = [];
   (v.match(phoneRe)||[]).forEach(m=>{ const d = m.replace(/\D/g,"");
     if(d.length>=6 && d.length<=12 && !isYears(m) && phones.indexOf(m.trim())<0) phones.push(m.trim()); });
-  return `<b>${esc(name||"–")}</b>${phones.length ? " · " + esc(phones.join(", ")) : ""}`;
+  return `<b>${esc(name||"–")}</b>${phones.length ? " / " + esc(phones.join(", ")) : ""}`;
 }
 function ppRow(f, c){
   const v = pv(f, c);
   if(c === "5.2" && v) return `<tr class="w"><td class="c">${c}</td><td colspan="2"><span class="l">${esc(pl(c))}</span><div class="v">${ppPerson(v)}</div></td></tr>`;
   const wide = v && (v.length > 34 || (NUMF.indexOf(c) < 0 && splitVal(v).length > 2));
-  if(wide) return `<tr class="w"><td class="c">${c}</td><td colspan="2"><span class="l">${esc(pl(c))}</span><div class="v">${esc(ppCut(splitVal(v).join(" · ")))}</div></td></tr>`;
+  if(wide) return `<tr class="w"><td class="c">${c}</td><td colspan="2"><span class="l">${esc(pl(c))}</span><div class="v">${esc(ppCut(splitVal(v).join(" / ")))}</div></td></tr>`;
   return `<tr><td class="c">${c}</td><td class="l">${esc(pl(c))}</td><td class="v${v ? "" : " no"}">${v ? esc(v) : "–"}</td></tr>`;
 }
 function ppSec(f, g, skip){
@@ -6251,11 +6251,11 @@ function passPrint(f, x, label){
     const shortNote = note.length > 70 ? note.slice(0, 70).replace(/\s+\S*$/, "") + " …" : note;
     return `<div><b${big || !v ? "" : ' class="t"'}>${esc(big || (v ? shortNote : "–"))}</b>${big && note ? `<em>${esc(shortNote)}</em>` : ""}<span>${esc(pl(c))}</span></div>`; }).join("");
   const q = String(f.q || "").split("-"), u = String(f.u || "").split("-");
-  const per = q.length === 2 ? qLabel(f) + (u.length === 3 ? " · " + T("p.qupd",{d:u[2]+"."+u[1]+"."+u[0]}) : "")
+  const per = q.length === 2 ? qLabel(f) + (u.length === 3 ? " / " + T("p.qupd",{d:u[2]+"."+u[1]+"."+u[0]}) : "")
     : label ? "" : T("p.qbase",{y: (PASS.hist[x.id]||[])[0] ? PASS.hist[x.id][0].year : PASS_BASE_YEAR});
   return `<div class="pp" aria-hidden="true">
     <header class="pp-head"><img src="img/laba-logo.png" alt="">
-      <div><b>${esc(T("pp.title"))}${label ? ` · ${esc(label)}` : ""}</b><span>${esc(T("owner"))} · ${esc(T("dept"))}</span>
+      <div><b>${esc(T("pp.title"))}${label ? ` / ${esc(label)}` : ""}</b><span>${esc(T("owner"))} / ${esc(T("dept"))}</span>
       <span>${esc(T("pp.printed",{d:p2(d.getDate())+"."+p2(d.getMonth()+1)+"."+d.getFullYear()}))}</span></div></header>
     <div class="pp-title"><div class="pp-tags">${tags.map(t => `<span>${esc(t)}</span>`).join("")}</div>
       <h1>${esc(pv(f,"1.1"))}</h1></div>
@@ -6325,7 +6325,7 @@ function passDetail(x, yr){
   <div class="crumbs"><a href="#passport">${T("s15")}</a><span>›</span>${r?regLink(r)+"<span>›</span>":""}<span>${esc(pv(f,"1.1"))}</span></div>
   <div class="pd-cover" style="background:${coverBg(f)}">${safeUrl(pv(f,"1.2"))?"":svg(PI.book,"cv-ic")}</div>
   <div class="card pd-card">
-    <div><span class="pill">${esc(tx(ty))}</span>${x.cat?` <span class="pill">${esc(catName(x.cat))}</span>`:""}${r?` <span class="pill gray">${esc(tx(r.n))}${x.d?" · "+esc(x.d):""}</span>`:""}
+    <div><span class="pill">${esc(tx(ty))}</span>${x.cat?` <span class="pill">${esc(catName(x.cat))}</span>`:""}${r?` <span class="pill gray">${esc(tx(r.n))}${x.d?" / "+esc(x.d):""}</span>`:""}
       <h1>${esc(pv(f,"1.1"))}</h1><div class="pd-meta">${meta}</div></div>
     <div class="pd-side">${radial(f.c*100,T("p.ring"))}
       <button class="btn-ghost" data-print>${svg(PI.print)}${T("p.print")}</button></div>
@@ -6343,13 +6343,13 @@ function passDetail(x, yr){
   <div class="src">${T("source")}: ${esc(T("s15.src"))}</div>
   ${passPrint(f, x, arch ? T("p.archT",{y:arch.year}) : "")}`;
 }
-/* KPI астындағы салыстыру: «2025: 14 977 · ▲ 3,2%» (мән өзгерсе ғана) */
+/* KPI астындағы салыстыру: «2025: 14 977 / ▲ 3,2%» (мән өзгерсе ғана) */
 function kpiDelta(f, base, c){
   if(!base) return "";
   const me = num(pv(f,c)), was = num(pv(base,c));
   if(me===null || was===null || me===was) return "";
   const d = was ? (me-was)/was*100 : 0, up = me > was;
-  return `<div class="kpi-d ${up?"up":"down"}">${base.year}: ${nf(was)}${was?` · ${up?"▲":"▼"} ${df(Math.abs(d))}%`:""}</div>`;
+  return `<div class="kpi-d ${up?"up":"down"}">${base.year}: ${nf(was)}${was?` / ${up?"▲":"▼"} ${df(Math.abs(d))}%`:""}</div>`;
 }
 
 P.passport = sub => {
@@ -6721,7 +6721,7 @@ function render(id){
     document.getElementById("content").innerHTML = `<div class="page on">${privacyPage()}</div>`;
     document.getElementById("crumb").textContent = T("privacy");
     document.querySelectorAll("#nav a").forEach(a=>a.classList.remove("on"));
-    document.title = T("privacy")+" · LABA";
+    document.title = T("privacy")+" / LABA";
     window.scrollTo(0,0); closeSidebar(); track("privacy");
     return;
   }
@@ -6731,7 +6731,7 @@ function render(id){
   document.getElementById("content").innerHTML = `<div class="page on">${yearBanner(sec.id)}${P[sec.id](sub)}</div>`;
   document.getElementById("crumb").textContent = T(sec.key);
   document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("on",a.dataset.id===sec.id));
-  document.title = T(sec.key)+" · LABA";
+  document.title = T(sec.key)+" / LABA";
   if(P[sec.id].charts) P[sec.id].charts();
   requestAnimationFrame(()=>document.querySelectorAll(".bar-fill").forEach(b=>b.style.width=b.dataset.w+"%"));
   window.scrollTo(0,0);
@@ -6866,7 +6866,7 @@ function buildYearData(B, yd){
   const P = v => full ? v : null;                                    // алдыңғы жылмен салыстыру – тек толық жылда
   const qn = [1,2,3,4].filter(q=>yd.qs[q]).map(q=>R4[q]);
   D.meta = Object.assign({}, B.meta, {current:{year:y, period:"period"}, ytd:!full, yd:{rep:t.rep, libs:t.libs, full:t.full, q:qn.join(", ")},
-    asOf: y + (qn.length ? " · " + qn.join(", ") + " " + (LANG==="ru"?"кв.":LANG==="en"?"Q":"тоқсан") : "")});
+    asOf: y + (qn.length ? " / " + qn.join(", ") + " " + (LANG==="ru"?"кв.":LANG==="en"?"Q":"тоқсан") : "")});
   const regs = {};
   (yd.regions||[]).forEach(r=>{ regs[yearRegKey(r.name)] = r; });
   const regOfName = name => { const k = Object.keys(regs).find(k=>regMatch(name,k)); return k ? regs[k] : null; };

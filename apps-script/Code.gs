@@ -1,6 +1,6 @@
 /**
  * ═══════════════════════════════════════════════════════════════
- *  LABA – Library and Book Analytics · басқару жүйесі
+ *  LABA – Library and Book Analytics / басқару жүйесі
  *  Google Apps Script backend (Code.gs)
  *
  *  Сайттың БАРЛЫҚ деректері осы кестеден оқылады.
@@ -1107,7 +1107,7 @@ function cabUserSave_(admin, x) {
       fields.forEach(f => { row[f] = String(x[f] == null ? '' : x[f]).trim(); });
       writeRows_(sh, sh.getLastRow() + 1, [USER_COLS.map(c => row[c] == null ? '' : row[c])]);
       CacheService.getScriptCache().remove('cab_users');
-      cabLogAppend_(admin, [{ lib: null, field: 'Аккаунт', old: '', val: row.login + ' · ' + ROLES[row.role] + ' · ' + cabUnitName_(row.unit_id), action: 'Аккаунт жасалды' }]);
+      cabLogAppend_(admin, [{ lib: null, field: 'Аккаунт', old: '', val: row.login + ' / ' + ROLES[row.role] + ' / ' + cabUnitName_(row.unit_id), action: 'Аккаунт жасалды' }]);
       return { ok: true, user: cabPublicUser_(row), password: x.password ? '' : password };
     }
     const u = users.find(o => o.user_id === x.user_id);
@@ -1157,7 +1157,7 @@ function cabUserDelete_(admin, userId) {
     if (sh.getMaxRows() <= sh.getLastRow()) sh.insertRowsAfter(sh.getMaxRows(), 1);   // Sheets барлық жолды өшіртпейді
     sh.deleteRow(u._row);
     CacheService.getScriptCache().remove('cab_users');
-    cabLogAppend_(admin, [{ lib: null, field: 'Аккаунт', old: u.login + ' · ' + (ROLES[u.role] || u.role) + ' · ' + cabUnitName_(u.unit_id), val: '',
+    cabLogAppend_(admin, [{ lib: null, field: 'Аккаунт', old: u.login + ' / ' + (ROLES[u.role] || u.role) + ' / ' + cabUnitName_(u.unit_id), val: '',
                             action: 'Аккаунт жойылды (' + u.login + ')' }]);
     return { ok: true };
   } finally { lock.releaseLock(); }
@@ -1461,7 +1461,7 @@ function cabSave_(u, b) {
     REPORT_FIELDS.forEach(x => {
       const old = cur ? String(cur.v[x.c] || '') : '';
       if (old !== chk.vals[x.c]) changes.push({ lib: m, year: yq[0], quarter: yq[1], field: x.c + ' ' + x.l, old: old, val: chk.vals[x.c],
-                                                action: (cur ? 'Өзгертілді' : 'Жаңа жазба') + ' · ' + act });
+                                                action: (cur ? 'Өзгертілді' : 'Жаңа жазба') + ' / ' + act });
     });
     const prevStatus = cur ? cur.status : '';
     if (!changes.length && prevStatus === status) return { ok: true, nochange: true, status: status };
@@ -1652,7 +1652,7 @@ function booksSave_(u, b) {
     if (sh.getLastRow() > 1) sh.getRange(2, 1, sh.getLastRow() - 1, BOOK_COLS.length).clearContent();
     writeRows_(sh, 2, rows);
     const m = cabLibMeta_()[String(o.id)] || null;
-    cabLogAppend_(u, [{ lib: m, year: '', quarter: 0, field: 'Кітаптар: ' + BOOK_KINDS[kind] + ' · ' + BOOK_CATS[cat],
+    cabLogAppend_(u, [{ lib: m, year: '', quarter: 0, field: 'Кітаптар: ' + BOOK_KINDS[kind] + ' / ' + BOOK_CATS[cat],
                         old: txt(old), val: txt(clean), action: old.length ? 'Тізім жаңартылды' : 'Тізім енгізілді' }]);
     CacheService.getScriptCache().remove('books_pub_n');
     return { ok: true, count: clean.length, updated_at: now };
@@ -2143,7 +2143,7 @@ function libReqSave_(u, b) {
     const sh = cabSheet_(REQ_SHEET, REQ_COLS);
     row._row = Math.max(sh.getLastRow(), 1) + 1;
     writeRows_(sh, row._row, [REQ_COLS.map(c => row[c] == null ? '' : row[c])]);
-    cabLogAppend_(u, [{ lib: libReqLib_(row), year: '', quarter: 0, field: 'Тізім', old: '', val: row['1.1'] + (note ? ' · ' + note : ''),
+    cabLogAppend_(u, [{ lib: libReqLib_(row), year: '', quarter: 0, field: 'Тізім', old: '', val: row['1.1'] + (note ? ' / ' + note : ''),
                         action: 'Ұсыныс: ' + REQ_KINDS[kind] }]);
     if (cabFull_(u)) libReqApply_(u, row, 'approved', 'Бекітуші өзі ұсынды');
     return { ok: true, req: libReqPublic_(row) };
