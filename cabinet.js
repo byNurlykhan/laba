@@ -330,7 +330,7 @@ const needXLSX = () => window.XLSX ? Promise.resolve() : loadScript("vendor/xlsx
 const needDOCX = () => window.docx ? Promise.resolve() : loadScript("vendor/docx-8.5.0.umd.js");
 const needEXCEL = () => window.ExcelJS ? Promise.resolve() : loadScript("vendor/exceljs-4.4.0.min.js");
 /* Логотип: барлық жүктелетін құжаттың жоғарғы жағында. Жүктелмесе – құжат логотипсіз жасалады */
-const LOGO = {src: "img/laba-logo.png", w: 480, h: 315};
+const LOGO = {src: "img/laba-logo.png", w: 986, h: 394};
 let logoBuf = null;
 const needLogo = () => logoBuf ? Promise.resolve(logoBuf)
   : fetch(LOGO.src).then(r => r.ok ? r.arrayBuffer() : null).then(b => (logoBuf = b), () => null);
