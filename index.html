@@ -1036,6 +1036,148 @@ select.pick,.langs,.burger{border-radius:11px;border-color:var(--line);backgroun
   --shadow:0 8px 30px rgba(0,0,0,.35);--shadow-mid:0 14px 44px rgba(0,0,0,.45)}
 .cab-login h1,.cab-login h2,.cab-login h3{letter-spacing:-.02em}
 }
+/* ================================================================
+   КӨЛЕМ (2026 желтоқсан, 2-нұсқа): пастель фон, қараңғы бүйір панелі,
+   шыны жұмыс аймағы, squircle белгішелер. Түстер: логотиптің көгі.
+   ================================================================ */
+@media screen{
+:root{--sidebar:236px;--gap:16px;--panel:rgba(255,255,255,.62);--panel-line:rgba(255,255,255,.85);
+  --tile:rgba(255,255,255,.82);--tile-line:rgba(255,255,255,.95);--inner:rgba(238,242,249,.9)}
+:root[data-theme="dark"]{--panel:rgba(20,22,30,.62);--panel-line:rgba(255,255,255,.06);
+  --tile:rgba(30,33,44,.78);--tile-line:rgba(255,255,255,.06);--inner:rgba(255,255,255,.05)}
+
+body{background:
+  radial-gradient(900px 620px at 0% 0%,rgba(10,91,255,.12),rgba(10,91,255,0) 62%),
+  radial-gradient(820px 620px at 100% 8%,rgba(110,92,255,.11),rgba(110,92,255,0) 60%),
+  radial-gradient(900px 700px at 70% 100%,rgba(0,163,255,.11),rgba(0,163,255,0) 60%),#EEF2F8;
+  background-attachment:fixed}
+:root[data-theme="dark"] body{background:
+  radial-gradient(900px 620px at 0% 0%,rgba(10,91,255,.20),rgba(10,91,255,0) 62%),
+  radial-gradient(820px 620px at 100% 8%,rgba(110,92,255,.14),rgba(110,92,255,0) 60%),
+  radial-gradient(900px 700px at 70% 100%,rgba(0,163,255,.12),rgba(0,163,255,0) 60%),#07080D;
+  background-attachment:fixed}
+
+/* қараңғы бүйір панелі */
+.sidebar{inset:var(--gap) auto var(--gap) var(--gap);width:var(--sidebar);border-radius:28px;border:0;overflow:hidden;
+  background:linear-gradient(180deg,#0B2E9E 0%,#0A1F6B 100%);box-shadow:0 22px 50px rgba(10,40,140,.28);
+  -webkit-backdrop-filter:none;backdrop-filter:none}
+:root[data-theme="dark"] .sidebar{background:linear-gradient(180deg,#0E2160 0%,#080F2E 100%);box-shadow:0 22px 50px rgba(0,0,0,.5)}
+.sb-head{display:none}
+.sb-nav{padding:22px 12px 14px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.2) transparent}
+.sb-group{color:rgba(255,255,255,.5);padding:14px 10px 6px}
+.sb-group:first-child{padding-top:2px}
+.sb-nav a{color:rgba(255,255,255,.8);padding:7px 9px;gap:11px;font-size:13px;line-height:1.3}
+.sb-nav a .n{width:28px;height:28px;border-radius:10px;background:rgba(255,255,255,.1);color:rgba(255,255,255,.85);
+  display:grid;place-items:center;font-size:11px;font-weight:600;flex-shrink:0}
+.sb-nav a:hover{background:rgba(255,255,255,.08);color:#fff}
+.sb-nav a.on{background:#fff;color:#0A3BC4;font-weight:600;box-shadow:0 8px 22px rgba(0,0,0,.2)}
+.sb-nav a.on .n{background:var(--grad);color:#fff;box-shadow:0 4px 10px rgba(10,91,255,.35)}
+:root[data-theme="dark"] .sb-nav a.on{background:rgba(255,255,255,.14);color:#fff;box-shadow:none}
+.sb-foot{border-top:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.6);padding:12px 20px 16px}
+.sb-priv{color:rgba(255,255,255,.65)}
+.sb-priv:hover{color:#fff}
+
+/* шыны жұмыс аймағы */
+.main{margin:var(--gap) var(--gap) var(--gap) calc(var(--sidebar) + var(--gap)*2);min-height:calc(100vh - var(--gap)*2);
+  background:var(--panel);border:1px solid var(--panel-line);border-radius:32px;overflow:clip;
+  box-shadow:0 30px 80px rgba(15,30,80,.10)}
+:root[data-theme="dark"] .main{box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.topbar{background:var(--panel);-webkit-backdrop-filter:saturate(180%) blur(22px);backdrop-filter:saturate(180%) blur(22px);
+  border-bottom:1px solid var(--line);padding:14px 28px}
+.crumb{display:none}
+.tb-brand{display:flex;align-items:center;gap:12px;text-decoration:none;margin-right:auto;min-width:0}
+.tb-brand img{height:30px;width:auto;display:block}
+.tb-brand span{font-size:12px;color:var(--muted);font-weight:500;padding-left:12px;border-left:1px solid var(--line);white-space:nowrap}
+select.pick,.langs{border-radius:999px;background:var(--tile);border-color:var(--line)}
+select.pick{padding:8px 14px}
+.langs button{border-radius:999px}
+.cab-btn{border-radius:999px;background:var(--tile)}
+.theme-btn{border-radius:50%;background:var(--tile)}
+.content{padding:28px}
+.site-foot{padding:18px 28px 24px}
+
+/* бет тақырыбы: шағын «жол» + үлкен атау */
+.ph .eyebrow{font-size:12.5px;color:var(--muted);-webkit-text-fill-color:currentColor;background:none}
+.ph h1{font-size:clamp(28px,3vw,36px)}
+
+/* карточкалар */
+.card:not(.cab-login-card){background:var(--tile);border:1px solid var(--tile-line);border-radius:24px;
+  box-shadow:0 1px 2px rgba(15,30,80,.04),0 12px 30px rgba(15,30,80,.06)}
+.card.hov:hover{box-shadow:0 2px 6px rgba(15,30,80,.06),0 22px 44px rgba(15,30,80,.12)}
+:root[data-theme="dark"] .card:not(.cab-login-card){box-shadow:0 12px 30px rgba(0,0,0,.3)}
+.nav-tile,.news-card{background:var(--tile);border-color:var(--tile-line)}
+
+/* squircle белгіше: градиент + ақ доғалар */
+.sq{position:relative;overflow:hidden;display:grid;place-items:center;flex-shrink:0;background:var(--grad);color:#fff}
+.sq::before{content:'';position:absolute;right:-18%;bottom:-18%;width:62%;height:62%;border-radius:38% 0 0 0;background:rgba(0,0,30,.18)}
+.sq::after{content:'';position:absolute;left:18%;bottom:-46%;width:120%;height:80%;border:2px solid rgba(255,255,255,.55);border-radius:50% 50% 0 0;border-bottom:0}
+.sq svg{position:relative;z-index:1}
+
+/* KPI карточкасы: белгіше + атау, төменде ішкі тақта */
+.kpi{display:flex;flex-direction:column}
+.kpi-hd{display:flex;align-items:center;gap:14px}
+.kpi .ic{width:48px;height:48px;border-radius:15px;box-shadow:0 8px 18px rgba(10,91,255,.25)}
+.kpi .ic svg{width:20px;height:20px;stroke:#fff}
+.kpi .ic::after{display:none}
+.kpi-t{min-width:0}
+.kpi .lbl{margin:0 0 2px;font-size:12.5px;color:var(--muted);display:block}
+.kpi .num{font-size:clamp(24px,2.3vw,30px)}
+.kpi-ft{margin-top:16px;background:var(--inner);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:2px}
+.kpi-ft .delta{margin-top:0}
+.kpi-ft .sub{margin-top:0}
+.grid > .kpi:nth-child(6n+2) .ic{background:linear-gradient(135deg,#5E5CE6,#8E7CFF);box-shadow:0 8px 18px rgba(94,92,230,.28)}
+.grid > .kpi:nth-child(6n+3) .ic{background:linear-gradient(135deg,#00A3FF,#32C5FF);box-shadow:0 8px 18px rgba(0,163,255,.28)}
+.grid > .kpi:nth-child(6n+4) .ic{background:linear-gradient(135deg,#AF52DE,#D67BFF);box-shadow:0 8px 18px rgba(175,82,222,.28)}
+.grid > .kpi:nth-child(6n+5) .ic{background:linear-gradient(135deg,#FF7A45,#FFA25F);box-shadow:0 8px 18px rgba(255,122,69,.28)}
+.grid > .kpi:nth-child(6n+6) .ic{background:linear-gradient(135deg,#14B8A6,#3DDBC4);box-shadow:0 8px 18px rgba(20,184,166,.28)}
+
+/* басты бет: ерекшеленген карточка */
+.feat{padding:26px!important;margin-bottom:26px}
+.feat-top{display:flex;gap:24px;align-items:center}
+.feat-ic{width:128px;height:128px;border-radius:34px;box-shadow:0 16px 34px rgba(10,91,255,.3)}
+.feat-ic svg{width:46px;height:46px;stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.feat-meta{display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--muted);margin-bottom:6px;flex-wrap:wrap}
+.feat-meta i{width:1px;height:12px;background:var(--line)}
+.feat-meta .ok{display:inline-flex;align-items:center;gap:6px;color:var(--ink);font-weight:500}
+.feat-meta .ok::before{content:'';width:8px;height:8px;border-radius:50%;background:#30D158;box-shadow:0 0 0 3px rgba(48,209,88,.18)}
+.feat h1{font-size:clamp(26px,3.2vw,40px);letter-spacing:-.04em;line-height:1.08}
+.feat p{font-size:14.5px;color:var(--text);margin-top:8px;max-width:720px}
+.feat-ft{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px;background:var(--inner);border-radius:18px;padding:16px}
+.feat-ft div small{display:block;font-size:12px;color:var(--muted)}
+.feat-ft div b{display:block;font-size:clamp(20px,2.2vw,26px);font-weight:700;letter-spacing:-.04em;color:var(--ink);line-height:1.2;font-variant-numeric:tabular-nums}
+.feat-ft .bar{display:block;height:6px;border-radius:99px;background:var(--track);margin-top:8px;overflow:hidden}
+.feat-ft .bar u{display:block;height:100%;border-radius:99px;background:var(--grad)}
+.sec-t{display:flex;align-items:baseline;justify-content:space-between;margin:4px 2px 14px}
+.sec-t h2{font-size:21px;letter-spacing:-.03em}
+.sec-t span{font-size:12.5px;color:var(--muted)}
+.home-kpis{margin-bottom:26px}
+.kzm-card{margin-bottom:26px}
+.kzm-info{background:var(--inner);border-color:transparent}
+}
+
+/* экран енi бойынша */
+@media screen and (max-width:860px){
+  .sidebar{inset:10px auto 10px 10px;transform:translateX(calc(-100% - 20px))}
+  .sidebar.open{transform:none}
+  .main{margin:10px;border-radius:24px;min-height:calc(100vh - 20px)}
+  .topbar{padding:10px 14px}
+  .content{padding:16px}
+  .tb-brand span{display:none}
+  .tb-brand img{height:24px}
+  .feat-top{flex-direction:column;align-items:flex-start;gap:16px}
+  .feat-ic{width:84px;height:84px;border-radius:24px}
+  .feat-ic svg{width:32px;height:32px}
+  .feat-ft{grid-template-columns:1fr}
+}
+@media screen and (max-width:520px){
+  .topbar{flex-wrap:wrap;row-gap:8px}
+  .tb-brand{margin-right:0;flex:1}
+  .ctrl{width:100%;margin-left:0;justify-content:space-between}
+  .sec-t{flex-direction:column;align-items:flex-start;gap:2px}
+  .main{margin:0;border-radius:0;border:0;min-height:100vh}
+  .content{padding:12px}
+  .feat{padding:18px!important}
+}
 </style>
 <script>
 /* Күн/түн режимі: сақталған таңдау, болмаса құрылғының баптауы */
@@ -1070,6 +1212,7 @@ select.pick,.langs,.burger{border-radius:11px;border-color:var(--line);backgroun
 <div class="main">
   <div class="topbar">
     <button class="burger" id="burger" aria-label="Мәзір"><span></span></button>
+    <a class="tb-brand" href="#home" aria-label="LABA"><img src="img/laba-logo.png" alt="LABA" width="986" height="394"><span data-i18n="sbTagline">Кітапхана мен кітап аналитикасы</span></a>
     <div class="crumb">LABA / <b id="crumb">Басты бет</b></div>
     <div class="ctrl">
       <select class="pick" id="year" aria-label="Жыл"></select>
@@ -3189,6 +3332,16 @@ const TXT = {
 "ru":"млн,тыс.",
 "en":"M,K"
 },
+"h.fresh":{
+"kk":"Деректер өзекті",
+"ru":"Данные актуальны",
+"en":"Data up to date"
+},
+"h.kpis":{
+"kk":"Негізгі көрсеткіштер",
+"ru":"Ключевые показатели",
+"en":"Key indicators"
+},
 "sbTagline":{
 "kk":"Кітапхана мен кітап аналитикасы",
 "ru":"Аналитика библиотек и книг",
@@ -5150,12 +5303,11 @@ function kpi(label, value, o){
   o = o || {};
   const fmt = o.fmt || "int";
   const v = fmt==="int" ? nf(value) : (fmt==="pct" ? pf(value) : df(value));
+  const foot = (o.sub?`<div class="sub">${esc(o.sub)}</div>`:"") + deltaHtml(o.delta, o.deltaLabel);
   return `<div class="card kpi hov">
-    <div class="lbl"><span>${esc(label)}</span>
-      <span class="ic"><svg viewBox="0 0 24 24">${ICONS[o.icon||"chart"]}</svg></span></div>
-    <div class="num">${v}</div>
-    ${o.sub?`<div class="sub">${esc(o.sub)}</div>`:""}
-    ${deltaHtml(o.delta, o.deltaLabel)}</div>`;
+    <div class="kpi-hd"><span class="ic sq"><svg viewBox="0 0 24 24">${ICONS[o.icon||"chart"]}</svg></span>
+      <div class="kpi-t"><div class="lbl"><span>${esc(label)}</span></div><div class="num">${v}</div></div></div>
+    ${foot?`<div class="kpi-ft">${foot}</div>`:""}</div>`;
 }
 function panel(id, title, desc, body){
   return `<div class="card">
@@ -5241,7 +5393,8 @@ Chart.defaults.scales.linear.ticks.callback = function(v){
 };
 
 /* Ұзын атауды бірнеше жолға бөлу (бір-біріне кірмеуі үшін) */
-function wrapLbl(s, n){
+function wrapLbl(s, n, max){
+  max = max || 2;
   s = String(s == null ? "" : s).replace(/\s+/g," ").trim();
   if(s.length <= n) return s;
   const lines = []; let cur = "";
@@ -5249,15 +5402,24 @@ function wrapLbl(s, n){
     if(cur && (cur+" "+w).length > n){ lines.push(cur); cur = w; } else cur = cur ? cur+" "+w : w;
   });
   if(cur) lines.push(cur);
-  if(lines.length > 2){ lines.length = 2; lines[1] = lines[1].slice(0, n-1).replace(/\s+\S*$/,"") + "…"; }
+  if(lines.length > max){ lines.length = max; lines[max-1] = lines[max-1].slice(0, n-1) + "…"; }
   return lines;
 }
 Chart.register({
   id:"labaLabels",
   beforeInit(c){
     if(c.config.type !== "bar") return;
-    const n = c.options.indexAxis === "y" ? 24 : 14;
-    c.data.labels = (c.data.labels||[]).map(l=>Array.isArray(l) ? l : wrapLbl(l, n));
+    const hz = c.options.indexAxis === "y";
+    c.data.labels = (c.data.labels||[]).map(l=>Array.isArray(l) ? l : wrapLbl(l, hz ? 30 : 14, 2));
+    if(hz){
+      const o = c.config.options, sc = o.scales = o.scales || {};
+      sc.y = Object.assign({}, sc.y, {ticks:Object.assign({}, (sc.y||{}).ticks, {autoSkip:false})});
+      /* Атаулар сыюы үшін диаграмма биіктігін жол санына қарай ұлғайту */
+      const lines = Math.max(1, ...c.data.labels.map(l=>Array.isArray(l) ? l.length : 1));
+      const need = c.data.labels.length * Math.max(24, lines*14 + 10) + 56;
+      const box = c.canvas.parentNode;
+      if(box && box.classList.contains("cbox") && box.clientHeight && need > box.clientHeight) box.style.height = need + "px";
+    }
   }
 });
 
@@ -5385,18 +5547,24 @@ P.home = () => {
   const icons = {libs:"home",users:"users",visits:"globe",loans:"doc",fund:"book",staff:"users"};
   const cards = KEYS.map(k=>kpi(T("t."+k), t[k].v, {delta:chg(t[k].v,t[k].p), icon:icons[k]})).join("");
   return `
-  <div class="hero">
-    <span class="tag">${DATA.meta.asOf} / ${esc(T("period"))}</span>
-    <h1>${T("tagline")}</h1>
-    <p>${esc(T("h.desc",{a:nf(DATA.country.allLibraries), b:nf(t.libs.v)}))}</p>
-    <div class="hero-stats">
-      <div><b>${nf(DATA.country.allLibraries)}</b><span>${T("h.st1")}</span></div>
-      <div><b>${nf(t.users.v)}</b><span>${T("h.st2")}</span></div>
-      <div><b>${pf(DATA.country.readingPct)}</b><span>${T("h.st3")}</span></div>
+  <div class="card feat">
+    <div class="feat-top">
+      <span class="sq feat-ic"><svg viewBox="0 0 24 24"><path d="M4.5 4h3.5v16H4.5zM10 4h3.5v16H10z"/><path d="M15.6 5.4l3.2-.9 3.7 14.6-3.2.9z"/><path d="M4.5 8h3.5M10 8h3.5"/></svg></span>
+      <div>
+        <div class="feat-meta"><span>${DATA.meta.asOf}</span><i></i><span>${esc(T("period"))}</span><i></i><span class="ok">${esc(T("h.fresh"))}</span></div>
+        <h1>${T("tagline")}</h1>
+        <p>${esc(T("h.desc",{a:nf(DATA.country.allLibraries), b:nf(t.libs.v)}))}</p>
+      </div>
+    </div>
+    <div class="feat-ft">
+      <div><small>${T("h.st1")}</small><b>${nf(DATA.country.allLibraries)}</b></div>
+      <div><small>${T("h.st2")}</small><b>${nf(t.users.v)}</b></div>
+      <div><small>${T("h.st3")}</small><b>${pf(DATA.country.readingPct)}</b><span class="bar"><u style="width:${Math.min(100,DATA.country.readingPct).toFixed(1)}%"></u></span></div>
     </div>
   </div>
+  <div class="sec-t"><h2>${esc(T("h.kpis"))}</h2><span>${esc(T("vsPrev"))}</span></div>
+  <div class="grid g3 home-kpis">${cards}</div>
   ${regsHTML()}
-  <div class="grid g3" style="margin-bottom:20px">${cards}</div>
   <div class="grid g-2-1" style="margin-bottom:20px">
     ${panel("cHomeCmp",T("h.p1.t"),T("h.p1.d"),cv("cHomeCmp"))}
     ${panel("cHomeAgency",T("h.p2.t"),T("h.p2.d"),cv("cHomeAgency","sm"))}
@@ -5414,7 +5582,7 @@ P.home.charts = () => {
       tooltip:{callbacks:{label:c=>" "+(c.raw>0?"+":"")+df(c.raw)+"%"}}},scales:{x:GRID,y:NOGRID}}});
   const a = AGENCIES().sort((x,y)=>y.count-x.count).slice(0,5);
   const rest = AGENCIES().reduce((s,x)=>s+x.count,0) - a.reduce((s,x)=>s+x.count,0);
-  mk("cHomeAgency",donut(a.map(x=>nm(x.name).split("(")[0].trim().slice(0,26)).concat([T("h.other")]),
+  mk("cHomeAgency",donut(a.map(x=>nm(x.name).split("(")[0].trim()).concat([T("h.other")]),
       a.map(x=>x.count).concat([rest])));
 };
 
@@ -5473,7 +5641,7 @@ P.network = () => {
 };
 P.network.charts = () => {
   const a = AGENCIES().filter(x=>x.count>1).sort((x,y)=>y.count-x.count);
-  mk("cNetAgency",hbar(a.map(x=>nm(x.name).split("(")[0].trim().slice(0,32)),a.map(x=>x.count)));
+  mk("cNetAgency",hbar(a.map(x=>nm(x.name).split("(")[0].trim()),a.map(x=>x.count)));
   const r = topN(DATA.regions,"libs",10);
   mk("cNetRegion",hbar(r.map(x=>nm(x.name)),r.map(x=>x.libs)));
   const ty = DATA.network.oblastTypes;
@@ -5935,9 +6103,9 @@ P.compare = () => {
 };
 P.compare.charts = () => {
   const a = DATA.agencies.slice().sort((x,y)=>y.fund-x.fund);
-  mk("cCmpFund",hbar(a.map(x=>nm(x.name).slice(0,30)),a.map(x=>x.fund)));
+  mk("cCmpFund",hbar(a.map(x=>nm(x.name)),a.map(x=>x.fund)));
   const u = DATA.agencies.slice().sort((x,y)=>y.users-x.users);
-  mk("cCmpUsers",hbar(u.map(x=>nm(x.name).slice(0,30)),u.map(x=>x.users),"#1D4ED8"));
+  mk("cCmpUsers",hbar(u.map(x=>nm(x.name)),u.map(x=>x.users),"#1D4ED8"));
 };
 
 /* 14. Оқиғалар – Google Sheets арқылы толықтырылады */
