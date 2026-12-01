@@ -230,7 +230,7 @@ function api(action, data){
       throw res || {msg: "?"};
     });
 }
-const go = h => { location.hash = h; };
+const go = h => { if(location.hash.slice(1) === h) render(h); else location.hash = h; };   // мекенжай өзгермесе де бет қайта салынады
 function logoutLocal(){ S.token = ""; S.me = null; S.libs = null; S.hist = null; S.log = null; S.users = null; ss_set("laba_tok", ""); ss_set("laba_me", ""); updateBtn(); }
 
 /* Кезек: байланыс болмаса, сақтау сұраулары браузерде сақталып, кейін қайта жіберіледі */
