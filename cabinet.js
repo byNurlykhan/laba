@@ -289,7 +289,7 @@ function modal(title, bodyHtml, buttons){
     document.body.appendChild(wrap);
     const close = v => {
       modal.vals = {};                                   // терезе жабылғанша енгізілген мәндерді сақтаймыз
-      wrap.querySelectorAll(".cab-dlg-bd input[id], .cab-dlg-bd select[id]").forEach(i => { modal.vals[i.id] = i.type === "checkbox" ? i.checked : i.value; });
+      wrap.querySelectorAll(".cab-dlg-bd input[id], .cab-dlg-bd select[id], .cab-dlg-bd textarea[id]").forEach(i => { modal.vals[i.id] = i.type === "checkbox" ? i.checked : i.value; });
       wrap.remove(); document.removeEventListener("keydown", key); resolve(v); };
     const key = e => { if(e.key === "Escape") close(""); };
     document.addEventListener("keydown", key);
