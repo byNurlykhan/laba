@@ -259,8 +259,8 @@ function rptToday_() { return Utilities.formatDate(new Date(), Session.getScript
 const RPT_SS = {}, RPT_TABS = {};
 /** Файл атауының алдындағы белгі: нақты жүйеде бос, сынақ көшірмесінде «СЫНАҚ » (RPT_PREFIX баптауы) */
 function rptPrefix_() {
-  if (RPT.PREFIX != null) return RPT.PREFIX;
-  return PropertiesService.getScriptProperties().getProperty('RPT_PREFIX') || '';
+  if (RPT.PREFIX == null) RPT.PREFIX = PropertiesService.getScriptProperties().getProperty('RPT_PREFIX') || '';
+  return RPT.PREFIX;
 }
 function rptBookName_(ptype, year) { return rptPrefix_() + RPT_BOOKS[ptype] + year; }
 /** Есеп түрі мен жылдың файлы (create=false болса және жоқ болса – null) */
@@ -400,7 +400,7 @@ function rptWrite_(T, row, arr) {
 }
 
 // ───────── Оқу (кэшпен) ─────────
-const rptCk_ = (k, P) => 'rpt' + k + '_' + P.ptype + '_' + P.period;
+const rptCk_ = (k, P) => 'rpt' + k + '_' + rptPrefix_() + P.ptype + '_' + P.period;
 /** Кезеңнің барлық есебінің күйі: {lib_id: {status, ...мета, reporter, _row}} */
 function rptStatusP_(P) {
   const cache = CacheService.getScriptCache(), ck = rptCk_('s', P);
@@ -461,7 +461,7 @@ function rptPeriodAll_(P) {
 }
 /** Жылдың қабылданған айлық есептерінен: {lib_id: {ай: {m_loans, m_visits, m_users_total}}} */
 function rptMonthsAgg_(year) {
-  const cache = CacheService.getScriptCache(), ck = 'rptm_' + year;
+  const cache = CacheService.getScriptCache(), ck = 'rptm_' + rptPrefix_() + year;
   const hit = cacheBigGet_(cache, ck);
   if (hit) return hit;
   const out = {}, need = ['lib_id', 'status', 'm_loans', 'm_visits', 'm_users_total'];
@@ -483,11 +483,11 @@ function rptMonthsAgg_(year) {
 }
 function rptClearCache_(P) {
   const c = CacheService.getScriptCache();
-  c.removeAll([rptCk_('s', P) + '_n', rptCk_('a', P) + '_n', 'rpt_bin_n', 'rptm_' + P.year + '_n']);
+  c.removeAll([rptCk_('s', P) + '_n', rptCk_('a', P) + '_n', 'rpt_bin_' + rptPrefix_() + '_n', 'rptm_' + rptPrefix_() + P.year + '_n']);
 }
 /** Кітапхананың соңғы белгілі БСН-ы (паспорт есептерінен) */
 function rptBinOf_(libId) {
-  const cache = CacheService.getScriptCache(), map = cacheBigGet_(cache, 'rpt_bin');
+  const cache = CacheService.getScriptCache(), map = cacheBigGet_(cache, 'rpt_bin_' + rptPrefix_());
   if (map && map[libId] !== undefined) return map[libId];
   const all = {}, cy = new Date().getFullYear();
   for (let y = RPT.START_YEAR; y <= cy; y++) {
@@ -497,7 +497,7 @@ function rptBinOf_(libId) {
     });
   }
   if (all[libId] === undefined) all[libId] = '';
-  cacheBigPut_(cache, 'rpt_bin', all, 21600);
+  cacheBigPut_(cache, 'rpt_bin_' + rptPrefix_(), all, 21600);
   return all[libId];
 }
 
