@@ -2,9 +2,10 @@
  * Есеп жүйесінің сынағы (Reports.gs). ТЕК «Лаба база» кестесінің СЫНАҚ КӨШІРМЕСІНДЕ іске қосыңыз.
  * Нақты пайдаланушы керек емес: облыстық және аудандық әдіскер рөлі уақытша объектімен жасалады.
  * Нәтиже Execution log-қа жазылады: ✓ – өтті, ✗ – өтпеді.
+ * Әр іске қосу «СЫНАҚ ККАА-ссмм …» атауымен жаңа файлдар жасайды: бұрынғы деректер өшірілмейді.
  */
 function rptSelfTest() {
-  RPT.FILE_PREFIX = 'СЫНАҚ Лаба есептер ';
+  RPT.PREFIX = 'СЫНАҚ ' + Utilities.formatDate(new Date(), 'Asia/Almaty', 'MMdd-HHmm') + ' ';
   const res = [], ok = (name, cond, extra) => res.push((cond ? '✓ ' : '✗ ') + name + (extra !== undefined ? '  → ' + JSON.stringify(extra).slice(0, 300) : ''));
   const tryErr = f => { try { return f(); } catch (e) { return { thrown: String(e.message || e) }; } };
   const admin = cabUsers_().find(x => x.role === 'admin');
@@ -44,6 +45,13 @@ function rptSelfTest() {
      !!rptValidate_('year', { y_fund_total: '100', y_fund_books: '80', y_fund_periodicals: '30' }, false).errors.y_fund_books);
   ok('кітапханашылар IV тоқсандағы қызметкерден аспауы керек',
      !!rptValidate_('year', { y_staff_librarians: '5' }, false, { q4staff: '3' }).errors.y_staff_librarians);
+  ok('51-жол 49-жолдан аспауы керек', !!rptValidate_('month', { m_events: '3', m_trainings: '4' }, false).errors.m_trainings);
+  ok('52-жол 49-жолдан аспауы керек', !!rptValidate_('month', { m_events: '3', m_events_online: '4' }, false).errors.m_events_online);
+  ok('63-жол 62-жолдан аспауы керек', !!rptValidate_('quarter', { q_exp_total: '100', q_exp_acquisition: '150,5' }, false).errors.q_exp_acquisition);
+  ok('39-жол 34-жолдан аспауы керек', !!rptValidate_('quarter', { q_users_active: '50' }, false, { m34: '40' }).errors.q_users_active);
+  ok('кітапхана түрі: «республикалық» бар', rptValidate_('passport', { p_type: 'республикалық' }, false).vals.p_type === 'республикалық');
+  ok('кітапхана түрі: «жасөспірімдер» жоқ', !!rptValidate_('passport', { p_type: 'жасөспірімдер' }, false).errors.p_type);
+  ok('72 көрсеткіштің бәрінде нөмір бар', Object.keys(RPT_FORMS).every(t => rptFields_(t).every(x => !!x.n)));
 
   // толық айлық есеп
   const month = (o) => Object.assign({ m_users_total: '1000', m_users_children: '400', m_users_new: '30', m_visits: '2000',
@@ -67,7 +75,13 @@ function rptSelfTest() {
   ok('облыстық әдіскер қабылдады', r.ok && r.status === 'accepted', r);
   const got = rptGet_(dist, { id: lib.id, ptype: 'month', period: '2026-10' });
   ok('қабылданған есеп әдіскерге оқуға ғана ашық', got.status === 'accepted' && got.canEdit === false);
-  ok('мәндер ұзын форматта сақталды', got.values.m_visits === '2100' && got.values.m_users_total === '1000', got.values);
+  ok('мәндер сақталды', got.values.m_visits === '2100' && got.values.m_users_total === '1000', got.values);
+  const T10 = rptTab_(rptPeriod_('month', '2026-10'), false);
+  ok('айлық файл, «Қазан» парағы', T10 && T10.sh.getName() === 'Қазан' && T10.sh.getParent().getName() === rptBookName_('month', 2026), T10 && T10.sh.getParent().getName());
+  ok('2-жолда нөмірлі қазақша атау', String(T10.sh.getRange(2, T10.col.m_users_total + 1).getValue()).indexOf('34. Тіркелген оқырмандар') === 0);
+  const ids10 = T10.sh.getRange(3, T10.col.lib_id + 1, T10.sh.getLastRow() - 2, 1).getValues().map(x => String(x[0])).filter(x => x === String(lib.id));
+  ok('бір кітапхана = бір жол (бірнеше сақтаудан кейін де)', ids10.length === 1, ids10.length);
+  ok('сан ұяшықта сан ретінде', typeof T10.sh.getRange(rptFindRow_(T10, lib.id), T10.col.m_visits + 1).getValue() === 'number');
 
   // 50% ескерту
   r = rptSave_(dist, { id: lib.id, ptype: 'month', period: '2026-11', mode: 'submit', values: month({ m_visits: '5000' }) });
@@ -95,6 +109,8 @@ function rptSelfTest() {
   r = rptSave_(dist, { id: lib.id, ptype: 'month', period: '2026-12', mode: 'submit', values: month({ m_users_total: '1200', m_loans: '6000', m_loans_kaz: '5000' }) });
   rptReview_(obl, { id: lib.id, ptype: 'month', period: '2026-12', decision: 'accept' });
   rptReview_(obl, { id: lib.id, ptype: 'month', period: '2026-11', decision: 'accept' });
+  r = rptSave_(obl, { id: lib.id, ptype: 'quarter', period: '2026-Q4', mode: 'submit', values: { q_users_active: '1500' } });
+  ok('белсенді оқырман желтоқсандағы оқырманнан (1200) көп болса – қате', !r.ok && r.fields && !!r.fields.q_users_active, r.fields);
   const year = { y_population: '4000', y_branches_has: 'жоқ', y_mobile_has: 'иә', y_mobile: '1', y_e_library: 'иә', y_area_total: '120,5',
     y_building_status: 'меншік / жақсы', y_seats: '20', y_pc_public: '3', y_internet: 'иә', y_wifi: 'жоқ', y_hours_week: '40',
     y_fund_total: '12000', y_fund_kaz: '9000', y_fund_books: '11000', y_fund_periodicals: '500', y_staff_units: '2,5',
@@ -128,8 +144,13 @@ function rptSelfTest() {
   rptDeadlinesSave_(admin, { month_day: 5, quarter_day: 10, year_date: '01-15' });
   ok('рұқсатсыз мерзім өзгертуге болмайды', !!tryErr(() => rptDeadlinesSave_(dist, { month_day: 1, quarter_day: 1, year_date: '01-01' })).thrown);
 
-  const F = rptFile_(2026, false);
-  ok('жылдық файл: ' + F.ss.getName() + ' (' + F.ss.getId() + ')', true);
+  // кітапхана паспорты (9 блок)
+  const cd = rptCard_(obl, { id: lib.id, year: 2026 });
+  ok('паспорт: айлық есеп – соңғы кезең (желтоқсан)', cd.src.month && cd.src.month.period === '2026-12', cd.src.month);
+  ok('паспорт: тұрақты мәліметтер мен жылдық мәндер', cd.values.passport.p_bin === '123456789012' && cd.values.year.y_population === '4000');
+  ok('паспорт: есептелетін көрсеткіштер', cd.calc && cd.calc.c_reading === '10', cd.calc);
+
+  ['month', 'quarter', 'year', 'passport'].forEach(t => { const b = rptBook_(t, 2026, false); ok('файл: ' + (b ? b.getName() + ' (' + b.getId() + ')' : t + ' жоқ'), !!b); });
   const failed = res.filter(x => x[0] === '✗').length;
   res.push(failed ? '══ ӨТПЕДІ: ' + failed + ' / ' + res.length : '══ БАРЛЫҒЫ ӨТТІ: ' + res.length);
   Logger.log(res.join('\n'));

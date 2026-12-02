@@ -1216,6 +1216,22 @@ select.pick{padding:8px 14px}
 .cab-tabs{width:100%;flex-wrap:nowrap;overflow-x:auto;gap:2px;scrollbar-width:thin}
 .cab-tabs a{padding:8px 11px;flex-shrink:0}
 .cab-form{gap:14px}
+/* есеп: кітапхана жолындағы екі батырма, блоктар мен нөмірлер, кітапхана паспорты */
+.rp-libbtns{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.rp-libname{text-decoration:none;color:inherit}
+.rp-libname:hover b{color:var(--blue)}
+.rp-n{color:var(--blue);font-weight:700}
+#rpEdit .rp-secd{margin:0 0 14px}
+.rp-blk{padding:0 18px}
+.rp-blk[open]{padding-bottom:14px}
+.rp-card td{vertical-align:top}
+.rp-card td.rp-sub{padding-left:22px}
+.rp-card td.rp-src{min-width:170px;font-size:12.5px;line-height:1.45}
+.rp-card td.v{white-space:nowrap}
+@media(max-width:860px){
+  .rp-libbtns{grid-column:1/-1;justify-content:flex-start}
+  .cab-lib .rp-libbtns .cbtn{grid-row:auto;grid-column:auto}
+}
 </style>
 <script>
 /* Күн/түн режимі: сақталған таңдау, болмаса құрылғының баптауы */

@@ -1593,7 +1593,11 @@ Object.assign(CTX.kk, {
   rWord:"Word", rExcel:"Excel (толық)", rDlT:"Тапсыру мерзімдері", rDlMonth:"Айлық есеп: келесі айдың күні", rDlQuarter:"Тоқсандық есеп пен паспорт: келесі айдың күні",
   rDlYear:"Жылдық есеп: келесі жылдың күні (АА-КК)", rDlSave:"Мерзімдерді сақтау", rDlSaved:"Мерзімдер сақталды",
   rSumTitle:"Кітапханалар есебінің жиынтығы", rDetTitle:"Кітапханалар бойынша толық деректер", rTotal:"Барлығы", rReporter:"Толтырған", rReviewer:"Қабылдаған",
-  rNoData:"Бұл кезеңге дерек жоқ"
+  rNoData:"Бұл кезеңге дерек жоқ",
+  rActErr:"Белсенді оқырмандар тоқсанның соңғы айындағы тіркелген оқырмандар санынан ({a}) аспауы керек",
+  rBlock:"{b}-блок", rCardBtn:"Паспорт (9 блок)", rCardT:"Кітапхана паспорты", rCardDesc:"72 көрсеткіш 9 блок бойынша. Әр көрсеткіштің ең соңғы есептегі мәні көрсетіледі. Мәнді өзгерту үшін кезең сілтемесін басып, сол есепті ашыңыз.",
+  rCardYear:"Жыл", rNumCol:"№", rInd:"Көрсеткіш", rVal:"Мән", rUnitCol:"Бірлік", rSrc:"Кезең", rNoRep:"Есеп әлі жоқ", rFillNow:"Толтыру",
+  rCalcFrom:"Жылдық есептен ({p}) және қабылданған айлық есептерден"
 });
 const RS_PILL = {draft:["gray","rsDraft"], submitted:["warn","rsSub"], accepted:["ok","rsOk"], returned:["bad","rsRet"]};
 const rsPill = (s, late) => s && RS_PILL[s] ? `<span class="pill ${RS_PILL[s][0]}">${esc(ct(RS_PILL[s][1]))}</span>`
@@ -1623,6 +1627,7 @@ function needMeta(){
 }
 const rpFields = ptype => [].concat.apply([], ((S.rmeta && S.rmeta.forms[ptype]) || []).map(s => s.f));
 const rpField = (ptype, id) => rpFields(ptype).find(x => x.id === id);
+const rpLabel = x => x ? (x.n ? x.n + ". " : "") + x.l : "";
 const rpNum = (v, frac) => { const s = String(v == null ? "" : v).replace(/[\s ]/g, "").replace(",", "."); return (frac ? /^\d+(\.\d+)?$/ : /^\d+$/).test(s) ? +s : null; };
 const rpFmt = (x, v) => {
   if(v === "" || v == null) return "–";
@@ -1688,10 +1693,11 @@ function rpDrawRows(){
   const shown = rows.slice(0, S.shown), st = ST_NAME();
   document.getElementById("cabCnt").textContent = nf(rows.length);
   document.getElementById("cabList").innerHTML = rows.length ? `<div class="cab-libs">${shown.map(l => `
-    <a class="cab-lib card" href="#cabinet/r/${encodeURIComponent(l.id)}/${S.ptype}/${S.rperiod}">
-      <div class="cab-lib-m"><b>${esc(l.name)}</b><span>${esc([l.district || l.region, st[l.st] || ""].filter(Boolean).join(" / "))}</span></div>
+    <div class="cab-lib card">
+      <div class="cab-lib-m"><a class="rp-libname" href="#cabinet/r/${encodeURIComponent(l.id)}/${S.ptype}/${S.rperiod}"><b>${esc(l.name)}</b></a><span>${esc([l.district || l.region, st[l.st] || ""].filter(Boolean).join(" / "))}</span></div>
       <div class="cab-lib-s">${rsPill(l.status, l.overdue)}${l.status ? `<small>${esc(ct("updatedBy", {d: fmtTs(l.updated_at), n: l.updated_by}))}</small>` : ""}${l.warnings ? `<small class="rp-late">⚠ ${esc(ct("rWarnBadge"))}</small>` : ""}</div>
-      <span class="cbtn ${l.status === "accepted" || l.status === "submitted" ? "ghost" : "primary"} sm">${esc(ct(l.status ? "rOpen" : "rFill"))}</span></a>`).join("")}</div>
+      <div class="rp-libbtns"><a class="cbtn ghost sm" href="#cabinet/p/${encodeURIComponent(l.id)}">${esc(ct("rCardBtn"))}</a>
+      <a class="cbtn ${l.status === "accepted" || l.status === "submitted" ? "ghost" : "primary"} sm" href="#cabinet/r/${encodeURIComponent(l.id)}/${S.ptype}/${S.rperiod}">${esc(ct(l.status ? "rOpen" : "rFill"))}</a></div></div>`).join("")}</div>
     ${rows.length > shown.length ? `<button class="more-btn" id="cabMore">${esc(ct("more"))} (${nf(rows.length - shown.length)})</button>` : ""}`
     : `<div class="card p-empty">${esc(ct("nothing"))}</div>`;
   const m = document.getElementById("cabMore");
@@ -1735,7 +1741,7 @@ function rpCollect(form, ptype){
   return v;
 }
 /* Тексеру (серверде де дәл осылай тексеріледі) */
-function rpCheck(ptype, vals, submit, q4){
+function rpCheck(ptype, vals, submit, d){
   const errs = {}, cy = new Date().getFullYear(), empty = v => v == null || String(v).trim() === "";
   rpFields(ptype).forEach(x => {
     const raw = String(vals[x.id] == null ? "" : vals[x.id]).trim();
@@ -1761,8 +1767,12 @@ function rpCheck(ptype, vals, submit, q4){
   if(ptype === "year"){
     const t = rpNum(vals.y_fund_total), s = ["y_fund_books","y_fund_periodicals","y_fund_av","y_fund_electronic"].reduce((a, k) => a + (rpNum(vals[k]) || 0), 0);
     if(t !== null && s > t && !errs.y_fund_books) errs.y_fund_books = ct("rFundErr");
-    const l = rpNum(vals.y_staff_librarians), q = rpNum(q4);
+    const l = rpNum(vals.y_staff_librarians), q = rpNum(d && d.q4staff);
     if(l !== null && q !== null && l > q && !errs.y_staff_librarians) errs.y_staff_librarians = ct("rLibrErr", {a: nf(q)});
+  }
+  if(ptype === "quarter"){
+    const a = rpNum(vals.q_users_active), m = rpNum(d && d.m34);
+    if(a !== null && m !== null && a > m && !errs.q_users_active) errs.q_users_active = ct("rActErr", {a: nf(m)});
   }
   return errs;
 }
@@ -1793,7 +1803,7 @@ function rpEdit(d){
   <div class="card cab-ed-hd">
     <div><span class="pill">${esc(st[d.lib.st] || "")}</span> <span class="pill gray">${esc(d.lib.region + (d.lib.district ? ", " + d.lib.district : ""))}</span>
       <h1>${esc(d.lib.name)}</h1>
-      <p class="cab-k"><b>${esc(tLabel)}</b> / ${esc(d.label)} / ${rsPill(d.status, late)}</p>
+      <p class="cab-k"><b>${esc(tLabel)}</b> / ${esc(d.label)} / ${rsPill(d.status, late)} / <a href="#cabinet/p/${encodeURIComponent(d.lib.id)}">${esc(ct("rCardBtn"))}</a></p>
       <p class="cab-k">${esc(ct(d.today > d.deadline ? "rDeadlinePast" : "rDeadline", {d: fmtDate(d.deadline)}))} / ${esc(d.bin ? ct("rBin", {b: d.bin}) : ct("rNoBin"))}</p>
       ${lines.length ? `<p class="cab-k">${lines.map(esc).join(" / ")}</p>` : ""}
       ${d.status === "returned" && meta.comment ? `<div class="cab-warn">↩ ${esc(ct("rRetNote", {c: meta.comment}))}</div>` : ""}
@@ -1801,11 +1811,11 @@ function rpEdit(d){
   </div>
   <form class="card cab-form" id="rpForm" novalidate>
     <p class="cab-note">${esc(ct("rFormNote"))}</p>
-    ${S.rmeta.forms[ptype].map((sec, i) => `<details class="cab-sec" open><summary><i>${i + 1}</i>${esc(sec.t)}</summary>
-      <div class="cab-fgrid">${sec.f.map(x => {
+    ${S.rmeta.forms[ptype].map(sec => `<details class="cab-sec" open><summary><i>${sec.b || "✎"}</i>${sec.b ? esc(ct("rBlock", {b: sec.b})) + ". " : ""}${esc(sec.t)}</summary>
+      ${sec.d ? `<p class="cab-note rp-secd">${esc(sec.d)}</p>` : ""}<div class="cab-fgrid">${sec.f.map(x => {
         const pv = d.prev ? (x.t === "cond" ? (d.prev[x.id + "_has"] === "жоқ" ? "жоқ" : d.prev[x.id]) : d.prev[x.id]) : "";
         return `<label class="fld${x.of ? " sub" : ""}${["text","multi"].indexOf(x.t) > -1 || x.id === "p_reporter" ? " wide" : ""}">
-        <span>${esc(x.l)}${x.req ? ` <i class="req">*</i>` : ` <em class="rp-opt">${esc(ct("rOptional"))}</em>`}</span>
+        <span>${x.n ? `<b class="rp-n">${esc(x.n)}.</b> ` : ""}${esc(x.l)}${x.req ? ` <i class="req">*</i>` : ` <em class="rp-opt">${esc(ct("rOptional"))}</em>`}</span>
         ${rpInput(x, val(x), dis)}
         <small class="fld-hint">${esc(ct("rUnit", {u: x.u}))}${x.h ? " / <b class='rule " + (x.h === "cum" ? "last" : "sum") + "'>" + esc(ct(x.h === "cum" ? "rCum" : "rMon")) + "</b>" : ""}${pv !== "" && pv != null ? " / " + esc(ct("rPrev", {v: rpFmt(x, pv)})) : ""}</small>
         <small class="fld-warn" data-warn="${esc(x.id)}"></small>
@@ -1844,13 +1854,13 @@ function rpEdit(d){
     if(first){ const det = first.closest("details"); if(det) det.open = true; first.scrollIntoView({block: "center"}); }
   };
   const send = mode => {
-    const vals = rpCollect(form, ptype), errs = rpCheck(ptype, vals, mode !== "draft", d.q4staff);
+    const vals = rpCollect(form, ptype), errs = rpCheck(ptype, vals, mode !== "draft", d);
     showErr(errs);
     if(Object.keys(errs).length){ toast(ct("rFix"), "bad"); return; }
     const w = showWarn(), wk = Object.keys(w);
     const what = mode === "draft" ? ct("rSave") : ct(d.canApprove ? "rSendAcc" : "rSend");
     modal(ct("confirmTitle"), `<p class="cab-p"><b>${esc(d.lib.name)}</b><br>${esc(tLabel + " / " + d.label)} → <b>${esc(what)}</b></p>
-      ${wk.length ? `<div class="cab-warn">⚠ ${esc(ct("rWarnT"))}<br>${wk.slice(0, 12).map(k => esc(rpField(ptype, k).l + ": " + (w[k] > 0 ? "+" : "") + w[k] + "%")).join("<br>")}</div>` : ""}
+      ${wk.length ? `<div class="cab-warn">⚠ ${esc(ct("rWarnT"))}<br>${wk.slice(0, 12).map(k => esc(rpLabel(rpField(ptype, k)) + ": " + (w[k] > 0 ? "+" : "") + w[k] + "%")).join("<br>")}</div>` : ""}
       <p class="cab-note">${esc(ct("confirmDesc"))}</p>`, [[ct("cancel"), "", "ghost"], [ct("confirm"), "ok", "primary"]]).then(v => {
       if(v !== "ok") return;
       const btn = mode === "draft" ? document.getElementById("rpDraft") : form.querySelector("button[type=submit]"); busy(btn, true);
@@ -1875,11 +1885,62 @@ function rpEdit(d){
     });
   });
 }
+/* ─── Кітапхана паспорты: 72 көрсеткіш 9 блок бойынша ─── */
+VIEWS.card = (p) => shell("cabinet", `<a class="p-back" href="#cabinet">${esc(ct("back"))}</a><div id="rpCard"><div class="card p-empty">${esc(ct("wait"))}</div></div>`);
+VIEWS.card.after = (p) => {
+  const id = decodeURIComponent(p[2] || ""), year = p[3] || "";
+  needMeta().then(() => api("rptCard", {id: id, year: year})).then(rpCard,
+    err => { document.getElementById("rpCard").innerHTML = `<div class="card p-empty">${esc(err.msg || err.error)}</div>`; });
+};
+const rpNkey = n => String(n || "").split(".").map(x => String(+x || 0).padStart(4, "0")).join(".");
+function rpCard(d){
+  const box = document.getElementById("rpCard"); if(!box) return;
+  const st = ST_NAME(), M = S.rmeta, lid = encodeURIComponent(d.lib.id), blocks = {};
+  ["passport","year","quarter","month"].forEach(t => (M.forms[t] || []).forEach(sec => {
+    if(!sec.b && t !== "passport") return;                       // 9.1 тек паспорттан
+    const b = sec.b || 1;
+    sec.f.forEach(x => (blocks[b] = blocks[b] || []).push({x: x, t: t}));
+  }));
+  const tName = t => ct((RP_TYPES.find(r => r[0] === t) || [0, ""])[1]);
+  const srcCell = t => {
+    const s = d.src[t];
+    if(!s) return `<span class="cab-k">${esc(ct("rNoRep"))}</span><br><a href="#cabinet/r/${lid}/${t}/${rpDefault(t)}">${esc(ct("rFillNow"))}</a>`;
+    return `<a href="#cabinet/r/${lid}/${t}/${s.period}">${esc(tName(t) + " / " + s.label)}</a><br>${rsPill(s.status)}`;
+  };
+  const valOf = (x, t) => {
+    const v = (d.values[t] || {});
+    if(x.t === "cond") return v[x.id + "_has"] === "жоқ" ? "жоқ" : (v[x.id + "_has"] === "иә" ? rpFmt(x, v[x.id]) : "–");
+    return rpFmt(x, v[x.id]);
+  };
+  const years = []; for(let y = new Date().getFullYear(); y >= (M.start || 2026); y--) years.push(y);
+  const row = (n, l, v, u, src, sub) => `<tr><td class="nw cab-k">${esc(n || "")}</td><td${sub ? ' class="rp-sub"' : ""}>${esc(l)}</td><td class="v"><b>${esc(v)}</b></td><td class="cab-k">${esc(u || "")}</td><td class="rp-src">${src}</td></tr>`;
+  const head = `<thead><tr><th>${esc(ct("rNumCol"))}</th><th>${esc(ct("rInd"))}</th><th style="text-align:right">${esc(ct("rVal"))}</th><th>${esc(ct("rUnitCol"))}</th><th>${esc(ct("rSrc"))}</th></tr></thead>`;
+  const html = Object.keys(M.blocks || {}).map(Number).sort((a, b) => a - b).map(b => {
+    let rows;
+    if(b === 9){
+      const s = d.src.year, src = s ? `<a href="#cabinet/r/${lid}/year/${s.period}">${esc(ct("rCalcFrom", {p: s.label}))}</a>` : `<span class="cab-k">${esc(ct("rNoRep"))}</span>`;
+      rows = M.calc.map(c => row(c.n, c.l + " (" + c.d + ")", String((d.calc || {})[c.id] || "–").replace(".", ","), c.u, src));
+    } else {
+      rows = (blocks[b] || []).slice().sort((p, q) => rpNkey(p.x.n) < rpNkey(q.x.n) ? -1 : rpNkey(p.x.n) > rpNkey(q.x.n) ? 1 : 0)
+        .map(r => row(r.x.n, r.x.l, valOf(r.x, r.t), r.x.u, srcCell(r.t), !!r.x.of));
+    }
+    return `<details class="card cab-sec rp-blk" open><summary><i>${b}</i>${esc(ct("rBlock", {b: b}))}. ${esc(M.blocks[b])}</summary>
+      <div class="scroll-x"><table class="tbl rp-card">${head}<tbody>${rows.join("")}</tbody></table></div></details>`;
+  }).join("");
+  box.innerHTML = `<div class="card cab-ed-hd"><div>
+      <span class="pill">${esc(st[d.lib.st] || "")}</span> <span class="pill gray">${esc(d.lib.region + (d.lib.district ? ", " + d.lib.district : ""))}</span>
+      <h1>${esc(d.lib.name)}</h1>
+      <p class="cab-k"><b>${esc(ct("rCardT"))}</b> / ${esc(d.bin ? ct("rBin", {b: d.bin}) : ct("rNoBin"))}</p>
+      <p class="cab-note">${esc(ct("rCardDesc"))}</p>
+      <label class="cab-k">${esc(ct("rCardYear"))} <select class="pick" id="rpCardY">${years.map(y => `<option ${y === d.year ? "selected" : ""}>${y}</option>`).join("")}</select></label></div></div>
+    ${html}`;
+  document.getElementById("rpCardY").addEventListener("change", e => go("cabinet/p/" + lid + "/" + e.target.value));
+}
 function rpCalcBlock(d){
   const n = Object.keys(d.months || {}).length;
   return `<div class="card"><h3 class="cab-h3">${esc(ct("rCalcT"))}</h3>
     <p class="cab-k">${esc(ct("rMonthsOk", {a: n}))}</p>
-    <div class="scroll-x"><table class="tbl"><tbody>${S.rmeta.calc.map(c => `<tr><td>${esc(c.l)}<br><small class="cab-k">${esc(c.d)}</small></td><td class="v"><b>${esc(String((d.calc || {})[c.id] || "–").replace(".", ","))}</b></td></tr>`).join("")}</tbody></table></div>
+    <div class="scroll-x"><table class="tbl"><tbody>${S.rmeta.calc.map(c => `<tr><td>${esc(c.n + ". " + c.l)}<br><small class="cab-k">${esc(c.d)}</small></td><td class="v"><b>${esc(String((d.calc || {})[c.id] || "–").replace(".", ","))}</b></td></tr>`).join("")}</tbody></table></div>
     <p class="cab-note">${esc(ct("rCalcNote"))}</p></div>`;
 }
 
@@ -1953,15 +2014,15 @@ function rpDrawSum(r){
     <div class="card scroll-x" style="padding:8px"><table class="tbl cab-sumt"><thead><tr><th>${esc(ct("rGroup"))}</th>
       <th style="text-align:right">${esc(ct("rLibs"))}</th><th style="text-align:right">${esc(ct("rAcc"))}</th><th style="text-align:right">${esc(ct("rSub"))}</th>
       <th style="text-align:right">${esc(ct("rOther"))}</th><th style="text-align:right">${esc(ct("rNoneCol"))}</th><th style="text-align:right">${esc(ct("rLateCol"))}</th><th></th>
-      ${main.map(f => `<th style="text-align:right" title="${esc(f.l)}">${esc(f.l)}</th>`).join("")}${calc.map(c => `<th style="text-align:right" title="${esc(c.d)}">${esc(c.l)}</th>`).join("")}</tr></thead>
+      ${main.map(f => `<th style="text-align:right" title="${esc(rpLabel(f))}">${esc(rpLabel(f))}</th>`).join("")}${calc.map(c => `<th style="text-align:right" title="${esc(c.d)}">${esc(c.n + ". " + c.l)}</th>`).join("")}</tr></thead>
       <tbody>${r.groups.map(x => line(x, true)).join("")}${line(Object.assign({}, t, {name: ct("rTotal")}), false)}</tbody></table></div>
     ${calc.length ? `<p class="cab-note">${esc(ct("rCalcNote"))}</p>` : ""}`;
 }
 function rpXlsx(r){
   const fs = rpFields(r.ptype), calc = r.ptype === "year" ? S.rmeta.calc : [];
-  const ids = []; fs.forEach(x => { if(x.t === "cond") ids.push([x.id + "_has", x.l + " (иә/жоқ)", null]); ids.push([x.id, x.l + " (" + x.u + ")", x]); });
+  const ids = []; fs.forEach(x => { if(x.t === "cond") ids.push([x.id + "_has", rpLabel(x) + " (иә/жоқ)", null]); ids.push([x.id, rpLabel(x) + " (" + x.u + ")", x]); });
   const stName = s => s ? ct(RS_PILL[s][1]) : ct("rsNone");
-  const head = ["№", ct("lib"), ct("region"), "Аудан / қала", "БСН", ct("state")].concat(ids.map(i => i[1])).concat(calc.map(c => c.l)).concat([ct("rReporter"), ct("when"), ct("rReviewer")]);
+  const head = ["№", ct("lib"), ct("region"), "Аудан / қала", "БСН", ct("state")].concat(ids.map(i => i[1])).concat(calc.map(c => c.n + ". " + c.l)).concat([ct("rReporter"), ct("when"), ct("rReviewer")]);
   const xv = (x, v) => { if(v === "" || v == null) return ""; if(x && ["int","dec","cond"].indexOf(x.t) > -1){ const n = rpNum(v, true); return n === null ? v : n; } return v; };
   const aoa = [[ct("rDetTitle")], [r.label], [rpScope()], [], head]
     .concat((r.libs || []).map((x, i) => [i + 1, x.name, x.region, x.district, x.bin, stName(x.status)].concat(ids.map(id => xv(id[2], x.v[id[0]])))
@@ -1979,7 +2040,7 @@ function rpDocx(r){
   const cell = (t, o) => new D.TableCell({borders: borders, margins: {top: 30, bottom: 30, left: 60, right: 60}, shading: o && o.fill ? {fill: o.fill} : undefined,
     children: [par(txt(t, {bold: !!(o && o.bold), size: 15}), {alignment: o && o.right ? D.AlignmentType.RIGHT : D.AlignmentType.LEFT, spacing: {after: 0}})]});
   const num = (x, id) => x.n && x.n[id] ? rpFmt(rpField(r.ptype, id), x.sums[id]) : "–";
-  const hd = [ct("rGroup"), ct("rLibs"), ct("rAcc"), ct("rSub"), ct("rOther"), ct("rNoneCol"), ct("rLateCol")].concat(main.map(f => f.l)).concat(calc.map(c => c.l));
+  const hd = [ct("rGroup"), ct("rLibs"), ct("rAcc"), ct("rSub"), ct("rOther"), ct("rNoneCol"), ct("rLateCol")].concat(main.map(rpLabel)).concat(calc.map(c => c.n + ". " + c.l));
   const row = (x, b) => new D.TableRow({cantSplit: true, children: [cell(x.name, {bold: b})].concat([x.libs, x.accepted, x.submitted, x.draft, x.none, x.overdue].map(n => cell(nf(n), {right: true, bold: b})))
     .concat(main.map(f => cell(num(x, f.id), {right: true, bold: b}))).concat(calc.map(c => cell(String((x.calc || {})[c.id] || "–").replace(".", ","), {right: true, bold: b})))});
   const doc = new D.Document({creator: "LABA", title: ct("rSumTitle"), styles: {default: {document: {run: {font: F, size: 20}}}},
@@ -2021,6 +2082,7 @@ function route(hash){
   if(p[0] === "cabinet"){
     if(p[1] === "lib") return ["lib", p];
     if(p[1] === "r") return ["rpt", p];
+    if(p[1] === "p") return ["card", p];
     if(p[1] === "history") return ["history", p];
     if(p[1] === "reports") return ["reports", p];
     if(p[1] === "queue") return ["queue", p];
